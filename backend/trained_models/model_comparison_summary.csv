@@ -1,0 +1,6 @@
+Model,Family,Std_5Fold_Acc,Std_5Fold_MacroF1,Std_5Fold_AUROC,Std_5Fold_Brier,Std_5Fold_ECE,Unseen_Grp5Fold_Acc,Unseen_Grp5Fold_MacroF1,Unseen_Grp5Fold_WeightedF1,Unseen_Grp5Fold_AUROC,Unseen_Grp5Fold_Brier,Unseen_Grp5Fold_ECE,Unseen_Grp5Fold_LogLoss,Train_Time_Sec,Latency_ms,Model_Size_KB
+Random Forest Classifier,Bagging Tree Ensemble,1.0,1.0,1.0,0.0004,0.01,0.7017,0.4812,0.6513,0.9009,0.4335,0.0921,0.7846,0.3821,42.91,4694.21
+Gradient Boosting Classifier,Sequential Boosting Tree Ensemble (Regularized),1.0,1.0,1.0,0.0002,0.0076,0.63,0.5364,0.6148,0.7927,0.6206,0.2842,1.5935,1.7201,5.891,929.61
+Support Vector Machine (RBF Kernel),Non-Linear Margin-Maximizing Kernel Classifier,1.0,1.0,1.0,0.0009,0.0175,0.7192,0.4969,0.6848,0.9113,0.4312,0.1502,0.8584,0.5008,4.409,743.47
+Multi-Layer Perceptron (Regularized Neural Net),Regularized Feedforward Neural Network,0.9933,0.9964,1.0,0.0422,0.0971,0.7542,0.5681,0.7389,0.9154,0.3677,0.0929,0.6899,0.2355,4.294,203.1
+Upgraded Dual-Dosha MLP (Domain + Bagged + Prior-Adj),Domain-Informed 5-Seed Bagged Neural Network,0.995,0.9973,1.0,0.0498,0.1236,0.8,0.7511,0.8002,0.9593,0.2983,0.0641,0.5243,0.9361,9.152,866.01

@@ -1,0 +1,912 @@
+{
+  "dataset": {
+    "csv_path": "c:\\Users\\Kulasi Lisaka\\Downloads\\AyuAllopia\\backend\\data\\Updated_Prakriti_With_Features (ML).csv",
+    "total_rows": 1200,
+    "num_features": 29,
+    "unique_base_profiles": 100,
+    "classes": [
+      "Kapha",
+      "Pitta",
+      "Pitta+Kapha",
+      "Vata",
+      "Vata+Kapha",
+      "Vata+Pitta"
+    ],
+    "top_5_chi2_features": [
+      {
+        "feature": "Body Weight",
+        "chi2": 889.22,
+        "p_value": 1.3300342986242496e-184
+      },
+      {
+        "feature": "Teeth and gums",
+        "chi2": 809.19,
+        "p_value": 2.182388066413196e-167
+      },
+      {
+        "feature": "Bone Structure",
+        "chi2": 758.82,
+        "p_value": 1.4652576651893715e-156
+      },
+      {
+        "feature": "Body Size",
+        "chi2": 736.97,
+        "p_value": 7.235301299470143e-152
+      },
+      {
+        "feature": "Eyes",
+        "chi2": 576.87,
+        "p_value": 1.5827110976779569e-117
+      }
+    ],
+    "bottom_5_chi2_features": [
+      {
+        "feature": "Physical Activity Level",
+        "chi2": 7.52,
+        "p_value": 0.6755764213271356
+      },
+      {
+        "feature": "Skin Sensitivity",
+        "chi2": 7.36,
+        "p_value": 0.6910030516411638
+      },
+      {
+        "feature": "Digestion Quality",
+        "chi2": 6.81,
+        "p_value": 0.743354492213278
+      },
+      {
+        "feature": "Climate Preference",
+        "chi2": 4.1,
+        "p_value": 0.9426222695069766
+      },
+      {
+        "feature": "Dietary Habits",
+        "chi2": 3.91,
+        "p_value": 0.9512260052166907
+      }
+    ]
+  },
+  "models": {
+    "random_forest": {
+      "name": "Random Forest Classifier",
+      "family": "Bagging Tree Ensemble",
+      "model_file": "c:\\Users\\Kulasi Lisaka\\Downloads\\AyuAllopia\\ai-service\\trained_models\\random_forest_model.pkl",
+      "model_size_kb": 4694.21,
+      "train_time_sec": 0.3821,
+      "train_accuracy": 1.0,
+      "inference_latency_ms": 42.91,
+      "holdout_80_20": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "brier_score": 0.0007
+      },
+      "standard_stratified_5fold": {
+        "accuracy": 1.0,
+        "accuracy_fold_std": 0.0,
+        "macro_f1": 1.0,
+        "macro_f1_fold_std": 0.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_auroc": 1.0,
+        "brier_score": 0.0004,
+        "ece": 0.01,
+        "log_loss": 0.0102,
+        "per_class_f1": {
+          "Kapha": 1.0,
+          "Pitta": 1.0,
+          "Pitta+Kapha": 1.0,
+          "Vata": 1.0,
+          "Vata+Kapha": 1.0,
+          "Vata+Pitta": 1.0
+        },
+        "confusion_matrix": [
+          [
+            72,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            144,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            264,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            624
+          ]
+        ]
+      },
+      "unseen_patient_group_5fold": {
+        "accuracy": 0.7017,
+        "accuracy_fold_std": 0.086,
+        "macro_f1": 0.4812,
+        "macro_f1_fold_std": 0.0649,
+        "weighted_f1": 0.6513,
+        "macro_precision": 0.5463,
+        "macro_recall": 0.4768,
+        "macro_auroc": 0.9009,
+        "brier_score": 0.4335,
+        "ece": 0.0921,
+        "log_loss": 0.7846,
+        "per_class_f1": {
+          "Kapha": 0.9045,
+          "Pitta": 0.7368,
+          "Pitta+Kapha": 0.0,
+          "Vata": 0.464,
+          "Vata+Kapha": 0.0,
+          "Vata+Pitta": 0.7818
+        },
+        "confusion_matrix": [
+          [
+            71,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            84,
+            0,
+            0,
+            0,
+            60
+          ],
+          [
+            12,
+            0,
+            0,
+            0,
+            8,
+            28
+          ],
+          [
+            0,
+            0,
+            0,
+            87,
+            0,
+            177
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            46
+          ],
+          [
+            0,
+            0,
+            0,
+            24,
+            0,
+            600
+          ]
+        ]
+      },
+      "sample_kapha_prediction": {
+        "predicted_dosha": "Kapha",
+        "confidence_pct": 92.0,
+        "class_probabilities_pct": {
+          "Kapha": 92.0,
+          "Pitta": 0.0,
+          "Pitta+Kapha": 2.67,
+          "Vata": 0.67,
+          "Vata+Kapha": 1.33,
+          "Vata+Pitta": 3.33
+        }
+      }
+    },
+    "gradient_boosting": {
+      "name": "Gradient Boosting Classifier",
+      "family": "Sequential Boosting Tree Ensemble (Regularized)",
+      "model_file": "c:\\Users\\Kulasi Lisaka\\Downloads\\AyuAllopia\\ai-service\\trained_models\\gradient_boosting_model.pkl",
+      "model_size_kb": 929.61,
+      "train_time_sec": 1.7201,
+      "train_accuracy": 1.0,
+      "inference_latency_ms": 5.891,
+      "holdout_80_20": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "brier_score": 0.0002
+      },
+      "standard_stratified_5fold": {
+        "accuracy": 1.0,
+        "accuracy_fold_std": 0.0,
+        "macro_f1": 1.0,
+        "macro_f1_fold_std": 0.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_auroc": 1.0,
+        "brier_score": 0.0002,
+        "ece": 0.0076,
+        "log_loss": 0.0077,
+        "per_class_f1": {
+          "Kapha": 1.0,
+          "Pitta": 1.0,
+          "Pitta+Kapha": 1.0,
+          "Vata": 1.0,
+          "Vata+Kapha": 1.0,
+          "Vata+Pitta": 1.0
+        },
+        "confusion_matrix": [
+          [
+            72,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            144,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            264,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            624
+          ]
+        ]
+      },
+      "unseen_patient_group_5fold": {
+        "accuracy": 0.63,
+        "accuracy_fold_std": 0.103,
+        "macro_f1": 0.5364,
+        "macro_f1_fold_std": 0.0859,
+        "weighted_f1": 0.6148,
+        "macro_precision": 0.5418,
+        "macro_recall": 0.5341,
+        "macro_auroc": 0.7927,
+        "brier_score": 0.6206,
+        "ece": 0.2842,
+        "log_loss": 1.5935,
+        "per_class_f1": {
+          "Kapha": 1.0,
+          "Pitta": 0.5217,
+          "Pitta+Kapha": 0.5,
+          "Vata": 0.5,
+          "Vata+Kapha": 0.0,
+          "Vata+Pitta": 0.6964
+        },
+        "confusion_matrix": [
+          [
+            72,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            72,
+            12,
+            0,
+            0,
+            60
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            0,
+            24
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            12,
+            132
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            36
+          ],
+          [
+            0,
+            48,
+            12,
+            96,
+            0,
+            468
+          ]
+        ]
+      },
+      "sample_kapha_prediction": {
+        "predicted_dosha": "Kapha",
+        "confidence_pct": 99.94,
+        "class_probabilities_pct": {
+          "Kapha": 99.94,
+          "Pitta": 0.01,
+          "Pitta+Kapha": 0.0,
+          "Vata": 0.01,
+          "Vata+Kapha": 0.0,
+          "Vata+Pitta": 0.04
+        }
+      }
+    },
+    "svm_rbf": {
+      "name": "Support Vector Machine (RBF Kernel)",
+      "family": "Non-Linear Margin-Maximizing Kernel Classifier",
+      "model_file": "c:\\Users\\Kulasi Lisaka\\Downloads\\AyuAllopia\\ai-service\\trained_models\\svm_rbf_model.pkl",
+      "model_size_kb": 743.47,
+      "train_time_sec": 0.5008,
+      "train_accuracy": 1.0,
+      "inference_latency_ms": 4.409,
+      "holdout_80_20": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "brier_score": 0.001
+      },
+      "standard_stratified_5fold": {
+        "accuracy": 1.0,
+        "accuracy_fold_std": 0.0,
+        "macro_f1": 1.0,
+        "macro_f1_fold_std": 0.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_auroc": 1.0,
+        "brier_score": 0.0009,
+        "ece": 0.0175,
+        "log_loss": 0.0179,
+        "per_class_f1": {
+          "Kapha": 1.0,
+          "Pitta": 1.0,
+          "Pitta+Kapha": 1.0,
+          "Vata": 1.0,
+          "Vata+Kapha": 1.0,
+          "Vata+Pitta": 1.0
+        },
+        "confusion_matrix": [
+          [
+            72,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            144,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            264,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            624
+          ]
+        ]
+      },
+      "unseen_patient_group_5fold": {
+        "accuracy": 0.7192,
+        "accuracy_fold_std": 0.0798,
+        "macro_f1": 0.4969,
+        "macro_f1_fold_std": 0.0723,
+        "weighted_f1": 0.6848,
+        "macro_precision": 0.5508,
+        "macro_recall": 0.469,
+        "macro_auroc": 0.9113,
+        "brier_score": 0.4312,
+        "ece": 0.1502,
+        "log_loss": 0.8584,
+        "per_class_f1": {
+          "Kapha": 0.8387,
+          "Pitta": 0.753,
+          "Pitta+Kapha": 0.0,
+          "Vata": 0.5947,
+          "Vata+Kapha": 0.0,
+          "Vata+Pitta": 0.7948
+        },
+        "confusion_matrix": [
+          [
+            52,
+            0,
+            0,
+            2,
+            12,
+            6
+          ],
+          [
+            0,
+            93,
+            0,
+            0,
+            0,
+            51
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            36
+          ],
+          [
+            0,
+            0,
+            0,
+            135,
+            0,
+            129
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            41,
+            0,
+            583
+          ]
+        ]
+      },
+      "sample_kapha_prediction": {
+        "predicted_dosha": "Kapha",
+        "confidence_pct": 93.31,
+        "class_probabilities_pct": {
+          "Kapha": 93.31,
+          "Pitta": 0.52,
+          "Pitta+Kapha": 2.02,
+          "Vata": 0.75,
+          "Vata+Kapha": 1.19,
+          "Vata+Pitta": 2.2
+        }
+      }
+    },
+    "mlp_neural_net": {
+      "name": "Multi-Layer Perceptron (Regularized Neural Net)",
+      "family": "Regularized Feedforward Neural Network",
+      "model_file": "c:\\Users\\Kulasi Lisaka\\Downloads\\AyuAllopia\\ai-service\\trained_models\\mlp_neural_net_model.pkl",
+      "model_size_kb": 203.1,
+      "train_time_sec": 0.2355,
+      "train_accuracy": 0.9975,
+      "inference_latency_ms": 4.294,
+      "holdout_80_20": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9867,
+        "brier_score": 0.0579
+      },
+      "standard_stratified_5fold": {
+        "accuracy": 0.9933,
+        "accuracy_fold_std": 0.0042,
+        "macro_f1": 0.9964,
+        "macro_f1_fold_std": 0.0023,
+        "weighted_f1": 0.9933,
+        "macro_precision": 0.9964,
+        "macro_recall": 0.9964,
+        "macro_auroc": 1.0,
+        "brier_score": 0.0422,
+        "ece": 0.0971,
+        "log_loss": 0.1212,
+        "per_class_f1": {
+          "Kapha": 1.0,
+          "Pitta": 1.0,
+          "Pitta+Kapha": 1.0,
+          "Vata": 0.9848,
+          "Vata+Kapha": 1.0,
+          "Vata+Pitta": 0.9936
+        },
+        "confusion_matrix": [
+          [
+            72,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            144,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            260,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            620
+          ]
+        ]
+      },
+      "unseen_patient_group_5fold": {
+        "accuracy": 0.7542,
+        "accuracy_fold_std": 0.0666,
+        "macro_f1": 0.5681,
+        "macro_f1_fold_std": 0.0694,
+        "weighted_f1": 0.7389,
+        "macro_precision": 0.62,
+        "macro_recall": 0.551,
+        "macro_auroc": 0.9154,
+        "brier_score": 0.3677,
+        "ece": 0.0929,
+        "log_loss": 0.6899,
+        "per_class_f1": {
+          "Kapha": 0.7222,
+          "Pitta": 0.6909,
+          "Pitta+Kapha": 0.2921,
+          "Vata": 0.7322,
+          "Vata+Kapha": 0.1356,
+          "Vata+Pitta": 0.8354
+        },
+        "confusion_matrix": [
+          [
+            52,
+            0,
+            13,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            95,
+            0,
+            0,
+            0,
+            49
+          ],
+          [
+            11,
+            0,
+            13,
+            9,
+            0,
+            15
+          ],
+          [
+            0,
+            0,
+            0,
+            175,
+            0,
+            89
+          ],
+          [
+            9,
+            8,
+            15,
+            0,
+            4,
+            12
+          ],
+          [
+            0,
+            28,
+            0,
+            30,
+            0,
+            566
+          ]
+        ]
+      },
+      "sample_kapha_prediction": {
+        "predicted_dosha": "Kapha",
+        "confidence_pct": 95.58,
+        "class_probabilities_pct": {
+          "Kapha": 95.58,
+          "Pitta": 0.02,
+          "Pitta+Kapha": 3.32,
+          "Vata": 0.0,
+          "Vata+Kapha": 1.08,
+          "Vata+Pitta": 0.01
+        }
+      }
+    },
+    "upgraded_dual_dosha_mlp": {
+      "name": "Upgraded Dual-Dosha MLP (Domain + Bagged + Prior-Adj)",
+      "family": "Domain-Informed 5-Seed Bagged Neural Network",
+      "model_file": "c:\\Users\\Kulasi Lisaka\\Downloads\\AyuAllopia\\ai-service\\trained_models\\upgraded_dual_dosha_mlp.pkl",
+      "model_size_kb": 866.01,
+      "train_time_sec": 0.9361,
+      "train_accuracy": 1.0,
+      "inference_latency_ms": 9.152,
+      "holdout_80_20": {
+        "accuracy": 0.9667,
+        "macro_f1": 0.9743,
+        "brier_score": 0.0576
+      },
+      "standard_stratified_5fold": {
+        "accuracy": 0.995,
+        "accuracy_fold_std": 0.01,
+        "macro_f1": 0.9973,
+        "macro_f1_fold_std": 0.0053,
+        "weighted_f1": 0.995,
+        "macro_precision": 0.9963,
+        "macro_recall": 0.9984,
+        "macro_auroc": 1.0,
+        "brier_score": 0.0498,
+        "ece": 0.1236,
+        "log_loss": 0.1473,
+        "per_class_f1": {
+          "Kapha": 1.0,
+          "Pitta": 1.0,
+          "Pitta+Kapha": 1.0,
+          "Vata": 0.9888,
+          "Vata+Kapha": 1.0,
+          "Vata+Pitta": 0.9952
+        },
+        "confusion_matrix": [
+          [
+            72,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            144,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            264,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            618
+          ]
+        ]
+      },
+      "unseen_patient_group_5fold": {
+        "accuracy": 0.8,
+        "accuracy_fold_std": 0.0548,
+        "macro_f1": 0.7511,
+        "macro_f1_fold_std": 0.1011,
+        "weighted_f1": 0.8002,
+        "macro_precision": 0.7758,
+        "macro_recall": 0.7472,
+        "macro_auroc": 0.9593,
+        "brier_score": 0.2983,
+        "ece": 0.0641,
+        "log_loss": 0.5243,
+        "per_class_f1": {
+          "Kapha": 0.8,
+          "Pitta": 0.7826,
+          "Pitta+Kapha": 0.6,
+          "Vata": 0.7143,
+          "Vata+Kapha": 0.75,
+          "Vata+Pitta": 0.8598
+        },
+        "confusion_matrix": [
+          [
+            48,
+            0,
+            12,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            108,
+            0,
+            0,
+            0,
+            36
+          ],
+          [
+            0,
+            0,
+            36,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            180,
+            0,
+            72
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            36,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            48,
+            0,
+            552
+          ]
+        ]
+      },
+      "sample_kapha_prediction": {
+        "predicted_dosha": "Kapha",
+        "confidence_pct": 94.84,
+        "class_probabilities_pct": {
+          "Kapha": 94.84,
+          "Pitta": 0.16,
+          "Pitta+Kapha": 2.92,
+          "Vata": 0.13,
+          "Vata+Kapha": 1.42,
+          "Vata+Pitta": 0.53
+        }
+      }
+    }
+  }
+}
