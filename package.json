@@ -1,0 +1,14 @@
+{
+  "name": "ayuallopia-prakrthi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AyuAllopia Prakrthi — Standalone AI Ayurvedic Constitutional Clinical Decision-Support System",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "backend\\.venv\\Scripts\\uvicorn.exe main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "test:backend": "backend\\.venv\\Scripts\\python.exe backend\\verify_backend.py"
+  }
+}
