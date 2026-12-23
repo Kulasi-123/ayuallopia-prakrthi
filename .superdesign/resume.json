@@ -1,0 +1,42 @@
+﻿{
+    "targets":  {
+                    "overview":  {
+                                     "baselineDraftId":  "6c53001e-2af7-465e-a681-761a19a41390",
+                                     "model":  "gemini-3.1-pro",
+                                     "activeDraftId":  "6c53001e-2af7-465e-a681-761a19a41390",
+                                     "title":  "Overview Landing Page",
+                                     "candidates":  [
+                                                        {
+                                                            "draftId":  "e6b42e99-5117-4dfe-b2d6-87ea2f61d02e",
+                                                            "title":  "AyuAllopia Prakrthi - Editorial Overview",
+                                                            "direction":  "Editorial Ayurvedic Consultation Ledger"
+                                                        },
+                                                        {
+                                                            "draftId":  "a9c12f1a-7a1a-412d-8067-864cfa70ed38",
+                                                            "title":  "AyuAllopia Prakrthi AI - Botanical Atelier Overview",
+                                                            "direction":  "Warm Tactile Botanical Atelier"
+                                                        }
+                                                    ],
+                                     "route":  "/",
+                                     "contextFiles":  [
+                                                          ".superdesign/design-system.md",
+                                                          "frontend/src/app/globals.css",
+                                                          "frontend/src/components/Header.tsx",
+                                                          "frontend/src/components/HeroLanding.tsx",
+                                                          "frontend/src/components/TridoshaMandala.tsx",
+                                                          "frontend/src/components/DisclaimerBar.tsx"
+                                                      ],
+                                     "fingerprints":  {
+                                                          "frontend/src/components/Header.tsx":  "b22e63c30e4557230ccd63e1551f68fb4dd61232dc1dc2ca9c7b394e556f5b18",
+                                                          ".superdesign/design-system.md":  "15409dbeaed3ace3ce9f687204d896ad9fea18201a25a06779a349e24dda8c8b",
+                                                          "frontend/src/components/HeroLanding.tsx":  "3c0c1b624503639d233d70f9a9ade2a1f3e0e803699543efe5242a44a8673573",
+                                                          "frontend/src/app/globals.css":  "fce7f8985406d0e74e6043c5de7027a9451aebe911b86017e741cd7a8dc509c1",
+                                                          "frontend/src/components/TridoshaMandala.tsx":  "6505aed270e18f9eca0e6d699a9c03bb4ffdc77050c45a90b225d3483a2de0f9",
+                                                          "frontend/src/components/DisclaimerBar.tsx":  "c57c287d0a818ed81d9134e667aa9decd1d6e640c4b6f329c529318e96d3dd5a"
+                                                      }
+                                 }
+                },
+    "canvasUrl":  "https://superdesign.dev/teams/435ec1c1-931d-49c7-ba62-36a9afd568f5/projects/9e88b5f5-105c-4e1c-bfe4-276d0cf5a562",
+    "version":  1,
+    "projectId":  "9e88b5f5-105c-4e1c-bfe4-276d0cf5a562"
+}
