@@ -1,7 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Zero-PII SQLite Persistence Layer for Longitudinal Vikriti Tracking & Practitioner Sign-Off.
+Zero-PII Persistence Layer for Longitudinal Vikriti Tracking & Practitioner Sign-Off.
 Compliant with Sri Lanka PDPA No. 9 of 2022 & UK GDPR (stores anonymous patient codes only).
+
+Supports:
+  1. Persistent Postgres (e.g. Neon Postgres via Vercel Storage) when `DATABASE_URL`
+     or `POSTGRES_URL` is configured.
+  2. Automatic SQLite fallback (local `backend/data/prakrthi_clinical.db`, or `/tmp`
+     on read-only serverless filesystems like Vercel when Postgres is not yet attached).
 """
 
 import json
@@ -9,17 +15,35 @@ import os
 import sqlite3
 import tempfile
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
+
+try:
+    import psycopg
+    from psycopg.rows import dict_row
+except ImportError:
+    psycopg = None  # type: ignore
+    dict_row = None  # type: ignore
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-def _resolve_db_path() -> str:
+def _get_postgres_url() -> Optional[str]:
+    url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or os.getenv("POSTGRES_PRISMA_URL")
+    if url and url.startswith(("postgres://", "postgresql://")):
+        return url
+    return None
+
+
+def _is_postgres_enabled() -> bool:
+    return bool(_get_postgres_url() and psycopg is not None)
+
+
+def _resolve_sqlite_path() -> str:
     env_path = os.getenv("DATABASE_PATH")
     if env_path:
         return env_path
-    # Vercel Serverless Functions have a read-only deployment filesystem; /tmp is writable.
     if os.getenv("VERCEL"):
         return os.path.join(tempfile.gettempdir(), "prakrthi_clinical.db")
     local_dir = os.path.join(BASE_DIR, "data")
@@ -32,19 +56,55 @@ def _resolve_db_path() -> str:
     return os.path.join(tempfile.gettempdir(), "prakrthi_clinical.db")
 
 
-DB_PATH = _resolve_db_path()
+DB_PATH = _resolve_sqlite_path()
 
 
-def _get_conn() -> sqlite3.Connection:
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+def get_storage_info() -> dict[str, Any]:
+    if _is_postgres_enabled():
+        return {"engine": "postgres", "persistent": True}
+    return {
+        "engine": "sqlite",
+        "persistent": not bool(os.getenv("VERCEL")),
+        "path": DB_PATH,
+    }
+
+
+def _adapt_sql(sql: str) -> str:
+    return sql.replace("?", "%s") if _is_postgres_enabled() else sql
+
+
+@contextmanager
+def _db_cursor() -> Iterator[Any]:
+    if _is_postgres_enabled():
+        pg_url = _get_postgres_url()
+        conn = psycopg.connect(pg_url, row_factory=dict_row)  # type: ignore
+        try:
+            with conn.cursor() as cur:
+                yield cur
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+    else:
+        os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        try:
+            cur = conn.cursor()
+            yield cur
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
 
 def init_db() -> None:
-    with _get_conn() as conn:
-        conn.execute(
+    with _db_cursor() as cur:
+        cur.execute(
             """
             CREATE TABLE IF NOT EXISTS assessments (
                 id TEXT PRIMARY KEY,
@@ -69,18 +129,17 @@ def init_db() -> None:
             )
             """
         )
-        conn.execute(
+        cur.execute(
             "CREATE INDEX IF NOT EXISTS idx_patient_code_created ON assessments (patient_code, created_at)"
         )
-        conn.commit()
-
-        # Seed 3 realistic longitudinal demo visits for anonymous code PT-DEMO-01 if table is empty
-        count = conn.execute("SELECT COUNT(*) FROM assessments").fetchone()[0]
+        cur.execute("SELECT COUNT(*) AS cnt FROM assessments")
+        row = cur.fetchone()
+        count = row["cnt"] if isinstance(row, dict) else row[0]
         if count == 0:
-            _seed_demo_visits(conn)
+            _seed_demo_visits(cur)
 
 
-def _seed_demo_visits(conn: sqlite3.Connection) -> None:
+def _seed_demo_visits(cur: Any) -> None:
     now = datetime.now(timezone.utc)
     demo_visits = [
         {
@@ -127,6 +186,19 @@ def _seed_demo_visits(conn: sqlite3.Connection) -> None:
         },
     ]
 
+    sql = _adapt_sql(
+        """
+        INSERT INTO assessments (
+            id, patient_code, visit_label, created_at, model_key,
+            dominant_dosha, display_dosha, confidence,
+            vata_score, pitta_score, kapha_score,
+            vikrthi_state, calibration_tier,
+            responses_json, full_result_json,
+            practitioner_status, practitioner_notes, verified_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """
+    )
+
     for item in demo_visits:
         ts = (now - timedelta(days=item["days_ago"])).isoformat()
         rec_id = str(uuid.uuid4())
@@ -141,17 +213,8 @@ def _seed_demo_visits(conn: sqlite3.Connection) -> None:
             "calibration_tier": item["calibration_tier"],
             "seeded_demo": True,
         }
-        conn.execute(
-            """
-            INSERT INTO assessments (
-                id, patient_code, visit_label, created_at, model_key,
-                dominant_dosha, display_dosha, confidence,
-                vata_score, pitta_score, kapha_score,
-                vikrthi_state, calibration_tier,
-                responses_json, full_result_json,
-                practitioner_status, practitioner_notes, verified_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
+        cur.execute(
+            sql,
             (
                 rec_id,
                 "PT-DEMO-01",
@@ -173,7 +236,6 @@ def _seed_demo_visits(conn: sqlite3.Connection) -> None:
                 ts,
             ),
         )
-    conn.commit()
 
 
 def save_assessment(
@@ -187,17 +249,21 @@ def save_assessment(
     now = datetime.now(timezone.utc).isoformat()
     clean_code = (patient_code or "PT-ANON").strip().upper()[:24]
 
-    with _get_conn() as conn:
-        conn.execute(
-            """
-            INSERT INTO assessments (
-                id, patient_code, visit_label, created_at, model_key,
-                dominant_dosha, display_dosha, confidence,
-                vata_score, pitta_score, kapha_score,
-                vikrthi_state, calibration_tier,
-                responses_json, full_result_json, practitioner_status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')
-            """,
+    sql = _adapt_sql(
+        """
+        INSERT INTO assessments (
+            id, patient_code, visit_label, created_at, model_key,
+            dominant_dosha, display_dosha, confidence,
+            vata_score, pitta_score, kapha_score,
+            vikrthi_state, calibration_tier,
+            responses_json, full_result_json, practitioner_status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')
+        """
+    )
+
+    with _db_cursor() as cur:
+        cur.execute(
+            sql,
             (
                 rec_id,
                 clean_code,
@@ -216,7 +282,6 @@ def save_assessment(
                 json.dumps(result, ensure_ascii=False),
             ),
         )
-        conn.commit()
 
     return {
         "id": rec_id,
@@ -226,7 +291,7 @@ def save_assessment(
     }
 
 
-def _row_to_dict(row: sqlite3.Row, include_full: bool = False) -> dict[str, Any]:
+def _row_to_dict(row: Any, include_full: bool = False) -> dict[str, Any]:
     data = {
         "id": row["id"],
         "patient_code": row["patient_code"],
@@ -235,10 +300,10 @@ def _row_to_dict(row: sqlite3.Row, include_full: bool = False) -> dict[str, Any]
         "model_key": row["model_key"],
         "dominant_dosha": row["dominant_dosha"],
         "display_dosha": row["display_dosha"],
-        "confidence": row["confidence"],
-        "vata_score": row["vata_score"],
-        "pitta_score": row["pitta_score"],
-        "kapha_score": row["kapha_score"],
+        "confidence": float(row["confidence"]),
+        "vata_score": float(row["vata_score"]),
+        "pitta_score": float(row["pitta_score"]),
+        "kapha_score": float(row["kapha_score"]),
         "vikrthi_state": row["vikrthi_state"],
         "calibration_tier": row["calibration_tier"],
         "practitioner_status": row["practitioner_status"],
@@ -259,45 +324,60 @@ def _row_to_dict(row: sqlite3.Row, include_full: bool = False) -> dict[str, Any]
 
 
 def list_assessments(patient_code: Optional[str] = None, limit: int = 50) -> list[dict[str, Any]]:
-    with _get_conn() as conn:
+    with _db_cursor() as cur:
         if patient_code:
-            rows = conn.execute(
-                "SELECT * FROM assessments WHERE UPPER(patient_code) = UPPER(?) ORDER BY created_at DESC LIMIT ?",
+            cur.execute(
+                _adapt_sql(
+                    "SELECT * FROM assessments WHERE UPPER(patient_code) = UPPER(?) ORDER BY created_at DESC LIMIT ?"
+                ),
                 (patient_code.strip(), limit),
-            ).fetchall()
+            )
         else:
-            rows = conn.execute(
-                "SELECT * FROM assessments ORDER BY created_at DESC LIMIT ?",
+            cur.execute(
+                _adapt_sql("SELECT * FROM assessments ORDER BY created_at DESC LIMIT ?"),
                 (limit,),
-            ).fetchall()
+            )
+        rows = cur.fetchall()
     return [_row_to_dict(r, include_full=False) for r in rows]
 
 
 def get_assessment(assessment_id: str) -> Optional[dict[str, Any]]:
-    with _get_conn() as conn:
-        row = conn.execute("SELECT * FROM assessments WHERE id = ?", (assessment_id,)).fetchone()
+    with _db_cursor() as cur:
+        cur.execute(_adapt_sql("SELECT * FROM assessments WHERE id = ?"), (assessment_id,))
+        row = cur.fetchone()
     return _row_to_dict(row, include_full=True) if row else None
 
 
 def get_patient_codes() -> list[dict[str, Any]]:
-    with _get_conn() as conn:
-        rows = conn.execute(
+    with _db_cursor() as cur:
+        cur.execute(
             """
-            SELECT patient_code, COUNT(*) as visit_count, MAX(created_at) as last_visit
+            SELECT patient_code, COUNT(*) AS visit_count, MAX(created_at) AS last_visit
             FROM assessments
             GROUP BY patient_code
             ORDER BY last_visit DESC
             """
-        ).fetchall()
-    return [dict(r) for r in rows]
+        )
+        rows = cur.fetchall()
+    return [
+        {
+            "patient_code": r["patient_code"],
+            "visit_count": int(r["visit_count"]),
+            "last_visit": r["last_visit"],
+        }
+        for r in rows
+    ]
 
 
 def get_patient_trend(patient_code: str) -> dict[str, Any]:
-    with _get_conn() as conn:
-        rows = conn.execute(
-            "SELECT * FROM assessments WHERE UPPER(patient_code) = UPPER(?) ORDER BY created_at ASC",
+    with _db_cursor() as cur:
+        cur.execute(
+            _adapt_sql(
+                "SELECT * FROM assessments WHERE UPPER(patient_code) = UPPER(?) ORDER BY created_at ASC"
+            ),
             (patient_code.strip(),),
-        ).fetchall()
+        )
+        rows = cur.fetchall()
 
     visits = [_row_to_dict(r, include_full=False) for r in rows]
     delta = None
@@ -334,25 +414,26 @@ def update_signoff(
     valid = {"pending", "verified", "adjusted"}
     clean_status = status if status in valid else "verified"
     now = datetime.now(timezone.utc).isoformat()
-    with _get_conn() as conn:
-        cur = conn.execute(
-            """
-            UPDATE assessments
-            SET practitioner_status = ?, practitioner_notes = ?,
-                practitioner_override_dosha = ?, verified_at = ?
-            WHERE id = ?
-            """,
+    with _db_cursor() as cur:
+        cur.execute(
+            _adapt_sql(
+                """
+                UPDATE assessments
+                SET practitioner_status = ?, practitioner_notes = ?,
+                    practitioner_override_dosha = ?, verified_at = ?
+                WHERE id = ?
+                """
+            ),
             (clean_status, notes.strip()[:1000], override_dosha.strip()[:40], now, assessment_id),
         )
-        conn.commit()
         if cur.rowcount == 0:
             return None
-        row = conn.execute("SELECT * FROM assessments WHERE id = ?", (assessment_id,)).fetchone()
-    return _row_to_dict(row, include_full=False)
+        cur.execute(_adapt_sql("SELECT * FROM assessments WHERE id = ?"), (assessment_id,))
+        row = cur.fetchone()
+    return _row_to_dict(row, include_full=False) if row else None
 
 
 def delete_assessment(assessment_id: str) -> bool:
-    with _get_conn() as conn:
-        cur = conn.execute("DELETE FROM assessments WHERE id = ?", (assessment_id,))
-        conn.commit()
+    with _db_cursor() as cur:
+        cur.execute(_adapt_sql("DELETE FROM assessments WHERE id = ?"), (assessment_id,))
         return cur.rowcount > 0

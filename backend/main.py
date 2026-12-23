@@ -294,6 +294,7 @@ def health():
         "dataset_rows": int(len(_df)),
         "feature_count": len(FEATURE_COLS),
         "zero_pii_compliant": True,
+        "storage": database.get_storage_info(),
     }
 
 
