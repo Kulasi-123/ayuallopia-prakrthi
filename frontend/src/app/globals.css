@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+
+  --color-parchment: #FAF7F2;
+  --color-alabaster: #F2ECE1;
+  --color-sand: #E6DDD0;
+  --color-forest: #143A2E;
+  --color-forest-deep: #0D2920;
+  --color-forest-soft: #1F5745;
+  --color-saffron: #C58B2A;
+  --color-saffron-soft: #F6EAD3;
+  --color-ink: #1C2420;
+  --color-ink-muted: #5A6660;
+
+  --color-vata: #4A689A;
+  --color-pitta: #D1582A;
+  --color-kapha: #1E7A5F;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(30, 122, 95, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 92% 8%, rgba(197, 139, 42, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(74, 104, 154, 0.05) 0%, transparent 60%);
+  color: #1C2420;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Botanical editorial card surfaces */
+.atelier-card {
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 58, 46, 0.1);
+  box-shadow:
+    0 1px 2px rgba(20, 58, 46, 0.04),
+    0 12px 32px -12px rgba(20, 58, 46, 0.08);
+}
+
+.atelier-card-warm {
+  background: linear-gradient(145deg, rgba(255, 253, 249, 0.95), rgba(246, 239, 227, 0.85));
+  border: 1px solid rgba(197, 139, 42, 0.22);
+  box-shadow: 0 12px 32px -12px rgba(197, 139, 42, 0.12);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2ECE1;
+}
+::-webkit-scrollbar-thumb {
+  background: #C7BFB2;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9B9385;
+}
+
+/* Print clinical report formatting */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .atelier-card,
+  .atelier-card-warm {
+    box-shadow: none !important;
+    border: 1px solid #d5d5d5 !important;
+    break-inside: avoid;
+  }
+}
