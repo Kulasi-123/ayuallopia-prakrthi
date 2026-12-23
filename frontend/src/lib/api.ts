@@ -206,10 +206,19 @@ export interface RagResponse {
   sources: string[];
 }
 
-const API_BASE = "";
+function resolveApiUrl(path: string): string {
+  // Browser requests use same-origin /api/* paths routed by vercel.json rewrites
+  if (typeof window !== "undefined") {
+    return path;
+  }
+  // Server-side calls use Vercel Service Binding (`BACKEND_URL`) with local dev fallback
+  const baseUrl =
+    process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  return new URL(path.replace(/^\//, ""), baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`).toString();
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(resolveApiUrl(path), {
     ...init,
     headers: {
       "Content-Type": "application/json",

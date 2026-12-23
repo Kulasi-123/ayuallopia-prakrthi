@@ -7,12 +7,32 @@ Compliant with Sri Lanka PDPA No. 9 of 2022 & UK GDPR (stores anonymous patient 
 import json
 import os
 import sqlite3
+import tempfile
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "data", "prakrthi_clinical.db")
+
+
+def _resolve_db_path() -> str:
+    env_path = os.getenv("DATABASE_PATH")
+    if env_path:
+        return env_path
+    # Vercel Serverless Functions have a read-only deployment filesystem; /tmp is writable.
+    if os.getenv("VERCEL"):
+        return os.path.join(tempfile.gettempdir(), "prakrthi_clinical.db")
+    local_dir = os.path.join(BASE_DIR, "data")
+    try:
+        os.makedirs(local_dir, exist_ok=True)
+        if os.access(local_dir, os.W_OK):
+            return os.path.join(local_dir, "prakrthi_clinical.db")
+    except OSError:
+        pass
+    return os.path.join(tempfile.gettempdir(), "prakrthi_clinical.db")
+
+
+DB_PATH = _resolve_db_path()
 
 
 def _get_conn() -> sqlite3.Connection:

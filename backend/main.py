@@ -100,6 +100,9 @@ app = FastAPI(
     title="AyuAllopia — AI Prakrthi & Vikrthi Clinical Decision-Support API",
     version="3.0.0",
     description="Calibrated Multi-Model ML, Marginal SHAP XAI, SLAMC/ICD-11 RAG & Zero-PII Longitudinal Vikriti API",
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
 )
 
 app.add_middleware(
