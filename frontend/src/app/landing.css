@@ -1,0 +1,536 @@
+/* Landing Page Design System — Strict Part B Tokens */
+
+.landing-shell {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-style: normal;
+  background-color: #000000;
+  color: #ffffff;
+  color-scheme: dark;
+  --ease-landing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-shell * {
+  font-style: normal !important;
+}
+
+.landing-mono {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Hero text gradient (the only permitted gradient, text only) */
+.hero-heading-gradient {
+  background-image: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Named Text Styles (B1) — Tailwind default scale steps only */
+.heading-1 {
+  font-size: 3.75rem; /* 60px text-6xl */
+  line-height: 1; /* 60px */
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.heading-2 {
+  font-size: 3rem; /* 48px text-5xl */
+  line-height: 1; /* 48px */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-3 {
+  font-size: 2.25rem; /* 36px text-4xl */
+  line-height: 2.5rem; /* 40px */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-4 {
+  font-size: 1.875rem; /* 30px text-3xl */
+  line-height: 2.25rem; /* 36px */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heading-5 {
+  font-size: 1.5rem; /* 24px text-2xl */
+  line-height: 2rem; /* 32px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.heading-6 {
+  font-size: 1.25rem; /* 20px text-xl */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.title-1 {
+  font-size: 1.25rem; /* 20px text-xl */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.title-2 {
+  font-size: 1.125rem; /* 18px text-lg */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.title-3 {
+  font-size: 1rem; /* 16px text-base */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 500;
+}
+
+.title-4 {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 500;
+}
+
+.title-5 {
+  font-size: 0.75rem; /* 12px text-xs */
+  line-height: 1rem; /* 16px */
+  font-weight: 500;
+}
+
+.body-1 {
+  font-size: 1rem; /* 16px text-base */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.body-2 {
+  font-size: 1rem; /* 16px text-base */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.body-3 {
+  font-size: 1rem; /* 16px text-base */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-4 {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.body-5 {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.body-6 {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-lg {
+  font-size: 1.125rem; /* 18px text-lg */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 600;
+}
+
+.button-md {
+  font-size: 1rem; /* 16px text-base */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 600;
+}
+
+.button-sm {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 600;
+}
+
+.button-xsm {
+  font-size: 0.75rem; /* 12px text-xs */
+  line-height: 1rem; /* 16px */
+  font-weight: 600;
+}
+
+.caption-1 {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 500;
+}
+
+.caption-2 {
+  font-size: 0.875rem; /* 14px text-sm */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 400;
+}
+
+.caption-3 {
+  font-size: 0.75rem; /* 12px text-xs */
+  line-height: 1rem; /* 16px */
+  font-weight: 600;
+}
+
+.caption-4 {
+  font-size: 0.75rem; /* 12px text-xs */
+  line-height: 1rem; /* 16px */
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem; /* 12px text-xs */
+  line-height: 1rem; /* 16px */
+  font-weight: 400;
+}
+
+/* Responsive hero & tagline display helpers snapping strictly to named scale steps */
+.landing-hero-title {
+  font-size: 2.25rem; /* Heading 3: 36 / 40 on narrow viewports */
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .landing-hero-title {
+    font-size: 3rem; /* Heading 2: 48 / 48 */
+    line-height: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-hero-title {
+    font-size: 3.75rem; /* Heading 1: 60 / 60 */
+    line-height: 1;
+  }
+}
+
+.landing-tagline-title {
+  font-size: 1.875rem; /* Heading 4: 30 / 36 on mobile */
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .landing-tagline-title {
+    font-size: 3rem; /* Heading 2: 48 / 48 on desktop */
+    line-height: 1;
+  }
+}
+
+/* Scroll reveal (B7) — transform and opacity only, base curve */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tagline word reveal (B11) */
+.tagline-word {
+  display: inline-block;
+  opacity: 0.3;
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tagline-word[data-active="true"] {
+  opacity: 1;
+}
+
+/* Mobile menu staggered link entrance (B7) */
+.mobile-nav-link {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-nav-link[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus ring & interactive press feedback (B9) */
+.landing-focus:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.landing-press {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-press:active {
+  transform: scale(0.98);
+}
+
+/* Skeleton shimmer using opacity only (no background gradients) */
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.landing-skeleton {
+  animation: skeletonPulse 1400ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Living moving image animations (B7: transform & opacity only) */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1.2%, 0.8%, 0);
+  }
+}
+
+@keyframes kenBurnsDriftAlt {
+  0% {
+    transform: scale(1.08) translate3d(1%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.02) translate3d(-1%, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(0.5%, -1.2%, 0);
+  }
+}
+
+@keyframes kineticStripScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tridoshaOrbitSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tridoshaOrbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes breathOpacity {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.ken-burns-a {
+  animation: kenBurnsSlow 22s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.ken-burns-b {
+  animation: kenBurnsDriftAlt 26s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.ken-burns-bg {
+  animation: kenBurnsSlow 32s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+/* Portrait tablet & smartphone responsive framing for the 5 widescreen background scenes */
+.bg-scene-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-scene-ambient {
+  display: none;
+}
+
+.bg-scene-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@keyframes kenBurnsPortrait {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(0, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0.6%, 0);
+  }
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .bg-scene-ambient {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 55%;
+    filter: blur(28px) saturate(1.1);
+    transform: scale(1.14);
+    opacity: 0.55;
+  }
+
+  .bg-scene-main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000000 15%,
+      #000000 85%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000000 15%,
+      #000000 85%,
+      transparent 100%
+    );
+  }
+
+  .bg-scene-main.ken-burns-bg,
+  .bg-scene-main.ken-burns-b {
+    animation-name: kenBurnsPortrait;
+    animation-duration: 28s;
+  }
+}
+
+.kinetic-strip-track {
+  display: flex;
+  width: max-content;
+  animation: kineticStripScroll 42s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.kinetic-strip-viewport:hover .kinetic-strip-track,
+.kinetic-strip-viewport:focus-within .kinetic-strip-track {
+  animation-play-state: paused;
+}
+
+.orbit-cw {
+  transform-origin: center;
+  animation: tridoshaOrbitSlow 48s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.orbit-ccw {
+  transform-origin: center;
+  animation: tridoshaOrbitReverse 36s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.breath-node {
+  transform-origin: center;
+  animation: breathOpacity 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Respect reduced motion everywhere (B7 & B11) */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    transform: none;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scroll-reveal[data-visible="true"] {
+    transform: none;
+  }
+  .tagline-word {
+    opacity: 1;
+    transition: none;
+  }
+  .mobile-nav-link {
+    transform: none;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .landing-press:active {
+    transform: none;
+  }
+  .landing-skeleton {
+    animation: none;
+    opacity: 0.7;
+  }
+  .ken-burns-a,
+  .ken-burns-b,
+  .ken-burns-bg,
+  .kinetic-strip-track,
+  .orbit-cw,
+  .orbit-ccw,
+  .breath-node {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1;
+  }
+}

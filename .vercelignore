@@ -8,6 +8,8 @@ backend/verify_backend.py
 backend/verify_presets.py
 frontend/node_modules
 frontend/.next
+frontend/tsconfig.tsbuildinfo
+.agents
 .superdesign
 .git
 start.ps1

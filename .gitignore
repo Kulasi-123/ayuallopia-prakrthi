@@ -11,8 +11,12 @@ backend/data/*.db-wal
 frontend/node_modules/
 frontend/.next/
 frontend/out/
+*.tsbuildinfo
 node_modules/
 npm-debug.log*
+
+# Local agent / tooling directories
+.agents/
 
 # Superdesign temp files
 .superdesign/tmp/

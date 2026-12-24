@@ -1,213 +1,134 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { LandingNav } from "@/components/landing/LandingNav";
+import { HeroClinicalPreview } from "@/components/landing/HeroClinicalPreview";
+import { HeroIntroVideo } from "@/components/landing/HeroIntroVideo";
+import { BotanicalKineticStrip } from "@/components/landing/LivingMedia";
+import { CommonBackgroundSlideshow } from "@/components/landing/CommonBackgroundSlideshow";
+import { LandingSections } from "@/components/landing/LandingSections";
+import { LANDING_FAQS } from "@/data/landingData";
+import "./landing.css";
 
-import { useEffect, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Header, type AppView } from "@/components/Header";
-import { HeroLanding } from "@/components/HeroLanding";
-import { AssessmentWizard } from "@/components/AssessmentWizard";
-import { ResultsDashboard } from "@/components/ResultsDashboard";
-import { ModelLab } from "@/components/ModelLab";
-import { RagAssistant } from "@/components/RagAssistant";
-import { LongitudinalHistory } from "@/components/LongitudinalHistory";
-import { DisclaimerBar } from "@/components/DisclaimerBar";
-import { CLINICAL_PRESETS } from "@/data/presets";
-import { WIZARD_STEPS } from "@/data/questions";
-import { api, type AssessmentResult, type HistoryRecord, type ModelMeta } from "@/lib/api";
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: LANDING_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 
 export default function HomePage() {
-  const [activeView, setActiveView] = useState<AppView>("overview");
-  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
-  const [models, setModels] = useState<ModelMeta[]>([]);
-
-  // Wizard & Report state
-  const [currentStep, setCurrentStep] = useState(0);
-  const [responses, setResponses] = useState<Record<string, string>>({});
-  const [selectedModel, setSelectedModel] = useState("upgraded_dual_dosha_mlp");
-  const [patientCode, setPatientCode] = useState("PT-2026-01");
-  const [visitLabel, setVisitLabel] = useState("Initial Consultation");
-  const [saveToHistory, setSaveToHistory] = useState(true);
-
-  const [result, setResult] = useState<AssessmentResult | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [switchingModel, setSwitchingModel] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [ragDoshaContext, setRagDoshaContext] = useState<string | null>(null);
-
-  const scrollToTop = useCallback(() => {
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    }
-  }, []);
-
-  const handleNavigate = useCallback(
-    (view: AppView) => {
-      setActiveView(view);
-      scrollToTop();
-    },
-    [scrollToTop]
-  );
-
-  // Ensure any view or wizard/report transition smoothly glides to the top
-  useEffect(() => {
-    scrollToTop();
-  }, [activeView, result, scrollToTop]);
-
-  useEffect(() => {
-    api
-      .health()
-      .then(() => setApiOnline(true))
-      .catch(() => setApiOnline(false));
-
-    api
-      .models()
-      .then((res) => setModels(res.models))
-      .catch(() => {});
-  }, []);
-
-  const runAssessment = async (
-    overrideResponses?: Record<string, string>,
-    overrideModel?: string,
-    overrideCode?: string,
-    overrideLabel?: string,
-    persist?: boolean
-  ) => {
-    const respPayload = overrideResponses ?? responses;
-    const modelKey = overrideModel ?? selectedModel;
-    const isModelSwitch = Boolean(overrideModel && result);
-
-    if (isModelSwitch) setSwitchingModel(true);
-    else setLoading(true);
-    setErrorMsg(null);
-
-    try {
-      const data = await api.assess({
-        responses: respPayload,
-        model_key: modelKey,
-        patient_code: overrideCode ?? patientCode,
-        visit_label: overrideLabel ?? visitLabel,
-        save_to_history: persist ?? (isModelSwitch ? false : saveToHistory),
-        include_consensus: true,
-      });
-      setResult(data);
-      setSelectedModel(modelKey);
-      setRagDoshaContext(data.dominant_dosha);
-      setActiveView("assess");
-      scrollToTop();
-    } catch (e) {
-      setErrorMsg(
-        e instanceof Error
-          ? e.message
-          : "Could not reach the FastAPI backend on port 8000. Start the Python backend and retry."
-      );
-    } finally {
-      setLoading(false);
-      setSwitchingModel(false);
-    }
-  };
-
-  const handleStartDemoPreset = (presetKey: string) => {
-    const found = CLINICAL_PRESETS.find((p) => p.key === presetKey);
-    if (!found) {
-      handleNavigate("assess");
-      return;
-    }
-    setResponses({ ...found.responses });
-    setPatientCode(found.patientCode);
-    setVisitLabel(`Viva Demo · ${found.label}`);
-    setCurrentStep(WIZARD_STEPS.length - 1);
-    runAssessment(found.responses, selectedModel, found.patientCode, `Viva Demo · ${found.label}`, false);
-  };
-
-  const handleRetake = () => {
-    setResult(null);
-    setResponses({});
-    setCurrentStep(0);
-    setErrorMsg(null);
-    scrollToTop();
-  };
-
-  const handleOpenHistoryReport = (rec: HistoryRecord) => {
-    if (rec.full_result && rec.full_result.xai) {
-      if (rec.responses) setResponses(rec.responses);
-      setResult({ ...rec.full_result, assessment_id: rec.id, patient_code: rec.patient_code });
-      handleNavigate("assess");
-    }
-  };
-
-  const viewKey = activeView === "assess" ? `assess-${result ? "report" : "wizard"}` : activeView;
-
   return (
-    <div className="min-h-screen w-full flex flex-col overflow-x-clip">
-      <Header
-        activeView={activeView}
-        onNavigate={handleNavigate}
-        apiOnline={apiOnline}
-        hasActiveReport={Boolean(result)}
+    <div className="landing-shell relative min-h-screen w-full bg-[#000000] text-[#FFFFFF] overflow-x-clip">
+      {/* Common full page 5 scene Ayurvedic therapy background slideshow (3s interval) */}
+      <CommonBackgroundSlideshow />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
       />
 
-      <main className="flex-1 w-full min-w-0">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={viewKey}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="w-full min-w-0"
-          >
-            {activeView === "overview" && (
-              <HeroLanding
-                onNavigate={handleNavigate}
-                onStartDemoPreset={handleStartDemoPreset}
-              />
-            )}
+      {/* Skip to content link for keyboard users (B10) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] button-sm"
+      >
+        Skip to content
+      </a>
 
-            {activeView === "assess" &&
-              (result ? (
-                <ResultsDashboard
-                  result={result}
-                  onRetake={handleRetake}
-                  onSwitchModel={(modelKey) => runAssessment(responses, modelKey)}
-                  onOpenRagWithContext={(dosha) => {
-                    setRagDoshaContext(dosha);
-                    handleNavigate("rag");
-                  }}
-                  switchingModel={switchingModel}
-                />
-              ) : (
-                <AssessmentWizard
-                  currentStep={currentStep}
-                  setCurrentStep={setCurrentStep}
-                  responses={responses}
-                  setResponses={setResponses}
-                  selectedModel={selectedModel}
-                  setSelectedModel={setSelectedModel}
-                  models={models}
-                  patientCode={patientCode}
-                  setPatientCode={setPatientCode}
-                  visitLabel={visitLabel}
-                  setVisitLabel={setVisitLabel}
-                  saveToHistory={saveToHistory}
-                  setSaveToHistory={setSaveToHistory}
-                  loading={loading}
-                  errorMsg={errorMsg}
-                  onSubmit={() => runAssessment()}
-                  onReset={handleRetake}
-                />
-              ))}
+      <LandingNav />
 
-            {activeView === "lab" && <ModelLab />}
+      <main id="main-content" className="relative z-10 w-full">
+        {/* Section 1: Above the Fold Hero (A2 & B5) */}
+        <section
+          id="hero"
+          className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-24 sm:pb-20"
+        >
+          <div className="pt-8 sm:pt-12 flex flex-col items-start gap-12">
+            <div className="flex flex-col items-start gap-6 w-full">
+              <div className="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-[#181818] border border-[#313131]">
+                <CheckCircle size={14} weight="fill" className="text-[#52B788]" aria-hidden="true" />
+                <span className="caption-4 text-[#D4D4D4]">
+                  BSc Hons Computer Science · Module 6COSC023W · Calibrated Ayurvedic AI
+                </span>
+              </div>
 
-            {activeView === "rag" && <RagAssistant activeDoshaContext={ragDoshaContext} />}
+              <div className="flex flex-col gap-3 max-w-[680px]">
+                <h1 className="landing-hero-title inline-flex items-center gap-3 sm:gap-4">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 shrink-0"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9"
+                      stroke="#D4A359"
+                      strokeWidth="1.6"
+                      strokeDasharray="2 2"
+                    />
+                    <polygon
+                      points="12,5 18,16 6,16"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.6"
+                      fill="none"
+                    />
+                    <circle cx="12" cy="12.5" r="2" fill="#D4A359" />
+                  </svg>
+                  <span className="hero-heading-gradient">AyuAllopia</span>
+                </h1>
+                <p className="heading-5 text-[#D4D4D4]">
+                  Calibrated Prakriti analysis
+                  <br />
+                  for clinical Ayurveda
+                </p>
+              </div>
 
-            {activeView === "history" && (
-              <LongitudinalHistory onOpenReport={handleOpenHistoryReport} />
-            )}
-          </motion.div>
-        </AnimatePresence>
+              <p className="body-3 text-[#A3A3A3] max-w-[680px]">
+                Classify all six pure and dual dosha constitutions across 29 Lakshana traits with exact Marginal SHAP physiological drivers and deterministic WHO ICD 11 care plans.
+              </p>
+
+              {/* Single Primary CTA above the fold (A4 & B2: 8px vertical, 12px horizontal) */}
+              <div className="flex flex-col items-start gap-4 pt-2">
+                <Link
+                  href="/app?view=assess"
+                  className="landing-focus landing-press inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md"
+                >
+                  <span>Start clinical assessment</span>
+                  <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                </Link>
+
+                {/* Single proof signal directly beside CTA (A2 & A4) */}
+                <p className="caption-4 text-[#A3A3A3] landing-mono">
+                  80.0% unseen accuracy · 0.9593 AUROC · 0.0498 Brier score · 1,200 audited records
+                </p>
+              </div>
+            </div>
+
+            {/* Large landscape introductory video positioned above the fold while keeping the right side backdrop clear */}
+            <div className="w-full max-w-[880px]">
+              <HeroIntroVideo />
+            </div>
+
+            {/* Compact calibrating diagnostic preview placed cleanly beneath the introductory video */}
+            <div className="w-full max-w-md pt-2">
+              <HeroClinicalPreview />
+            </div>
+          </div>
+        </section>
+
+        {/* Continuous moving Ayurvedic visual monograph filmstrip */}
+        <BotanicalKineticStrip />
+
+        <LandingSections />
       </main>
-
-      <DisclaimerBar />
     </div>
   );
 }
