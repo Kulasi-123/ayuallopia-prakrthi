@@ -142,7 +142,7 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
       {/* Longitudinal Trend Chart Card */}
       {trend && visits.length > 0 && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 atelier-card rounded-2xl p-6 space-y-4">
+          <div className="lg:col-span-8 min-w-0 atelier-card rounded-2xl p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-serif text-2xl font-semibold text-forest">
@@ -218,7 +218,7 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
           </div>
 
           {/* Delta Summary Card */}
-          <div className="lg:col-span-4 atelier-card-warm rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-4 min-w-0 atelier-card-warm rounded-2xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#8E6114] font-semibold">
                 Vikriti Progression Summary

@@ -145,10 +145,10 @@ export function AssessmentWizard({
       {/* Main 2-Column Studio Layout */}
       <div className="grid lg:grid-cols-12 gap-7 items-start">
         {/* Left: Interactive 5-Step Wizard */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="lg:col-span-8 min-w-0 space-y-5">
           {/* Interactive Stepper Bar */}
-          <div className="atelier-card rounded-2xl p-4">
-            <div className="grid grid-cols-5 gap-2">
+          <div className="atelier-card rounded-2xl p-3 sm:p-4">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
               {WIZARD_STEPS.map((s, idx) => {
                 const doneCount = s.questions.filter((q) => Boolean(responses[q.id])).length;
                 const isDone = doneCount === s.questions.length;
@@ -324,7 +324,10 @@ export function AssessmentWizard({
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button
               type="button"
-              onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
+              onClick={() => {
+                setCurrentStep(Math.max(0, currentStep - 1));
+                window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+              }}
               disabled={currentStep === 0}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-parchment border border-forest/15 text-xs font-semibold text-forest hover:bg-alabaster disabled:opacity-40 cursor-pointer"
             >
@@ -336,7 +339,10 @@ export function AssessmentWizard({
               {currentStep < WIZARD_STEPS.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setCurrentStep(currentStep + 1)}
+                  onClick={() => {
+                    setCurrentStep(currentStep + 1);
+                    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                  }}
                   className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     stepComplete
                       ? "bg-forest text-parchment shadow-md hover:bg-forest-deep"
@@ -377,7 +383,7 @@ export function AssessmentWizard({
         </div>
 
         {/* Right: Sticky Clinical Compass & Inference Config Rail */}
-        <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+        <aside className="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-24">
           {/* Live Elemental Preview Compass */}
           <div className="atelier-card-warm rounded-3xl p-5 flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-[11px] mb-1">

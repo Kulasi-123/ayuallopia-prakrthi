@@ -61,7 +61,7 @@ export function HeroLanding({ onNavigate, onStartDemoPreset }: HeroLandingProps)
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="lg:col-span-7 space-y-6"
+          className="lg:col-span-7 min-w-0 space-y-6"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-soft/90 border border-saffron/30 text-xs font-medium text-[#7E5510]">
             <Sparkles className="w-3.5 h-3.5 text-saffron" />
@@ -131,7 +131,7 @@ export function HeroLanding({ onNavigate, onStartDemoPreset }: HeroLandingProps)
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="lg:col-span-5"
+          className="lg:col-span-5 min-w-0"
         >
           <div className="atelier-card-warm rounded-3xl p-6 sm:p-7 flex flex-col items-center relative overflow-hidden">
             <div className="w-full flex items-center justify-between text-xs mb-2">

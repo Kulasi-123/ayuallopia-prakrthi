@@ -225,7 +225,7 @@ export function ModelLab() {
       {/* Dual-Dosha Breakthrough + Per-Class F1 + Confusion Matrix */}
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Per-Class F1 Breakdown for Selected Model */}
-        <div className="lg:col-span-5 atelier-card rounded-2xl p-6 space-y-5">
+        <div className="lg:col-span-5 min-w-0 atelier-card rounded-2xl p-6 space-y-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-wider text-saffron font-semibold">
@@ -302,7 +302,7 @@ export function ModelLab() {
         </div>
 
         {/* Interactive Confusion Matrix Heatmap */}
-        <div className="lg:col-span-7 atelier-card rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-7 min-w-0 atelier-card rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-wider text-saffron font-semibold">

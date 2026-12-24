@@ -159,7 +159,7 @@ export function ResultsDashboard({
         animate={{ opacity: 1, y: 0 }}
         className="atelier-card-warm rounded-3xl p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center"
       >
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-forest text-parchment font-semibold">
               {result.is_dual_dosha ? "Dual-Dosha Constitution" : "Pure Single-Dosha Constitution"}
@@ -242,7 +242,7 @@ export function ResultsDashboard({
         </div>
 
         {/* Right: Animated Tridosha Compass */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center">
+        <div className="lg:col-span-5 min-w-0 flex flex-col items-center justify-center">
           <TridoshaMandala
             vata={result.vata_score}
             pitta={result.pitta_score}
@@ -278,7 +278,7 @@ export function ResultsDashboard({
       {/* Row 2: 6-Class Calibrated Distribution + Live 5-Model Consensus */}
       <section className="grid lg:grid-cols-12 gap-6">
         {/* 6-Class Calibrated Probabilities */}
-        <div className="lg:col-span-6 atelier-card rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 atelier-card rounded-2xl p-6 space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-wider text-saffron font-semibold">
@@ -331,7 +331,7 @@ export function ResultsDashboard({
         </div>
 
         {/* Live 5-Model Consensus Verification */}
-        <div className="lg:col-span-6 atelier-card rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 atelier-card rounded-2xl p-6 space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-wider text-saffron font-semibold">

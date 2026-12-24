@@ -27,6 +27,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -38,6 +40,16 @@ body {
   color: #1C2420;
   font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Botanical editorial card surfaces */

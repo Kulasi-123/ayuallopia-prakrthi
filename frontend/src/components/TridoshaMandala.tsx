@@ -55,12 +55,13 @@ export function TridoshaMandala({
   const polyPoints = `${rV.x.toFixed(1)},${rV.y.toFixed(1)} ${rP.x.toFixed(1)},${rP.y.toFixed(1)} ${rK.x.toFixed(1)},${rK.y.toFixed(1)}`;
 
   return (
-    <div className="relative inline-flex flex-col items-center justify-center select-none">
+    <div
+      className="relative flex flex-col items-center justify-center select-none w-full mx-auto"
+      style={{ maxWidth: size }}
+    >
       <svg
-        width={size}
-        height={size}
-        viewBox="0 0 300 300"
-        className="overflow-visible"
+        viewBox="-16 -8 332 316"
+        className="w-full h-auto block"
         role="img"
         aria-label={`Tridosha balance mandala: Vata ${vata}%, Pitta ${pitta}%, Kapha ${kapha}%`}
       >

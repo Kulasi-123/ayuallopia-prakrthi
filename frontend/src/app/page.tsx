@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Header, type AppView } from "@/components/Header";
 import { HeroLanding } from "@/components/HeroLanding";
 import { AssessmentWizard } from "@/components/AssessmentWizard";
@@ -31,6 +32,25 @@ export default function HomePage() {
   const [switchingModel, setSwitchingModel] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [ragDoshaContext, setRagDoshaContext] = useState<string | null>(null);
+
+  const scrollToTop = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }, []);
+
+  const handleNavigate = useCallback(
+    (view: AppView) => {
+      setActiveView(view);
+      scrollToTop();
+    },
+    [scrollToTop]
+  );
+
+  // Ensure any view or wizard/report transition smoothly glides to the top
+  useEffect(() => {
+    scrollToTop();
+  }, [activeView, result, scrollToTop]);
 
   useEffect(() => {
     api
@@ -72,7 +92,7 @@ export default function HomePage() {
       setSelectedModel(modelKey);
       setRagDoshaContext(data.dominant_dosha);
       setActiveView("assess");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
     } catch (e) {
       setErrorMsg(
         e instanceof Error
@@ -88,7 +108,7 @@ export default function HomePage() {
   const handleStartDemoPreset = (presetKey: string) => {
     const found = CLINICAL_PRESETS.find((p) => p.key === presetKey);
     if (!found) {
-      setActiveView("assess");
+      handleNavigate("assess");
       return;
     }
     setResponses({ ...found.responses });
@@ -103,75 +123,88 @@ export default function HomePage() {
     setResponses({});
     setCurrentStep(0);
     setErrorMsg(null);
+    scrollToTop();
   };
 
   const handleOpenHistoryReport = (rec: HistoryRecord) => {
     if (rec.full_result && rec.full_result.xai) {
       if (rec.responses) setResponses(rec.responses);
       setResult({ ...rec.full_result, assessment_id: rec.id, patient_code: rec.patient_code });
-      setActiveView("assess");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      handleNavigate("assess");
     }
   };
 
+  const viewKey = activeView === "assess" ? `assess-${result ? "report" : "wizard"}` : activeView;
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen w-full flex flex-col overflow-x-clip">
       <Header
         activeView={activeView}
-        onNavigate={setActiveView}
+        onNavigate={handleNavigate}
         apiOnline={apiOnline}
         hasActiveReport={Boolean(result)}
       />
 
-      <main className="flex-1">
-        {activeView === "overview" && (
-          <HeroLanding
-            onNavigate={setActiveView}
-            onStartDemoPreset={handleStartDemoPreset}
-          />
-        )}
+      <main className="flex-1 w-full min-w-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={viewKey}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
+            className="w-full min-w-0"
+          >
+            {activeView === "overview" && (
+              <HeroLanding
+                onNavigate={handleNavigate}
+                onStartDemoPreset={handleStartDemoPreset}
+              />
+            )}
 
-        {activeView === "assess" &&
-          (result ? (
-            <ResultsDashboard
-              result={result}
-              onRetake={handleRetake}
-              onSwitchModel={(modelKey) => runAssessment(responses, modelKey)}
-              onOpenRagWithContext={(dosha) => {
-                setRagDoshaContext(dosha);
-                setActiveView("rag");
-              }}
-              switchingModel={switchingModel}
-            />
-          ) : (
-            <AssessmentWizard
-              currentStep={currentStep}
-              setCurrentStep={setCurrentStep}
-              responses={responses}
-              setResponses={setResponses}
-              selectedModel={selectedModel}
-              setSelectedModel={setSelectedModel}
-              models={models}
-              patientCode={patientCode}
-              setPatientCode={setPatientCode}
-              visitLabel={visitLabel}
-              setVisitLabel={setVisitLabel}
-              saveToHistory={saveToHistory}
-              setSaveToHistory={setSaveToHistory}
-              loading={loading}
-              errorMsg={errorMsg}
-              onSubmit={() => runAssessment()}
-              onReset={handleRetake}
-            />
-          ))}
+            {activeView === "assess" &&
+              (result ? (
+                <ResultsDashboard
+                  result={result}
+                  onRetake={handleRetake}
+                  onSwitchModel={(modelKey) => runAssessment(responses, modelKey)}
+                  onOpenRagWithContext={(dosha) => {
+                    setRagDoshaContext(dosha);
+                    handleNavigate("rag");
+                  }}
+                  switchingModel={switchingModel}
+                />
+              ) : (
+                <AssessmentWizard
+                  currentStep={currentStep}
+                  setCurrentStep={setCurrentStep}
+                  responses={responses}
+                  setResponses={setResponses}
+                  selectedModel={selectedModel}
+                  setSelectedModel={setSelectedModel}
+                  models={models}
+                  patientCode={patientCode}
+                  setPatientCode={setPatientCode}
+                  visitLabel={visitLabel}
+                  setVisitLabel={setVisitLabel}
+                  saveToHistory={saveToHistory}
+                  setSaveToHistory={setSaveToHistory}
+                  loading={loading}
+                  errorMsg={errorMsg}
+                  onSubmit={() => runAssessment()}
+                  onReset={handleRetake}
+                />
+              ))}
 
-        {activeView === "lab" && <ModelLab />}
+            {activeView === "lab" && <ModelLab />}
 
-        {activeView === "rag" && <RagAssistant activeDoshaContext={ragDoshaContext} />}
+            {activeView === "rag" && <RagAssistant activeDoshaContext={ragDoshaContext} />}
 
-        {activeView === "history" && (
-          <LongitudinalHistory onOpenReport={handleOpenHistoryReport} />
-        )}
+            {activeView === "history" && (
+              <LongitudinalHistory onOpenReport={handleOpenHistoryReport} />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <DisclaimerBar />
