@@ -91,9 +91,9 @@ export function HeroIntroVideo() {
               <FilmStrip size={16} weight="bold" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="title-4 text-[#FFFFFF] truncate">Introductory overview</p>
+              <p className="title-4 text-[#FFFFFF] truncate">Quick video guide</p>
               <p className="caption-5 text-[#A3A3A3] landing-mono truncate">
-                00:29 · Clinical walkthrough
+                00:29 · See how it works
               </p>
             </div>
           </div>
@@ -157,14 +157,14 @@ export function HeroIntroVideo() {
         {/* Footer cue */}
         <div className="flex items-center justify-between gap-2 px-2 pb-1">
           <span className="caption-4 text-[#D4D4D4] truncate">
-            Modernized Ayurvedic clinical AI walkthrough
+            A short look at how AyuAllopia works
           </span>
           <button
             type="button"
             onClick={() => setExpanded(true)}
             className="landing-focus caption-4 text-[#D4A359] hover:text-[#FFFFFF] landing-mono shrink-0 cursor-pointer"
           >
-            Watch full view
+            Watch full video
           </button>
         </div>
       </aside>
@@ -185,7 +185,7 @@ export function HeroIntroVideo() {
             <div className="flex items-center justify-between gap-4 px-2 pt-1">
               <div className="flex items-center gap-2">
                 <FilmStrip size={16} weight="bold" className="text-[#D4A359]" aria-hidden="true" />
-                <p className="title-4 text-[#FFFFFF]">AyuAllopia introductory overview</p>
+                <p className="title-4 text-[#FFFFFF]">How AyuAllopia works</p>
               </div>
               <button
                 type="button"

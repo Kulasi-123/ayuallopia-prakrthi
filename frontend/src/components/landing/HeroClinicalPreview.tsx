@@ -25,9 +25,9 @@ const CASE_PROFILES: CaseProfile[] = [
   {
     id: "vata-pitta",
     label: "Vata Pitta",
-    doshaClass: "Vata Pitta dual",
+    doshaClass: "Vata Pitta mix",
     confidenceScore: 0.91,
-    confidenceLabel: "0.91 calibrated",
+    confidenceLabel: "91% match",
     agreeCount: 5,
     brierLocal: "0.0498",
     tridosha: [
@@ -36,18 +36,18 @@ const CASE_PROFILES: CaseProfile[] = [
       { name: "Kapha", pct: 17.2, fill: "#52B788" },
     ],
     drivers: [
-      { trait: "Body weight response", value: "Resists gain", impact: "+0.28 Vata", weight: 0.84 },
-      { trait: "Appetite intensity", value: "Sharp regular", impact: "+0.24 Pitta", weight: 0.72 },
-      { trait: "Skin temperature", value: "Warm dry", impact: "+0.19 Dual", weight: 0.56 },
+      { trait: "Body weight", value: "Hard to gain", impact: "Vata", weight: 0.84 },
+      { trait: "Appetite", value: "Strong and regular", impact: "Pitta", weight: 0.72 },
+      { trait: "Skin feel", value: "Warm and dry", impact: "Mix", weight: 0.56 },
     ],
-    icdTags: ["WHO ICD 11 TM2", "SLAMC reviewed"],
+    icdTags: ["WHO guide", "Doctor reviewed"],
   },
   {
     id: "pitta-kapha",
     label: "Pitta Kapha",
-    doshaClass: "Pitta Kapha rare dual",
+    doshaClass: "Pitta Kapha mix",
     confidenceScore: 0.86,
-    confidenceLabel: "0.86 calibrated",
+    confidenceLabel: "86% match",
     agreeCount: 5,
     brierLocal: "0.0498",
     tridosha: [
@@ -56,18 +56,18 @@ const CASE_PROFILES: CaseProfile[] = [
       { name: "Kapha", pct: 38.8, fill: "#52B788" },
     ],
     drivers: [
-      { trait: "Bone structure", value: "Medium sturdy", impact: "+0.31 Kapha", weight: 0.92 },
-      { trait: "Thermal tolerance", value: "Heat sensitive", impact: "+0.27 Pitta", weight: 0.8 },
-      { trait: "Digestion tempo", value: "Strong steady", impact: "+0.18 Dual", weight: 0.54 },
+      { trait: "Body build", value: "Medium and sturdy", impact: "Kapha", weight: 0.92 },
+      { trait: "Heat comfort", value: "Feels hot easily", impact: "Pitta", weight: 0.8 },
+      { trait: "Digestion", value: "Strong and steady", impact: "Mix", weight: 0.54 },
     ],
-    icdTags: ["WHO ICD 11 TM2", "75% rare recall"],
+    icdTags: ["WHO guide", "Rare mix check"],
   },
   {
     id: "vata-kapha",
     label: "Vata Kapha",
-    doshaClass: "Vata Kapha rare dual",
+    doshaClass: "Vata Kapha mix",
     confidenceScore: 0.84,
-    confidenceLabel: "0.84 calibrated",
+    confidenceLabel: "84% match",
     agreeCount: 4,
     brierLocal: "0.0498",
     tridosha: [
@@ -76,18 +76,18 @@ const CASE_PROFILES: CaseProfile[] = [
       { name: "Kapha", pct: 42.2, fill: "#52B788" },
     ],
     drivers: [
-      { trait: "Cold sensitivity", value: "Prefers warmth", impact: "+0.29 Dual", weight: 0.86 },
-      { trait: "Sleep duration", value: "Lightly broken", impact: "+0.22 Vata", weight: 0.66 },
-      { trait: "Joint stability", value: "Solid dry skin", impact: "+0.20 Kapha", weight: 0.6 },
+      { trait: "Cold comfort", value: "Prefers warmth", impact: "Mix", weight: 0.86 },
+      { trait: "Sleep", value: "Light sleeper", impact: "Vata", weight: 0.66 },
+      { trait: "Joints and skin", value: "Solid frame, dry skin", impact: "Kapha", weight: 0.6 },
     ],
-    icdTags: ["WHO ICD 11 TM2", "SLAMC reviewed"],
+    icdTags: ["WHO guide", "Doctor reviewed"],
   },
   {
     id: "kapha",
     label: "Pure Kapha",
     doshaClass: "Pure Kapha",
     confidenceScore: 0.94,
-    confidenceLabel: "0.94 calibrated",
+    confidenceLabel: "94% match",
     agreeCount: 5,
     brierLocal: "0.0498",
     tridosha: [
@@ -96,11 +96,11 @@ const CASE_PROFILES: CaseProfile[] = [
       { name: "Kapha", pct: 69.4, fill: "#52B788" },
     ],
     drivers: [
-      { trait: "Body frame", value: "Broad solid", impact: "+0.36 Kapha", weight: 1.0 },
-      { trait: "Stamina profile", value: "High steady", impact: "+0.25 Kapha", weight: 0.74 },
-      { trait: "Sleep pattern", value: "Deep restful", impact: "+0.21 Kapha", weight: 0.62 },
+      { trait: "Body frame", value: "Broad and solid", impact: "Kapha", weight: 1.0 },
+      { trait: "Daily energy", value: "High and steady", impact: "Kapha", weight: 0.74 },
+      { trait: "Sleep", value: "Deep and restful", impact: "Kapha", weight: 0.62 },
     ],
-    icdTags: ["WHO ICD 11 TM2", "SLAMC reviewed"],
+    icdTags: ["WHO guide", "Doctor reviewed"],
   },
 ];
 
@@ -227,9 +227,9 @@ function CalibrationDial({ activeCase }: { activeCase: CaseProfile }) {
       {/* Centered numeric confidence readout */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
         <span className="title-5 text-[#FFFFFF] landing-mono">
-          {activeCase.confidenceScore.toFixed(2)}
+          {Math.round(activeCase.confidenceScore * 100)}%
         </span>
-        <span className="caption-5 text-[#D4A359] landing-mono">CAL</span>
+        <span className="caption-5 text-[#D4A359] landing-mono">MATCH</span>
       </div>
     </div>
   );
@@ -262,7 +262,7 @@ export function HeroClinicalPreview() {
             <CrosshairSimple size={14} weight="bold" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="title-5 text-[#FFFFFF] truncate">Representative diagnostic preview</p>
+            <p className="title-5 text-[#FFFFFF] truncate">Sample result preview</p>
             <div className="flex items-center gap-1">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
@@ -276,10 +276,10 @@ export function HeroClinicalPreview() {
               />
               <span className="caption-5 text-[#A3A3A3] landing-mono truncate">
                 {calibrating
-                  ? "Calibrating 5 folds..."
+                  ? "Checking results..."
                   : activeCase
-                    ? "Calibrated · Brier 0.0498"
-                    : "Standby · 29 traits"}
+                    ? "Live sample · 5 AI checks"
+                    : "Ready · Pick a type"}
               </span>
             </div>
           </div>
@@ -330,16 +330,16 @@ export function HeroClinicalPreview() {
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#D4A359]">
             <SlidersHorizontal size={15} weight="regular" aria-hidden="true" />
           </span>
-          <p className="title-5 text-[#FFFFFF]">Calibration instrument in standby</p>
+          <p className="title-5 text-[#FFFFFF]">No sample selected</p>
           <p className="caption-5 text-[#A3A3A3]">
-            Select any constitutional profile above to lock the Tridosha gauge and inspect Marginal SHAP drivers.
+            Tap any body type above to see how AyuAllopia scores and explains a result.
           </p>
           <button
             type="button"
             onClick={() => handleSelect("vata-pitta")}
             className="landing-focus landing-press mt-1 py-1 px-3 rounded-md bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-xsm cursor-pointer"
           >
-            Calibrate Vata Pitta
+            Show Vata Pitta sample
           </button>
         </div>
       ) : calibrating ? (
@@ -380,7 +380,7 @@ export function HeroClinicalPreview() {
 
               {/* 5 seed bagged consensus micro LEDs */}
               <div className="flex items-center justify-between gap-2">
-                <span className="caption-5 text-[#A3A3A3] landing-mono">5 seed consensus</span>
+                <span className="caption-5 text-[#A3A3A3] landing-mono">AI models agree</span>
                 <div className="flex items-center gap-1" aria-label={`${activeCase.agreeCount} of 5 models agree`}>
                   {[1, 2, 3, 4, 5].map((seed) => {
                     const agreed = seed <= activeCase.agreeCount;
@@ -422,8 +422,8 @@ export function HeroClinicalPreview() {
           {/* Compact Marginal SHAP calibration attribution bars */}
           <div className="rounded-lg bg-[#1F1F1F] border border-[#313131] p-2 flex flex-col gap-1">
             <div className="flex items-center justify-between gap-2 px-1 pb-1">
-              <p className="caption-3 text-[#FFFFFF]">Marginal SHAP calibration</p>
-              <span className="caption-5 text-[#A3A3A3] landing-mono">Top 3 drivers</span>
+              <p className="caption-3 text-[#FFFFFF]">Why this result?</p>
+              <span className="caption-5 text-[#A3A3A3] landing-mono">Top 3 reasons</span>
             </div>
 
             <ul className="flex flex-col gap-1">
@@ -454,7 +454,7 @@ export function HeroClinicalPreview() {
 
           {/* Grounded governance & calibration telemetry strip */}
           <div className="flex items-center justify-between gap-2 px-1">
-            <span className="caption-5 text-[#A3A3A3] landing-mono">DualDoshaBaggedMLP</span>
+            <span className="caption-5 text-[#A3A3A3] landing-mono">Trusted Ayurvedic guide</span>
             <div className="flex items-center gap-1">
               {activeCase.icdTags.map((tag) => (
                 <span

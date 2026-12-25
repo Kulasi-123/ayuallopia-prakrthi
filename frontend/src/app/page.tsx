@@ -54,7 +54,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-[#181818] border border-[#313131]">
                 <CheckCircle size={14} weight="fill" className="text-[#52B788]" aria-hidden="true" />
                 <span className="caption-4 text-[#D4D4D4]">
-                  BSc Hons Computer Science · Module 6COSC023W · Calibrated Ayurvedic AI
+                  Smart Ayurvedic body type guide · Research project
                 </span>
               </div>
 
@@ -85,14 +85,14 @@ export default function HomePage() {
                   <span className="hero-heading-gradient">AyuAllopia</span>
                 </h1>
                 <p className="heading-5 text-[#D4D4D4]">
-                  Calibrated Prakriti analysis
+                  Find your Ayurvedic body type
                   <br />
-                  for clinical Ayurveda
+                  in simple, clear steps
                 </p>
               </div>
 
               <p className="body-3 text-[#A3A3A3] max-w-[680px]">
-                Classify all six pure and dual dosha constitutions across 29 Lakshana traits with exact Marginal SHAP physiological drivers and deterministic WHO ICD 11 care plans.
+                Answer 29 simple questions about your body and daily habits. AyuAllopia identifies your natural balance across six body types, explains why, and shares trusted wellness advice.
               </p>
 
               {/* Single Primary CTA above the fold (A4 & B2: 8px vertical, 12px horizontal) */}
@@ -101,13 +101,13 @@ export default function HomePage() {
                   href="/app?view=assess"
                   className="landing-focus landing-press inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md"
                 >
-                  <span>Start clinical assessment</span>
+                  <span>Start free assessment</span>
                   <ArrowRight size={16} weight="bold" aria-hidden="true" />
                 </Link>
 
                 {/* Single proof signal directly beside CTA (A2 & A4) */}
                 <p className="caption-4 text-[#A3A3A3] landing-mono">
-                  80.0% unseen accuracy · 0.9593 AUROC · 0.0498 Brier score · 1,200 audited records
+                  80% accuracy on new patients · Tested on 1,200 records · Free and private
                 </p>
               </div>
             </div>

@@ -91,7 +91,7 @@ export function LivingMediaFrame({
 
       <figcaption className="px-2 pb-1 flex items-center justify-between gap-4">
         <span className="caption-2 text-[#A3A3A3]">{caption}</span>
-        <span className="caption-5 text-[#D4A359] landing-mono shrink-0">Ayurvedic plate</span>
+        <span className="caption-5 text-[#D4A359] landing-mono shrink-0">Visual guide</span>
       </figcaption>
     </figure>
   );
@@ -110,22 +110,22 @@ const HERO_REEL_SLIDES: HeroReelSlide[] = [
     id: "apothecary",
     src: "/images/modern-ayurveda/06-29-lakshana-botanical-evidence.svg",
     alt: "Modernized Ayurveda diagnostic matrix displaying 20 anatomical specimen wells and 9 lifestyle modifier facets projecting luminous optical threads into a triple-frond emerald botanical crown on dark obsidian",
-    label: "Classical Materia Medica",
-    note: "29 Lakshana traits grounded in botanical evidence",
+    label: "Natural body signs",
+    note: "29 simple body and lifestyle clues",
   },
   {
     id: "tridosha",
     src: "/images/modern-ayurveda/07-pure-dual-dosha-equilibrium.svg",
     alt: "Hexagonal sacred lotus mandala suspending three pure dosha glass orbs in slate blue, saffron gold, and emerald alternating with three dual-tone orbiting spheres around an equilibrium core",
-    label: "Tridosha harmony",
-    note: "Pure and dual dosha equilibrium across six clinical classes",
+    label: "Six body types",
+    note: "Pure and mixed balance across Vata, Pitta, and Kapha",
   },
   {
     id: "laboratory",
     src: "/images/modern-ayurveda/08-brier-calibration-shap-clarity.svg",
     alt: "Backlit emerald botanical leaf feeding optical light through a glass-box crystal prism into a calibrated diagonal Brier reliability curve paired with ten diverging Marginal SHAP glass attribution bars",
-    label: "Calibrated clinical lab",
-    note: "0.0498 Brier calibration paired with Marginal SHAP clarity",
+    label: "Clear AI explanations",
+    note: "Tested accuracy with clear reasons for every result",
   },
 ];
 
@@ -229,38 +229,38 @@ const KINETIC_PLATES = [
   {
     src: "/images/modern-ayurveda/01-shareera-lakshana.svg",
     alt: "Vitruvian anatomical silhouette mapping twenty luminous Shareera Lakshana constitutional nodes with radial Nadi pulse rings, optical scan beam, and Tulsi botanicals on dark obsidian",
-    title: "Shareera Lakshana",
-    meta: "20 anatomical predictors",
+    title: "Body traits",
+    meta: "20 natural body signs",
   },
   {
     src: "/images/modern-ayurveda/02-tridosha-synthesis.svg",
     alt: "Three luminous glass elemental orbs representing Vata air waves, Pitta solar radiance, and Kapha botanical geometry converging into a central faceted glass synthesis prism",
-    title: "Tridosha synthesis",
-    meta: "6 pure and dual classes",
+    title: "Six body types",
+    meta: "Pure and mixed types",
   },
   {
     src: "/images/modern-ayurveda/05-slamc-materia-medica.svg",
     alt: "Classical Sri Lankan palm-leaf Ola manuscript plates bound in brass at the center of a fiber-optic botanical knowledge graph linking six glass specimen dishes",
-    title: "SLAMC Materia Medica",
-    meta: "Deterministic care plans",
+    title: "Trusted herbs",
+    meta: "Safe care guides",
   },
   {
     src: "/images/modern-ayurveda/11-practitioner-workflow.svg",
     alt: "Three-stage luminous clinical workflow moving from a five-domain Trividha Pariksha intake dial through a vibrant five-ring consensus core to an emerald-and-gold clinician sign-off shield",
-    title: "Trividha Pariksha",
-    meta: "Structured five step intake",
+    title: "Easy steps",
+    meta: "Quick guided check",
   },
   {
     src: "/images/modern-ayurveda/04-calibrated-benchmarks.svg",
     alt: "Five aligned borosilicate laboratory flasks with brass collars and luminous botanical extracts intersected by an optical calibration laser beam before a glowing Macro AUROC curve",
-    title: "Calibrated benchmarks",
-    meta: "0.9593 Macro AUROC",
+    title: "Tested accuracy",
+    meta: "Verified on 1,200 records",
   },
   {
     src: "/images/modern-ayurveda/03-vikriti-continuity.svg",
     alt: "Longitudinal Tridosha trajectory waves stabilizing above a hammered-bronze vessel, glass pipette droplet, concentric glowing ripples, and a dewy medicinal leaf",
-    title: "Vikriti continuity",
-    meta: "Zero PII return tracking",
+    title: "Private history",
+    meta: "No personal info saved",
   },
 ];
 
@@ -277,8 +277,8 @@ export function BotanicalKineticStrip() {
       className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-12"
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <p className="caption-3 text-[#D4A359] landing-mono">Ayurvedic visual monograph</p>
-        <p className="caption-5 text-[#A3A3A3]">Hover any frame to pause motion</p>
+        <p className="caption-3 text-[#D4A359] landing-mono">Inside the project</p>
+        <p className="caption-5 text-[#A3A3A3]">Hover any card to pause</p>
       </div>
 
       <div className="kinetic-strip-viewport w-full overflow-hidden rounded-2xl">
@@ -357,9 +357,9 @@ export function TridoshaOrbitVisual() {
 
       <div className="grid grid-cols-3 gap-2 w-full">
         {[
-          { name: "Vata", role: "Air ether", color: "#7C9CBF" },
-          { name: "Pitta", role: "Fire water", color: "#D4A359" },
-          { name: "Kapha", role: "Earth water", color: "#52B788" },
+          { name: "Vata", role: "Air and space", color: "#7C9CBF" },
+          { name: "Pitta", role: "Fire and energy", color: "#D4A359" },
+          { name: "Kapha", role: "Earth and stability", color: "#52B788" },
         ].map((item) => (
           <div
             key={item.name}

@@ -22,27 +22,27 @@ import { LANDING_FAQS } from "@/data/landingData";
 const BENEFITS = [
   {
     icon: Target,
-    title: "Rare dual dosha detection",
-    body: "Reaches 75% recall on Pitta Kapha and Vata Kapha presentations through 12 in fold Ayurvedic affinity features and prior adjusted decoding.",
-    metric: "75% rare dual recall",
+    title: "Spots mixed body types",
+    body: "Most people are a mix of two types. Our tool finds even rare combinations like Pitta Kapha and Vata Kapha.",
+    metric: "75% rare mix accuracy",
   },
   {
     icon: ChartBar,
-    title: "Transparent physiological drivers",
-    body: "Computes exact Marginal SHAP local attributions for the top 10 anatomical and lifestyle traits on every patient consultation.",
-    metric: "Top 10 SHAP drivers",
+    title: "Explains every answer",
+    body: "See the top 10 body and habit clues that shaped your result, written in plain language.",
+    metric: "Top 10 key reasons",
   },
   {
     icon: BookOpenText,
-    title: "Grounded integrative care plans",
-    body: "Retrieves deterministic Ahara, Vihara, Aushadha, and Yoga protocols cross mapped to SLAMC guidelines and WHO ICD 11 with zero hallucination.",
-    metric: "Zero hallucination RAG",
+    title: "Safe, trusted wellness tips",
+    body: "Food, daily routine, herb, and yoga plans come straight from approved Ayurvedic and WHO guides, never made up by a chatbot.",
+    metric: "No made up advice",
   },
   {
     icon: ShieldCheck,
-    title: "Privacy first longitudinal tracking",
-    body: "Logs sequential Vikriti trajectories under anonymous patient codes aligned with Sri Lanka PDPA No. 9 of 2022 and UK GDPR.",
-    metric: "Zero PII architecture",
+    title: "Private by design",
+    body: "Track health changes over time using an anonymous code. Your name and personal details are never stored.",
+    metric: "No personal data saved",
   },
 ];
 
@@ -50,44 +50,44 @@ const STEPS = [
   {
     num: "01",
     icon: ClipboardText,
-    title: "Capture 29 clinical traits",
+    title: "Answer 29 quick questions",
     detail:
-      "Record the core 20 statistically validated Prakriti predictors alongside 9 lifestyle Vikriti modifiers across five classical Lakshana domains.",
+      "Share 20 natural traits like body build and skin, plus 9 daily habits like sleep, stress, and appetite.",
   },
   {
     num: "02",
     icon: Cpu,
-    title: "Inspect calibrated five model consensus",
+    title: "Get clear instant results",
     detail:
-      "Run the five seed bagged neural ensemble locally in under 10ms with calibrated confidence tiers, five model agreement, and Top 10 Marginal SHAP drivers.",
+      "Five AI models check your answers in a split second, show how confident they are, and list your top 10 body clues.",
   },
   {
     num: "03",
     icon: CheckCircle,
-    title: "Sign off and track return visits",
+    title: "Review your plan and track progress",
     detail:
-      "Review deterministic SLAMC and WHO ICD 11 care tabs, apply mandatory practitioner sign off, and monitor doshic shifts across sequential consultations.",
+      "Read tailored food, routine, and yoga tips, review with a doctor if needed, and track how your balance changes over time.",
   },
 ];
 
 const VALIDATION_METRICS = [
   {
-    protocol: "Leakage free group 5 fold CV",
+    protocol: "New unseen patients",
     metric: "80.0%",
-    label: "Unseen patient accuracy",
-    detail: "0.7511 Macro F1 · 0.9593 AUROC · 0.0641 ECE",
+    label: "Accuracy on brand new people",
+    detail: "Tested on profiles the AI never saw during training",
   },
   {
-    protocol: "Standard 5 fold CV",
+    protocol: "Standard test check",
     metric: "99.5%",
-    label: "Cross validation accuracy",
-    detail: "0.0498 Brier score below 0.05 calibration target",
+    label: "Overall consistency score",
+    detail: "Reliable confidence scores across all five AI checks",
   },
   {
-    protocol: "Minority dual dosha audit",
+    protocol: "Rare mixed body types",
     metric: "75.0%",
-    label: "Pitta Kapha and Vata Kapha recall",
-    detail: "1,200 audited records across 100 base profiles",
+    label: "Mixed type detection",
+    detail: "Audited across 1,200 records for Pitta Kapha and Vata Kapha",
   },
 ];
 
@@ -98,7 +98,7 @@ export function LandingSections() {
   // Evaluation brief form states (B9 + B10 client side validation)
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("Ayurvedic practitioner");
+  const [role, setRole] = useState("Ayurvedic doctor");
   const [formErrors, setFormErrors] = useState<{ fullName?: string; email?: string }>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
@@ -110,10 +110,10 @@ export function LandingSections() {
     const trimmedEmail = email.trim();
 
     if (trimmedName.length < 2) {
-      nextErrors.fullName = "Enter your full name before continuing.";
+      nextErrors.fullName = "Please enter your full name.";
     }
     if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      nextErrors.email = "Enter a valid clinical or institutional email address.";
+      nextErrors.email = "Please enter a valid email address.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -137,20 +137,20 @@ export function LandingSections() {
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 max-w-[680px] flex flex-col gap-4">
-              <p className="caption-3 text-[#D4A359] landing-mono">Problem to solution</p>
+              <p className="caption-3 text-[#D4A359] landing-mono">Why we built this</p>
               <h2 className="heading-3 text-[#FFFFFF]">
-                Manual checklists miss dual dosha nuance and uncalibrated models hide uncertainty
+                Simple quizzes miss mixed body types and hide how results are made
               </h2>
               <p className="body-3 text-[#A3A3A3]">
-                Standard Prakriti questionnaires rely on unweighted point totals that collapse rare mixed types and provide no audit trail during integrative consultations.
+                Most online body type tests just add up points. They often miss people who have a mix of two types and rarely explain their answers.
               </p>
             </div>
             <div className="lg:col-span-6">
               <LivingMediaFrame
                 src="/images/modern-ayurveda/09-tridosha-cohort-dynamics.svg"
                 alt="Vibrant jewel-toned aurora orbits of Vata cyan-violet, Pitta saffron-coral, and Kapha emerald-teal intersecting across sixty-four patient cohort constellation nodes with colorful framing botanical leaves"
-                eyebrow="Tridosha equilibrium"
-                caption="Vata, Pitta, and Kapha interact dynamically across more than 60% of real patient cohorts."
+                eyebrow="Three body energies"
+                caption="More than 60% of people have a natural mix of Vata, Pitta, and Kapha."
                 variant="b"
               />
             </div>
@@ -162,20 +162,20 @@ export function LandingSections() {
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#E07A5F]">
                   <WarningCircle size={18} weight="bold" aria-hidden="true" />
                 </span>
-                <h3 className="title-2 text-[#FFFFFF]">Where conventional tools break</h3>
+                <h3 className="title-2 text-[#FFFFFF]">Problems with normal tests</h3>
               </div>
               <ul className="flex flex-col gap-3">
                 <li className="body-5 text-[#A3A3A3]">
-                  Rare dual dosha phenotypes such as Pitta Kapha and Vata Kapha get absorbed into majority labels.
+                  People with mixed body types often get placed into the wrong group.
                 </li>
                 <li className="body-5 text-[#A3A3A3]">
-                  Black box probability scores encourage automation bias without exposing which anatomical traits drove the call.
+                  Many AI tools give a final score without showing which traits caused it.
                 </li>
                 <li className="body-5 text-[#A3A3A3]">
-                  Generative chat wrappers fabricate herbal advice outside classical SLAMC or WHO ICD 11 standards.
+                  AI chatbots can make up unsafe herb or diet tips.
                 </li>
                 <li className="body-5 text-[#A3A3A3]">
-                  Static scorecards separate constitutional baseline from transient lifestyle Vikriti across return visits.
+                  One time quizzes do not track how daily habits change your balance over time.
                 </li>
               </ul>
             </article>
@@ -185,20 +185,20 @@ export function LandingSections() {
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#52B788]">
                   <CheckCircle size={18} weight="bold" aria-hidden="true" />
                 </span>
-                <h3 className="title-2 text-[#FFFFFF]">How AyuAllopia closes all four gaps</h3>
+                <h3 className="title-2 text-[#FFFFFF]">How AyuAllopia helps</h3>
               </div>
               <ul className="flex flex-col gap-3">
                 <li className="body-5 text-[#D4D4D4]">
-                  Separates 20 core anatomical predictors from 9 lifestyle modifiers to classify all six pure and dual dosha types.
+                  Separates natural body traits from daily habits to spot all six pure and mixed types.
                 </li>
                 <li className="body-5 text-[#D4D4D4]">
-                  Pairs five seed bagged MLP calibration with exact Marginal SHAP attributions and five model consensus.
+                  Uses five AI models together and clearly shows the top reasons behind every result.
                 </li>
                 <li className="body-5 text-[#D4D4D4]">
-                  Retrieves deterministic Ahara, Vihara, Aushadha, and Yoga plans mapped strictly to SLAMC and WHO ICD 11.
+                  Shares safe food, lifestyle, herb, and yoga tips pulled only from trusted Ayurvedic guides.
                 </li>
                 <li className="body-5 text-[#D4D4D4]">
-                  Stores longitudinal Vikriti trajectories under anonymous patient codes with practitioner clinical sign off.
+                  Tracks changes across visits using an anonymous code with a doctor review step.
                 </li>
               </ul>
             </article>
@@ -215,8 +215,8 @@ export function LandingSections() {
           <div className="lg:col-span-8">
             <TaglineReveal
               lines={[
-                "Calibrated constitutional precision for every consultation.",
-                "Explainable physiological drivers instead of black box guesses.",
+                "Clear body type insights for every visit.",
+                "Real reasons you can see, never blind guesses.",
               ]}
             />
           </div>
@@ -230,12 +230,12 @@ export function LandingSections() {
       <section id="benefits" className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <ScrollReveal>
           <div className="max-w-[680px] flex flex-col gap-4 mb-10">
-            <p className="caption-3 text-[#D4A359] landing-mono">Clinical outcomes</p>
+            <p className="caption-3 text-[#D4A359] landing-mono">What you get</p>
             <h2 className="heading-3 text-[#FFFFFF]">
-              Built for auditable decisions at the point of care
+              Clear, safe, and easy to trust
             </h2>
             <p className="body-3 text-[#A3A3A3]">
-              Every layer of the pipeline pairs classical Ayurvedic Materia Medica with verifiable statistical calibration.
+              Traditional Ayurvedic wisdom paired with honest, easy to read AI.
             </p>
           </div>
 
@@ -243,8 +243,8 @@ export function LandingSections() {
             <LivingMediaFrame
               src="/images/modern-ayurveda/10-materia-medica-clinical-ml.svg"
               alt="Panoramic dark-mode bridge from vibrant jewel-toned Ayurvedic botanicals and specimen medallions through a twelve-petal hexagonal clinical ML retrieval prism into four color-coded deterministic protocol capsules"
-              eyebrow="Materia Medica meets clinical ML"
-              caption="Classical botanical foundations paired with deterministic SLAMC and WHO ICD 11 retrieval."
+              eyebrow="Tradition meets AI"
+              caption="Classic Ayurvedic care guides matched with trusted health standards."
               variant="a"
               aspectClass="aspect-[16/9] sm:aspect-[21/9]"
             />
@@ -281,20 +281,20 @@ export function LandingSections() {
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 max-w-[680px] flex flex-col gap-4">
-              <p className="caption-3 text-[#D4A359] landing-mono">Three step workflow</p>
+              <p className="caption-3 text-[#D4A359] landing-mono">How it works</p>
               <h2 className="heading-3 text-[#FFFFFF]">
-                From 29 Lakshana traits to a signed care plan in three steps
+                Three simple steps from questions to your care plan
               </h2>
               <p className="body-3 text-[#A3A3A3]">
-                Designed to mirror Trividha Pariksha intake inside a live consultation without slowing the practitioner down.
+                Fast enough for a real clinic visit and easy enough for anyone to follow.
               </p>
             </div>
             <div className="lg:col-span-6">
               <LivingMediaFrame
                 src="/images/modern-ayurveda/11-practitioner-workflow.svg"
                 alt="Three-stage luminous clinical workflow moving from a five-domain Trividha Pariksha intake dial through a vibrant five-ring sub-10ms consensus core to an emerald-and-gold clinician sign-off verification shield"
-                eyebrow="Practitioner workflow"
-                caption="Structured intake, local sub 10ms consensus, and mandatory clinician sign off."
+                eyebrow="Simple 3 step flow"
+                caption="Answer quick questions, get instant results, and review your care plan."
                 variant="b"
               />
             </div>
@@ -327,20 +327,20 @@ export function LandingSections() {
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-6 max-w-[680px] flex flex-col gap-4">
-              <p className="caption-3 text-[#D4A359] landing-mono">Audited research proof</p>
+              <p className="caption-3 text-[#D4A359] landing-mono">Tested accuracy</p>
               <h2 className="heading-3 text-[#FFFFFF]">
-                Dual protocol validation with published leakage free benchmarks
+                Honest results tested on real records
               </h2>
               <p className="body-3 text-[#A3A3A3]">
-                Audited across 1,200 clinical records under the BSc Hons Computer Science research module 6COSC023W. Every score below comes directly from the persisted benchmark suite.
+                Built as a university computer science research project and carefully tested on 1,200 patient records so you know how well it really works.
               </p>
             </div>
             <div className="lg:col-span-6">
               <LivingMediaFrame
                 src="/images/modern-ayurveda/12-pharmacological-rigor.svg"
                 alt="Five jewel-toned borosilicate botanical flasks illuminated by interlocking dual five-fold standard and leakage-free group cross-validation rings on a calibrated obsidian bench"
-                eyebrow="Pharmacological rigor"
-                caption="Audited across five models under both standard and leakage free group cross validation."
+                eyebrow="Carefully tested"
+                caption="Checked across five AI models on both familiar and brand new patient profiles."
                 variant="a"
               />
             </div>
@@ -364,12 +364,12 @@ export function LandingSections() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5 rounded-2xl bg-[#131209] border border-[#313131] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="flex flex-col gap-3">
-                <p className="caption-3 text-[#D4A359] landing-mono">External clinical review</p>
+                <p className="caption-3 text-[#D4A359] landing-mono">Doctor feedback</p>
                 <p className="title-2 text-[#FFFFFF]">
                   {"{{clinical_reviewer_quote}}"}
                 </p>
                 <p className="body-6 text-[#A3A3A3]">
-                  External practitioner endorsements are kept as explicit placeholders until formal SLAMC peer review feedback is published.
+                  Doctor reviews will be added here once official clinical review is complete.
                 </p>
               </div>
               <div className="flex flex-col gap-1">
@@ -380,9 +380,9 @@ export function LandingSections() {
 
             <div className="lg:col-span-7 rounded-2xl bg-[#181818] border border-[#313131] p-6 sm:p-8 flex flex-col gap-6">
               <div className="flex flex-col gap-2">
-                <h3 className="title-1 text-[#FFFFFF]">Prepare a local clinical evaluation summary</h3>
+                <h3 className="title-1 text-[#FFFFFF]">Create a quick review note</h3>
                 <p className="body-6 text-[#A3A3A3]">
-                  Validate your institutional details to generate a viva or clinic evaluation reference for the five model benchmark lab. No details leave your browser.
+                  Enter your details to create a local review note while testing the project. Nothing is sent or saved online.
                 </p>
               </div>
 
@@ -414,7 +414,7 @@ export function LandingSections() {
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="eval-email" className="title-4 text-[#D4D4D4]">
-                      Institutional email
+                      Email address
                     </label>
                     <input
                       id="eval-email"
@@ -424,7 +424,7 @@ export function LandingSections() {
                         setEmail(e.target.value);
                         if (formErrors.email) setFormErrors((prev) => ({ ...prev, email: undefined }));
                       }}
-                      placeholder="clinician@clinic.lk"
+                      placeholder="name@example.com"
                       aria-invalid={Boolean(formErrors.email)}
                       aria-describedby={formErrors.email ? "eval-email-error" : undefined}
                       className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#FFFFFF] placeholder:text-[#737373] body-5"
@@ -439,7 +439,7 @@ export function LandingSections() {
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="eval-role" className="title-4 text-[#D4D4D4]">
-                    Evaluation focus
+                    Your role
                   </label>
                   <select
                     id="eval-role"
@@ -447,9 +447,9 @@ export function LandingSections() {
                     onChange={(e) => setRole(e.target.value)}
                     className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#FFFFFF] body-5"
                   >
-                    <option value="Ayurvedic practitioner">Ayurvedic practitioner</option>
-                    <option value="Integrative clinician">Integrative clinician</option>
-                    <option value="Academic research evaluator">Academic research evaluator</option>
+                    <option value="Ayurvedic doctor">Ayurvedic doctor</option>
+                    <option value="Student or researcher">Student or researcher</option>
+                    <option value="General visitor">General visitor</option>
                   </select>
                 </div>
 
@@ -461,11 +461,11 @@ export function LandingSections() {
                       type="submit"
                       className="landing-focus landing-press py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md cursor-pointer"
                     >
-                      Prepare evaluation summary
+                      Create review note
                     </button>
                     {submittedEmail && (
                       <p role="status" className="body-5 text-[#52B788]">
-                        Evaluation summary prepared for {submittedEmail}.
+                        Review note ready for {submittedEmail}.
                       </p>
                     )}
                   </div>
@@ -480,9 +480,9 @@ export function LandingSections() {
       <section id="faq" className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <ScrollReveal>
           <div className="max-w-[680px] flex flex-col gap-4 mb-12">
-            <p className="caption-3 text-[#D4A359] landing-mono">Frequently asked questions</p>
+            <p className="caption-3 text-[#D4A359] landing-mono">Common questions</p>
             <h2 className="heading-3 text-[#FFFFFF]">
-              Clinical governance, calibration, and data privacy answers
+              Simple answers about how it works
             </h2>
           </div>
 
@@ -529,12 +529,12 @@ export function LandingSections() {
           <div className="rounded-3xl bg-[#131209] border border-[#313131] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 flex flex-col items-start gap-8">
               <div className="max-w-[680px] flex flex-col gap-4">
-                <p className="caption-3 text-[#D4A359] landing-mono">Open clinical access</p>
+                <p className="caption-3 text-[#D4A359] landing-mono">Try it free</p>
                 <h2 className="heading-2 text-[#FFFFFF]">
-                  Evaluate calibrated constitutional support with zero patient risk
+                  Discover your body type in minutes
                 </h2>
                 <p className="body-3 text-[#A3A3A3]">
-                  Free to launch with no account wall, zero personally identifiable storage, local neural inference in under 10ms, and mandatory practitioner sign off on every record.
+                  Free to use with no signup, no personal data saved, instant results, and clear wellness tips from trusted Ayurvedic guides.
                 </p>
               </div>
 
@@ -543,17 +543,17 @@ export function LandingSections() {
                   href="/app?view=assess"
                   className="landing-focus landing-press inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md"
                 >
-                  <span>Start clinical assessment</span>
+                  <span>Start free assessment</span>
                   <ArrowRight size={16} weight="bold" aria-hidden="true" />
                 </Link>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 {[
-                  "Free open research access",
-                  "Zero PII local SQLite registry",
-                  "PDPA 2022 and UK GDPR aligned",
-                  "Human in the loop sign off",
+                  "Free to use",
+                  "No signup needed",
+                  "No personal data saved",
+                  "Clear, trusted tips",
                 ].map((badge) => (
                   <span
                     key={badge}
@@ -570,8 +570,8 @@ export function LandingSections() {
               <LivingMediaFrame
                 src="/images/modern-ayurveda/13-calm-clinical-continuity.svg"
                 alt="Iridescent multicolored sacred lotus floating on glowing concentric turquoise and gold water ripples beneath a perfectly balanced brass-and-glass clinical astrolabe"
-                eyebrow="Calm clinical continuity"
-                caption="Balanced decision support designed to preserve physician judgement."
+                eyebrow="Calm, balanced care"
+                caption="Helpful guidance built to support both everyday people and doctors."
                 variant="b"
                 aspectClass="aspect-[4/3]"
               />
@@ -587,19 +587,19 @@ export function LandingSections() {
             <div className="flex flex-col gap-2 max-w-md">
               <p className="title-2 text-[#FFFFFF]">AyuAllopia Prakrthi</p>
               <p className="caption-2 text-[#A3A3A3]">
-                Clinical decision support for licensed Ayurvedic practitioners. Not an independent medical diagnosis or prescription tool.
+                A simple Ayurvedic body type and wellness guide. Built to support doctors and everyday users, not to replace medical care.
               </p>
             </div>
 
             <nav aria-label="Footer links" className="flex flex-wrap gap-6">
               <Link href="/app" className="landing-focus caption-1 text-[#A3A3A3] hover:text-[#FFFFFF]">
-                Clinical workspace
+                Open app
               </Link>
               <Link href="/app?view=lab" className="landing-focus caption-1 text-[#A3A3A3] hover:text-[#FFFFFF]">
-                Benchmark lab
+                Accuracy lab
               </Link>
               <Link href="/app?view=rag" className="landing-focus caption-1 text-[#A3A3A3] hover:text-[#FFFFFF]">
-                WHO ICD 11 RAG
+                Care guide search
               </Link>
               <Link href="/privacy" className="landing-focus caption-1 text-[#A3A3A3] hover:text-[#FFFFFF]">
                 Privacy policy
@@ -612,10 +612,10 @@ export function LandingSections() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#313131]">
             <p className="caption-5 text-[#A3A3A3]">
-              AyuAllopia Research Project · Module 6COSC023W · Class 1 Ethics · UN SDG 3 and 10
+              AyuAllopia Research Project · BSc Hons Computer Science (6COSC023W)
             </p>
             <p className="caption-5 text-[#A3A3A3] landing-mono">
-              Zero PII · PDPA No. 9 of 2022 · UK GDPR
+              Private · No personal data saved
             </p>
           </div>
         </div>
@@ -628,7 +628,7 @@ export function LandingSections() {
           className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-40 rounded-3xl bg-[#181818] border border-[#313131] p-4 flex items-start justify-between gap-3"
         >
           <p className="caption-4 text-[#D4D4D4]">
-            This site uses zero advertising cookies and stores zero personally identifiable patient data. Read our{" "}
+            This site uses no ad cookies and saves no personal health data. Read our{" "}
             <Link href="/privacy" className="landing-focus underline text-[#FFFFFF]">
               privacy policy
             </Link>

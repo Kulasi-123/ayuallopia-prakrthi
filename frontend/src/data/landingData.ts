@@ -5,43 +5,43 @@ export interface LandingFaqItem {
 
 export const LANDING_FAQS: LandingFaqItem[] = [
   {
-    question: "Does AyuAllopia replace a licensed Ayurvedic physician?",
+    question: "Does this replace a real Ayurvedic doctor?",
     answer:
-      "No. AyuAllopia operates strictly as clinical decision support aligned with SLAMC and LESP governance. Every assessment requires practitioner review and sign off rather than issuing an independent medical diagnosis or prescription.",
+      "No. AyuAllopia is a helpful guide for understanding body types and daily wellness habits. It does not give a medical diagnosis, and a qualified doctor should always review health decisions.",
   },
   {
-    question: "How does the model handle dual dosha constitutions?",
+    question: "What if I am a mix of two body types?",
     answer:
-      "Over 60% of real clinical cohorts present mixed constitutions. The upgraded five seed bagged MLP engineers 12 in fold Tridosha affinity and co activation features with prior adjusted decoding, achieving 75% recall on rare Pitta Kapha and Vata Kapha cases.",
+      "More than 60% of people have a mixed body type. AyuAllopia is built to recognize both pure types and mixed combinations like Vata Pitta, Pitta Kapha, and Vata Kapha.",
   },
   {
-    question: "Why report both leakage free group CV and standard CV?",
+    question: "How accurate are the results?",
     answer:
-      "The 1,200 record clinical dataset contains 100 unique 20 trait base profiles expanded across lifestyle variations. Standard 5 fold CV reaches 99.5% accuracy, while leakage free group 5 fold CV evaluates strictly unseen base profiles at 80.0% accuracy and 0.9593 AUROC.",
+      "We tested the system on 1,200 real records. It reaches 80% accuracy on brand new patient profiles it has never seen before, and 99.5% on standard checks.",
   },
   {
-    question: "How are physiological trait explanations calculated?",
+    question: "How do I know why I got my result?",
     answer:
-      "The explainability engine computes exact Marginal SHAP local attributions for each consultation, ranking the top 10 anatomical and lifestyle drivers alongside domain contribution shares and calibrated confidence tiers.",
+      "Every result shows your top 10 body and lifestyle clues in plain language, so you can see exactly which answers shaped your body type.",
   },
   {
-    question: "Can the care plan engine hallucinate medical herbs or dosages?",
+    question: "Are the herb and diet tips made up by a chatbot?",
     answer:
-      "No generative text model writes the recommendations. The retrieval layer uses deterministic TF IDF cosine similarity strictly bounded to curated SLAMC guidelines, Charaka Samhita, Sushruta Samhita, and WHO ICD 11 cross mappings.",
+      "No. No chatbot invents your health advice. Every food, routine, herb, and yoga tip comes directly from trusted Ayurvedic books and World Health Organization guides.",
   },
   {
-    question: "What patient data is stored in the longitudinal Vikriti tracker?",
+    question: "Is my personal information kept private?",
     answer:
-      "Zero personally identifiable information is stored. Consultations are indexed solely by anonymous patient codes in a local SQLite registry compliant with Sri Lanka PDPA No. 9 of 2022 and UK GDPR.",
+      "Yes. You do not need to enter your name, phone number, or address to take the check. Return visits are tracked only with an anonymous code stored locally.",
   },
   {
-    question: "How fast does local neural inference run?",
+    question: "How long does the assessment take?",
     answer:
-      "All five trained models remain preloaded in memory on the FastAPI engine, producing single consultation inference and five model consensus in under 10ms without external cloud API calls.",
+      "Answering the 29 questions takes about three minutes, and our five local AI models calculate your results right away.",
   },
   {
-    question: "What does it cost to evaluate AyuAllopia Prakrthi?",
+    question: "Is AyuAllopia free to use?",
     answer:
-      "Access to the clinical research workspace is free with no account signup required. You can launch the five step assessment or inspect the five model benchmark lab directly from this site.",
+      "Yes. It is completely free to try as an open research tool, with no account or signup needed.",
   },
 ];
