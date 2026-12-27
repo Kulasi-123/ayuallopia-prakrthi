@@ -85,14 +85,14 @@ export default function HomePage() {
                   <span className="hero-heading-gradient">AyuAllopia</span>
                 </h1>
                 <p className="heading-5 text-[#D4D4D4]">
-                  Find your Ayurvedic body type
+                  Where timeless Ayurveda
                   <br />
-                  in simple, clear steps
+                  meets modern clarity
                 </p>
               </div>
 
               <p className="body-3 text-[#A3A3A3] max-w-[680px]">
-                Answer 29 simple questions about your body and daily habits. AyuAllopia identifies your natural balance across six body types, explains why, and shares trusted wellness advice.
+                Find your Ayurvedic body type in simple, clear steps.
               </p>
 
               {/* Single Primary CTA above the fold (A4 & B2: 8px vertical, 12px horizontal) */}

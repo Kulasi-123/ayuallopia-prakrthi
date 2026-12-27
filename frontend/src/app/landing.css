@@ -338,15 +338,6 @@
   }
 }
 
-@keyframes kineticStripScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @keyframes tridoshaOrbitSlow {
   0% {
     transform: rotate(0deg);
@@ -468,16 +459,30 @@
   }
 }
 
-.kinetic-strip-track {
-  display: flex;
-  width: max-content;
-  animation: kineticStripScroll 42s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
-  will-change: transform;
+.kinetic-strip-viewport {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
 }
 
-.kinetic-strip-viewport:hover .kinetic-strip-track,
-.kinetic-strip-viewport:focus-within .kinetic-strip-track {
-  animation-play-state: paused;
+.kinetic-strip-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.landing-modal-card {
+  animation: modalPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .orbit-cw {
@@ -525,10 +530,10 @@
   .ken-burns-a,
   .ken-burns-b,
   .ken-burns-bg,
-  .kinetic-strip-track,
   .orbit-cw,
   .orbit-ccw,
-  .breath-node {
+  .breath-node,
+  .landing-modal-card {
     animation: none !important;
     transform: none !important;
     opacity: 1;
