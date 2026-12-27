@@ -95,15 +95,16 @@ export function LandingSections() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [cookieDismissed, setCookieDismissed] = useState(false);
 
-  // Evaluation brief form states (B9 + B10 client side validation)
+  // Review note email form states (B9 + B10 client side validation)
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("Ayurvedic doctor");
   const [formErrors, setFormErrors] = useState<{ fullName?: string; email?: string }>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleEvaluationSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleEvaluationSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: { fullName?: string; email?: string } = {};
     const trimmedName = fullName.trim();
@@ -119,15 +120,44 @@ export function LandingSections() {
     if (Object.keys(nextErrors).length > 0) {
       setFormErrors(nextErrors);
       setSubmittedEmail(null);
+      setSubmitError(null);
       return;
     }
 
     setFormErrors({});
+    setSubmittedEmail(null);
+    setSubmitError(null);
     setSubmitting(true);
-    window.setTimeout(() => {
+
+    try {
+      const response = await fetch("/api/review-note", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: trimmedName,
+          email: trimmedEmail,
+          role,
+        }),
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        recipient?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setSubmitError(
+          data.error || "Email failed to send. Please check your address and try again."
+        );
+        return;
+      }
+
+      setSubmittedEmail(data.recipient || trimmedEmail);
+    } catch {
+      setSubmitError("Network error while sending the review note. Please try again.");
+    } finally {
       setSubmitting(false);
-      setSubmittedEmail(trimmedEmail);
-    }, 320);
+    }
   };
 
   return (
@@ -380,9 +410,9 @@ export function LandingSections() {
 
             <div className="lg:col-span-7 rounded-2xl bg-[#181818] border border-[#313131] p-6 sm:p-8 flex flex-col gap-6">
               <div className="flex flex-col gap-2">
-                <h3 className="title-1 text-[#FFFFFF]">Create a quick review note</h3>
+                <h3 className="title-1 text-[#FFFFFF]">Send a quick review note</h3>
                 <p className="body-6 text-[#A3A3A3]">
-                  Enter your details to create a local review note while testing the project. Nothing is sent or saved online.
+                  Enter your name and email to receive a project review note in your inbox with quick links to test the assessment and accuracy lab.
                 </p>
               </div>
 
@@ -461,11 +491,16 @@ export function LandingSections() {
                       type="submit"
                       className="landing-focus landing-press py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md cursor-pointer"
                     >
-                      Create review note
+                      Send review note
                     </button>
                     {submittedEmail && (
                       <p role="status" className="body-5 text-[#52B788]">
-                        Review note ready for {submittedEmail}.
+                        Review note sent to {submittedEmail}. Check your inbox or spam folder.
+                      </p>
+                    )}
+                    {submitError && (
+                      <p role="alert" className="body-5 text-[#E07A5F]">
+                        {submitError}
                       </p>
                     )}
                   </div>
