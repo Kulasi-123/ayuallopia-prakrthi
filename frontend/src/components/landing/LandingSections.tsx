@@ -95,26 +95,35 @@ export function LandingSections() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [cookieDismissed, setCookieDismissed] = useState(false);
 
-  // Review note email form states (B9 + B10 client side validation)
+  // Feedback & contact email form states (B9 + B10 client side validation)
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("Ayurvedic doctor");
-  const [formErrors, setFormErrors] = useState<{ fullName?: string; email?: string }>({});
+  const [role, setRole] = useState("Everyday visitor");
+  const [message, setMessage] = useState("");
+  const [formErrors, setFormErrors] = useState<{
+    fullName?: string;
+    email?: string;
+    message?: string;
+  }>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleEvaluationSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleFeedbackSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors: { fullName?: string; email?: string } = {};
+    const nextErrors: { fullName?: string; email?: string; message?: string } = {};
     const trimmedName = fullName.trim();
     const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
 
     if (trimmedName.length < 2) {
       nextErrors.fullName = "Please enter your full name.";
     }
     if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       nextErrors.email = "Please enter a valid email address.";
+    }
+    if (trimmedMessage.length < 5) {
+      nextErrors.message = "Please write a short message before sending.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -130,13 +139,14 @@ export function LandingSections() {
     setSubmitting(true);
 
     try {
-      const response = await fetch("/api/review-note", {
+      const response = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: trimmedName,
           email: trimmedEmail,
           role,
+          message: trimmedMessage,
         }),
       });
       const data = (await response.json().catch(() => ({}))) as {
@@ -147,14 +157,15 @@ export function LandingSections() {
 
       if (!response.ok || !data.ok) {
         setSubmitError(
-          data.error || "Email failed to send. Please check your address and try again."
+          data.error || "Message failed to send. Please check your details and try again."
         );
         return;
       }
 
       setSubmittedEmail(data.recipient || trimmedEmail);
+      setMessage("");
     } catch {
-      setSubmitError("Network error while sending the review note. Please try again.");
+      setSubmitError("Network error while sending your message. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -390,64 +401,83 @@ export function LandingSections() {
             ))}
           </div>
 
-          {/* Transparent external review slot + client side validated evaluation form */}
+          {/* Community & clinical feedback card + real feedback contact form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5 rounded-2xl bg-[#131209] border border-[#313131] p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="flex flex-col gap-3">
-                <p className="caption-3 text-[#D4A359] landing-mono">Doctor feedback</p>
-                <p className="title-2 text-[#FFFFFF]">
-                  {"{{clinical_reviewer_quote}}"}
-                </p>
+              <div className="flex flex-col gap-4">
+                <p className="caption-3 text-[#D4A359] landing-mono">Open feedback</p>
+                <h3 className="title-1 text-[#FFFFFF]">
+                  Help us improve AyuAllopia
+                </h3>
                 <p className="body-6 text-[#A3A3A3]">
-                  Doctor reviews will be added here once official clinical review is complete.
+                  We built AyuAllopia as an open Ayurvedic wellness and research project. Share your experience, report an issue, or suggest ways to make it clearer for everyone.
                 </p>
+                <ul className="flex flex-col gap-2 pt-2">
+                  {[
+                    "Messages go straight to the project team",
+                    "Welcome from everyday users, doctors, and researchers",
+                    "A copy is also sent to your inbox",
+                  ].map((point) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <CheckCircle
+                        size={16}
+                        weight="fill"
+                        className="text-[#52B788] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span className="caption-2 text-[#D4D4D4]">{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="flex flex-col gap-1">
-                <p className="body-4 text-[#FFFFFF]">{"{{reviewer_name}}"}</p>
-                <p className="caption-4 text-[#A3A3A3]">{"{{reviewer_institution}}"}</p>
+              <div className="flex flex-col gap-1 pt-4 border-t border-[#313131]">
+                <p className="body-4 text-[#FFFFFF]">AyuAllopia Research Project</p>
+                <p className="caption-4 text-[#A3A3A3]">
+                  BSc Hons Computer Science · Clinical review ongoing
+                </p>
               </div>
             </div>
 
             <div className="lg:col-span-7 rounded-2xl bg-[#181818] border border-[#313131] p-6 sm:p-8 flex flex-col gap-6">
               <div className="flex flex-col gap-2">
-                <h3 className="title-1 text-[#FFFFFF]">Send a quick review note</h3>
+                <h3 className="title-1 text-[#FFFFFF]">Share feedback or ask a question</h3>
                 <p className="body-6 text-[#A3A3A3]">
-                  Enter your name and email to receive a project review note in your inbox with quick links to test the assessment and accuracy lab.
+                  Send a note directly to our team. We will also email a copy to your address for your records.
                 </p>
               </div>
 
-              <form onSubmit={handleEvaluationSubmit} noValidate className="flex flex-col gap-4">
+              <form onSubmit={handleFeedbackSubmit} noValidate className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="eval-name" className="title-4 text-[#D4D4D4]">
+                    <label htmlFor="feedback-name" className="title-4 text-[#D4D4D4]">
                       Full name
                     </label>
                     <input
-                      id="eval-name"
+                      id="feedback-name"
                       type="text"
                       value={fullName}
                       onChange={(e) => {
                         setFullName(e.target.value);
                         if (formErrors.fullName) setFormErrors((prev) => ({ ...prev, fullName: undefined }));
                       }}
-                      placeholder="Dr. Nimal Perera"
+                      placeholder="Your name"
                       aria-invalid={Boolean(formErrors.fullName)}
-                      aria-describedby={formErrors.fullName ? "eval-name-error" : undefined}
+                      aria-describedby={formErrors.fullName ? "feedback-name-error" : undefined}
                       className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#FFFFFF] placeholder:text-[#737373] body-5"
                     />
                     {formErrors.fullName && (
-                      <p id="eval-name-error" role="alert" className="caption-4 text-[#E07A5F]">
+                      <p id="feedback-name-error" role="alert" className="caption-4 text-[#E07A5F]">
                         {formErrors.fullName}
                       </p>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="eval-email" className="title-4 text-[#D4D4D4]">
+                    <label htmlFor="feedback-email" className="title-4 text-[#D4D4D4]">
                       Email address
                     </label>
                     <input
-                      id="eval-email"
+                      id="feedback-email"
                       type="email"
                       value={email}
                       onChange={(e) => {
@@ -456,11 +486,11 @@ export function LandingSections() {
                       }}
                       placeholder="name@example.com"
                       aria-invalid={Boolean(formErrors.email)}
-                      aria-describedby={formErrors.email ? "eval-email-error" : undefined}
+                      aria-describedby={formErrors.email ? "feedback-email-error" : undefined}
                       className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#FFFFFF] placeholder:text-[#737373] body-5"
                     />
                     {formErrors.email && (
-                      <p id="eval-email-error" role="alert" className="caption-4 text-[#E07A5F]">
+                      <p id="feedback-email-error" role="alert" className="caption-4 text-[#E07A5F]">
                         {formErrors.email}
                       </p>
                     )}
@@ -468,19 +498,43 @@ export function LandingSections() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="eval-role" className="title-4 text-[#D4D4D4]">
+                  <label htmlFor="feedback-role" className="title-4 text-[#D4D4D4]">
                     Your role
                   </label>
                   <select
-                    id="eval-role"
+                    id="feedback-role"
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#FFFFFF] body-5"
                   >
+                    <option value="Everyday visitor">Everyday visitor</option>
                     <option value="Ayurvedic doctor">Ayurvedic doctor</option>
                     <option value="Student or researcher">Student or researcher</option>
-                    <option value="General visitor">General visitor</option>
                   </select>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="feedback-message" className="title-4 text-[#D4D4D4]">
+                    Your feedback or question
+                  </label>
+                  <textarea
+                    id="feedback-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (formErrors.message) setFormErrors((prev) => ({ ...prev, message: undefined }));
+                    }}
+                    placeholder="Tell us what worked well, what felt unclear, or ask a question..."
+                    aria-invalid={Boolean(formErrors.message)}
+                    aria-describedby={formErrors.message ? "feedback-message-error" : undefined}
+                    className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#FFFFFF] placeholder:text-[#737373] body-5 resize-y"
+                  />
+                  {formErrors.message && (
+                    <p id="feedback-message-error" role="alert" className="caption-4 text-[#E07A5F]">
+                      {formErrors.message}
+                    </p>
+                  )}
                 </div>
 
                 {submitting ? (
@@ -491,11 +545,11 @@ export function LandingSections() {
                       type="submit"
                       className="landing-focus landing-press py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md cursor-pointer"
                     >
-                      Send review note
+                      Send feedback
                     </button>
                     {submittedEmail && (
                       <p role="status" className="body-5 text-[#52B788]">
-                        Review note sent to {submittedEmail}. Check your inbox or spam folder.
+                        Feedback sent. A copy was emailed to {submittedEmail}.
                       </p>
                     )}
                     {submitError && (
