@@ -40,9 +40,39 @@ const BACKDROP_SCENES: BackdropScene[] = [
 export function CommonBackgroundSlideshow() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inEditorialStage, setInEditorialStage] = useState(false);
+
+  // Hide photo slideshow pill and pause cycling once the "Why we built this" motion-graphics stage covers the viewport
+  useEffect(() => {
+    let rafId: number | null = null;
+
+    const checkStage = () => {
+      rafId = null;
+      const stage = document.getElementById("editorial-motion-stage");
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const entered = rect.top <= window.innerHeight * 0.45;
+      setInEditorialStage((prev) => (prev === entered ? prev : entered));
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(checkStage);
+      }
+    };
+
+    checkStage();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || inEditorialStage) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -50,7 +80,7 @@ export function CommonBackgroundSlideshow() {
     }, 3000);
 
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, inEditorialStage]);
 
   const currentScene = BACKDROP_SCENES[activeIndex];
 
@@ -93,10 +123,13 @@ export function CommonBackgroundSlideshow() {
         <div className="absolute inset-0 bg-[#000000]/25" />
       </div>
 
-      {/* Subtle ambient scene indicator & pause toggle */}
+      {/* Subtle ambient scene indicator & pause toggle (visible only in Hero & Carousel zone) */}
       <div
         aria-label="Background therapy scene controls"
-        className="hidden sm:inline-flex fixed bottom-4 left-4 z-40 items-center gap-2 p-2 rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#313131]"
+        aria-hidden={inEditorialStage || undefined}
+        className={`hidden sm:inline-flex fixed bottom-4 left-4 z-40 items-center gap-2 p-2 rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#313131] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          inEditorialStage ? "opacity-0 translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"
+        }`}
       >
         <button
           type="button"

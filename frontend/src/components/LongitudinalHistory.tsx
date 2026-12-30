@@ -2,16 +2,16 @@
 
 import { useEffect, useState, useCallback } from "react";
 import {
-  History,
-  TrendingDown,
-  TrendingUp,
-  CheckCircle2,
+  ArrowsClockwise,
+  CheckCircle,
   Clock,
-  Trash2,
-  UserCheck,
+  ClockCounterClockwise,
   FileText,
-  RefreshCw,
-} from "lucide-react";
+  Trash,
+  TrendDown,
+  TrendUp,
+  UserCheck,
+} from "@phosphor-icons/react";
 import { api, type HistoryRecord, type TrendPayload } from "@/lib/api";
 
 interface LongitudinalHistoryProps {
@@ -25,30 +25,33 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
   const [trend, setTrend] = useState<TrendPayload | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const loadAll = useCallback(async (codeToFocus?: string) => {
-    setLoading(true);
-    try {
-      const h = await api.history();
-      setRecords(h.assessments);
-      setCodes(h.patient_codes);
-      const target =
-        codeToFocus ||
-        (h.patient_codes.some((c) => c.patient_code === selectedCode)
-          ? selectedCode
-          : h.patient_codes[0]?.patient_code || "");
-      if (target) {
-        setSelectedCode(target);
-        const tr = await api.trend(target);
-        setTrend(tr);
-      } else {
-        setTrend(null);
+  const loadAll = useCallback(
+    async (codeToFocus?: string) => {
+      setLoading(true);
+      try {
+        const h = await api.history();
+        setRecords(h.assessments);
+        setCodes(h.patient_codes);
+        const target =
+          codeToFocus ||
+          (h.patient_codes.some((c) => c.patient_code === selectedCode)
+            ? selectedCode
+            : h.patient_codes[0]?.patient_code || "");
+        if (target) {
+          setSelectedCode(target);
+          const tr = await api.trend(target);
+          setTrend(tr);
+        } else {
+          setTrend(null);
+        }
+      } catch {
+        // handled gracefully
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      // handled gracefully
-    } finally {
-      setLoading(false);
-    }
-  }, [selectedCode]);
+    },
+    [selectedCode]
+  );
 
   useEffect(() => {
     loadAll();
@@ -93,45 +96,47 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
     visits.map((v, i) => `${i === 0 ? "M" : "L"} ${getX(i).toFixed(1)} ${getY(v[key]).toFixed(1)}`).join(" ");
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-saffron font-semibold">
-            <History className="w-3.5 h-3.5" />
-            <span>Zero-PII Longitudinal Clinical Registry</span>
+        <div className="flex flex-col gap-2">
+          <div className="inline-flex items-center gap-2 caption-3 landing-mono uppercase tracking-wider text-[#D4A359]">
+            <ClockCounterClockwise size={14} weight="bold" aria-hidden="true" />
+            <span>Zero PII longitudinal clinical registry</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">
-            Longitudinal Vikriti Tracker
+          <h1 className="heading-3 text-[#FFFFFF]">
+            Longitudinal Vikriti tracker
           </h1>
-          <p className="text-sm text-ink-muted mt-1 max-w-2xl">
-            Quantifies transient doshic progression or stabilization across sequential consultations using
-            anonymized patient codes (PDPA 2022 &amp; UK GDPR compliant).
+          <p className="body-5 text-[#A3A3A3] max-w-2xl">
+            Quantifies transient doshic progression or stabilization across sequential consultations using anonymized
+            patient codes (PDPA 2022 &amp; UK GDPR compliant).
           </p>
         </div>
 
         <button
+          type="button"
           onClick={() => loadAll(selectedCode)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-parchment border border-forest/15 text-xs font-semibold text-forest hover:bg-alabaster cursor-pointer self-start md:self-auto"
+          className="landing-focus landing-press inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#181818] border border-[#313131] button-xsm text-[#D4D4D4] hover:text-[#FFFFFF] hover:bg-[#272727] cursor-pointer self-start md:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-          <span>Refresh Records</span>
+          <ArrowsClockwise size={14} weight="bold" className={loading ? "animate-spin" : ""} aria-hidden="true" />
+          <span>Refresh records</span>
         </button>
       </div>
 
       {/* Patient Code Selector Pills */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-mono uppercase tracking-wider text-ink-muted mr-1">
+        <span className="caption-5 landing-mono uppercase tracking-wider text-[#A3A3A3] mr-1">
           Patient Codes:
         </span>
         {codes.map((c) => (
           <button
             key={c.patient_code}
+            type="button"
             onClick={() => handleSelectCode(c.patient_code)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer border ${
+            className={`landing-focus landing-press px-3 py-1.5 rounded-lg caption-4 landing-mono cursor-pointer border ${
               selectedCode === c.patient_code
-                ? "bg-forest text-parchment border-forest shadow-sm"
-                : "bg-white/80 text-forest border-forest/15 hover:border-saffron"
+                ? "bg-[#FFFFFF] text-[#000000] border-[#FFFFFF]"
+                : "bg-[#181818]/80 text-[#D4D4D4] border-[#313131] hover:border-[#D4A359]"
             }`}
           >
             {c.patient_code} ({c.visit_count} {c.visit_count === 1 ? "visit" : "visits"})
@@ -142,26 +147,26 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
       {/* Longitudinal Trend Chart Card */}
       {trend && visits.length > 0 && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 min-w-0 atelier-card rounded-2xl p-6 space-y-4">
+          <div className="lg:col-span-8 min-w-0 rounded-2xl bg-[#181818]/78 backdrop-blur-sm border border-[#313131] p-6 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-serif text-2xl font-semibold text-forest">
-                  Tridosha Trajectory · <span className="font-mono text-lg">{trend.patient_code}</span>
+                <h2 className="heading-5 text-[#FFFFFF]">
+                  Tridosha trajectory · <span className="landing-mono text-[#D4A359]">{trend.patient_code}</span>
                 </h2>
-                <p className="text-xs text-ink-muted">
+                <p className="caption-4 text-[#A3A3A3] mt-0.5">
                   Sequential Vata, Pitta, and Kapha balance across {trend.visit_count} recorded consultation
                   {trend.visit_count !== 1 ? "s" : ""}
                 </p>
               </div>
-              <div className="flex items-center gap-4 text-xs font-medium">
-                <span className="flex items-center gap-1.5 text-vata">
-                  <span className="w-2.5 h-2.5 rounded-full bg-vata" /> Vata
+              <div className="flex items-center gap-4 caption-4">
+                <span className="flex items-center gap-1.5 text-[#7C9CBF]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#7C9CBF]" /> Vata
                 </span>
-                <span className="flex items-center gap-1.5 text-pitta">
-                  <span className="w-2.5 h-2.5 rounded-full bg-pitta" /> Pitta
+                <span className="flex items-center gap-1.5 text-[#D4A359]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#D4A359]" /> Pitta
                 </span>
-                <span className="flex items-center gap-1.5 text-kapha">
-                  <span className="w-2.5 h-2.5 rounded-full bg-kapha" /> Kapha
+                <span className="flex items-center gap-1.5 text-[#52B788]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#52B788]" /> Kapha
                 </span>
               </div>
             </div>
@@ -178,11 +183,11 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
                         y1={y}
                         x2={chartW - padR}
                         y2={y}
-                        stroke="#143A2E"
-                        strokeOpacity={tick === 0 ? 0.2 : 0.08}
+                        stroke="#313131"
+                        strokeOpacity={tick === 0 ? 1 : 0.7}
                         strokeDasharray={tick === 0 ? undefined : "3 3"}
                       />
-                      <text x={padL - 8} y={y + 3} textAnchor="end" className="fill-ink-muted text-[9px] font-mono">
+                      <text x={padL - 8} y={y + 3} textAnchor="end" className="fill-[#A3A3A3] text-[9px] landing-mono">
                         {tick}%
                       </text>
                     </g>
@@ -192,9 +197,9 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
                 {/* Lines */}
                 {visits.length >= 2 && (
                   <>
-                    <path d={buildPath("vata_score")} fill="none" stroke="#4A689A" strokeWidth="2.5" strokeLinecap="round" />
-                    <path d={buildPath("pitta_score")} fill="none" stroke="#D1582A" strokeWidth="2.5" strokeLinecap="round" />
-                    <path d={buildPath("kapha_score")} fill="none" stroke="#1E7A5F" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d={buildPath("vata_score")} fill="none" stroke="#7C9CBF" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d={buildPath("pitta_score")} fill="none" stroke="#D4A359" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d={buildPath("kapha_score")} fill="none" stroke="#52B788" strokeWidth="2.5" strokeLinecap="round" />
                   </>
                 )}
 
@@ -204,10 +209,10 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
                   const dt = new Date(v.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
                   return (
                     <g key={v.id}>
-                      <circle cx={x} cy={getY(v.vata_score)} r="4.5" fill="#4A689A" stroke="#FAF7F2" strokeWidth="1.5" />
-                      <circle cx={x} cy={getY(v.pitta_score)} r="4.5" fill="#D1582A" stroke="#FAF7F2" strokeWidth="1.5" />
-                      <circle cx={x} cy={getY(v.kapha_score)} r="4.5" fill="#1E7A5F" stroke="#FAF7F2" strokeWidth="1.5" />
-                      <text x={x} y={chartH - 8} textAnchor="middle" className="fill-ink-muted text-[9.5px] font-mono">
+                      <circle cx={x} cy={getY(v.vata_score)} r="4.5" fill="#7C9CBF" stroke="#000000" strokeWidth="1.5" />
+                      <circle cx={x} cy={getY(v.pitta_score)} r="4.5" fill="#D4A359" stroke="#000000" strokeWidth="1.5" />
+                      <circle cx={x} cy={getY(v.kapha_score)} r="4.5" fill="#52B788" stroke="#000000" strokeWidth="1.5" />
+                      <text x={x} y={chartH - 8} textAnchor="middle" className="fill-[#A3A3A3] text-[9.5px] landing-mono">
                         V{i + 1} · {dt}
                       </text>
                     </g>
@@ -218,27 +223,27 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
           </div>
 
           {/* Delta Summary Card */}
-          <div className="lg:col-span-4 min-w-0 atelier-card-warm rounded-2xl p-6 flex flex-col justify-between space-y-4">
-            <div className="space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#8E6114] font-semibold">
-                Vikriti Progression Summary
+          <div className="lg:col-span-4 min-w-0 rounded-2xl bg-[#131209]/82 backdrop-blur-sm border border-[#313131] p-6 flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-3">
+              <span className="caption-5 landing-mono uppercase tracking-wider text-[#D4A359]">
+                Vikriti progression summary
               </span>
 
               {trend.delta ? (
                 <>
                   <div className="flex items-center gap-2">
                     {trend.delta.improving ? (
-                      <TrendingDown className="w-6 h-6 text-kapha" />
+                      <TrendDown size={22} weight="bold" className="text-[#52B788]" aria-hidden="true" />
                     ) : (
-                      <TrendingUp className="w-6 h-6 text-pitta" />
+                      <TrendUp size={22} weight="bold" className="text-[#E07A5F]" aria-hidden="true" />
                     )}
-                    <h3 className="font-serif text-2xl font-semibold text-forest">
-                      {trend.delta.improving ? "Imbalance Narrowing" : "Vikriti Shifting"}
+                    <h3 className="heading-5 text-[#FFFFFF]">
+                      {trend.delta.improving ? "Imbalance narrowing" : "Vikriti shifting"}
                     </h3>
                   </div>
-                  <p className="text-xs text-ink-muted leading-relaxed">
+                  <p className="caption-2 text-[#A3A3A3]">
                     Doshic spread changed by{" "}
-                    <strong className="font-mono text-forest">
+                    <strong className="landing-mono text-[#FFFFFF]">
                       {trend.delta.spread_change > 0 ? "+" : ""}
                       {trend.delta.spread_change} pts
                     </strong>{" "}
@@ -247,13 +252,13 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
 
                   <div className="grid grid-cols-3 gap-2 pt-1">
                     {[
-                      { name: "Vata Δ", val: trend.delta.vata_change, cls: "text-vata" },
-                      { name: "Pitta Δ", val: trend.delta.pitta_change, cls: "text-pitta" },
-                      { name: "Kapha Δ", val: trend.delta.kapha_change, cls: "text-kapha" },
+                      { name: "Vata Δ", val: trend.delta.vata_change, cls: "text-[#7C9CBF]" },
+                      { name: "Pitta Δ", val: trend.delta.pitta_change, cls: "text-[#D4A359]" },
+                      { name: "Kapha Δ", val: trend.delta.kapha_change, cls: "text-[#52B788]" },
                     ].map((d) => (
-                      <div key={d.name} className="bg-white/80 rounded-xl p-2.5 text-center border border-forest/10">
-                        <div className="text-[10px] text-ink-muted">{d.name}</div>
-                        <div className={`font-mono text-sm font-bold ${d.cls}`}>
+                      <div key={d.name} className="bg-[#181818] rounded-xl p-3 text-center border border-[#313131]">
+                        <div className="caption-5 text-[#A3A3A3]">{d.name}</div>
+                        <div className={`landing-mono title-4 mt-0.5 ${d.cls}`}>
                           {d.val > 0 ? "+" : ""}
                           {d.val}
                         </div>
@@ -262,91 +267,86 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
                   </div>
                 </>
               ) : (
-                <p className="text-xs text-ink-muted leading-relaxed">
+                <p className="caption-2 text-[#A3A3A3]">
                   Record at least 2 consultations under patient code{" "}
-                  <strong className="font-mono text-forest">{trend.patient_code}</strong> to compute longitudinal
+                  <strong className="landing-mono text-[#FFFFFF]">{trend.patient_code}</strong> to compute longitudinal
                   Vikriti delta trajectories.
                 </p>
               )}
             </div>
 
-            <div className="text-[11px] text-ink-muted pt-3 border-t border-saffron/20">
+            <div className="caption-4 text-[#A3A3A3] pt-3 border-t border-[#313131]">
               Latest verified constitution:{" "}
-              <strong className="text-forest">{visits[visits.length - 1]?.display_dosha}</strong>
+              <strong className="text-[#FFFFFF]">{visits[visits.length - 1]?.display_dosha}</strong>
             </div>
           </div>
         </div>
       )}
 
       {/* Assessment History Table */}
-      <div className="atelier-card rounded-2xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-forest/10 bg-alabaster/60 flex items-center justify-between">
-          <h2 className="font-semibold text-sm text-forest flex items-center gap-2">
-            <FileText className="w-4 h-4 text-saffron" />
-            <span>Saved Anonymized Consultation Records ({records.length})</span>
+      <div className="rounded-2xl bg-[#181818]/78 backdrop-blur-sm border border-[#313131] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#313131] bg-[#131209]/70 flex items-center justify-between">
+          <h2 className="title-3 text-[#FFFFFF] flex items-center gap-2">
+            <FileText size={16} weight="bold" className="text-[#D4A359]" aria-hidden="true" />
+            <span>Saved anonymized consultation records ({records.length})</span>
           </h2>
         </div>
 
-        <div className="divide-y divide-forest/10">
+        <div className="divide-y divide-[#313131]/70">
           {records.length === 0 && (
-            <div className="p-8 text-center text-sm text-ink-muted">
-              No saved assessments yet. Complete a Prakrthi Wizard assessment with &ldquo;Save to Zero-PII Registry&rdquo;
-              enabled.
+            <div className="p-8 text-center body-5 text-[#A3A3A3]">
+              No saved assessments yet. Complete a Prakrthi Wizard assessment with &ldquo;Save visit&rdquo; enabled.
             </div>
           )}
 
           {records.map((rec) => (
             <div
               key={rec.id}
-              className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-parchment/60 transition-colors"
+              className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#1F1F1F]/65 transition-colors duration-200"
             >
-              <div className="space-y-1.5 flex-1">
+              <div className="flex flex-col gap-2 flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-forest text-parchment">
+                  <span className="landing-mono caption-4 px-2 py-0.5 rounded bg-[#272727] border border-[#313131] text-[#FFFFFF]">
                     {rec.patient_code}
                   </span>
-                  <span className="font-serif text-xl font-semibold text-forest">
-                    {rec.display_dosha}
-                  </span>
-                  <span className="font-mono text-xs text-[#8E6114] font-semibold">
+                  <span className="title-2 text-[#FFFFFF]">{rec.display_dosha}</span>
+                  <span className="landing-mono caption-4 text-[#D4A359]">
                     {rec.confidence}% conf.
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full font-medium ${
+                    className={`inline-flex items-center gap-1 caption-5 px-2 py-0.5 rounded border ${
                       rec.practitioner_status === "verified"
-                        ? "bg-kapha/12 text-kapha"
+                        ? "bg-[#131209] text-[#52B788] border-[#52B788]/40"
                         : rec.practitioner_status === "adjusted"
-                        ? "bg-saffron-soft text-[#8E6114]"
-                        : "bg-alabaster text-ink-muted"
+                          ? "bg-[#131209] text-[#D4A359] border-[#D4A359]/40"
+                          : "bg-[#1F1F1F] text-[#A3A3A3] border-[#313131]"
                     }`}
                   >
                     {rec.practitioner_status === "verified" ? (
-                      <CheckCircle2 className="w-3 h-3" />
+                      <CheckCircle size={12} weight="fill" aria-hidden="true" />
                     ) : rec.practitioner_status === "adjusted" ? (
-                      <UserCheck className="w-3 h-3" />
+                      <UserCheck size={12} weight="bold" aria-hidden="true" />
                     ) : (
-                      <Clock className="w-3 h-3" />
+                      <Clock size={12} weight="bold" aria-hidden="true" />
                     )}
                     <span className="capitalize">{rec.practitioner_status}</span>
                   </span>
                 </div>
 
-                <div className="text-xs font-medium text-ink">
+                <div className="caption-4 text-[#D4D4D4]">
                   {rec.visit_label} ·{" "}
-                  <span className="text-ink-muted font-normal">
-                    {new Date(rec.created_at).toLocaleString()}
-                  </span>
+                  <span className="text-[#A3A3A3]">{new Date(rec.created_at).toLocaleString()}</span>
                 </div>
 
-                <div className="text-xs text-ink-muted">
-                  Vata <strong className="font-mono text-vata">{rec.vata_score}%</strong> · Pitta{" "}
-                  <strong className="font-mono text-pitta">{rec.pitta_score}%</strong> · Kapha{" "}
-                  <strong className="font-mono text-kapha">{rec.kapha_score}%</strong> — {rec.vikrthi_state}
+                <div className="caption-4 text-[#A3A3A3]">
+                  Vata <strong className="landing-mono text-[#7C9CBF]">{rec.vata_score}%</strong> · Pitta{" "}
+                  <strong className="landing-mono text-[#D4A359]">{rec.pitta_score}%</strong> · Kapha{" "}
+                  <strong className="landing-mono text-[#52B788]">{rec.kapha_score}%</strong> — {rec.vikrthi_state}
                 </div>
 
                 {rec.practitioner_notes && (
-                  <p className="text-xs italic text-forest/90 bg-alabaster/70 rounded-lg px-3 py-2 border border-forest/8 mt-2">
-                    Practitioner Note: &ldquo;{rec.practitioner_notes}&rdquo;
+                  <p className="caption-4 text-[#D4D4D4] bg-[#131209] rounded-lg px-3 py-2 border border-[#313131] mt-1">
+                    Practitioner note: &ldquo;{rec.practitioner_notes}&rdquo;
                   </p>
                 )}
               </div>
@@ -354,6 +354,7 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
               <div className="flex items-center gap-2 shrink-0">
                 {onOpenReport && (
                   <button
+                    type="button"
                     onClick={async () => {
                       const full = await api.historyItem(rec.id);
                       if (full.full_result && full.full_result.xai) {
@@ -362,17 +363,19 @@ export function LongitudinalHistory({ onOpenReport }: LongitudinalHistoryProps) 
                         handleSelectCode(rec.patient_code);
                       }
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-parchment border border-forest/15 text-xs font-semibold text-forest hover:bg-alabaster cursor-pointer"
+                    className="landing-focus landing-press px-3 py-2 rounded-lg bg-[#272727] border border-[#313131] button-xsm text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] cursor-pointer"
                   >
-                    Inspect Trend
+                    Inspect trend
                   </button>
                 )}
                 <button
+                  type="button"
                   onClick={() => handleDelete(rec.id)}
                   title="Delete anonymized record"
-                  className="p-2 rounded-xl border border-forest/10 text-ink-muted hover:text-pitta hover:border-pitta/30 transition-colors cursor-pointer"
+                  aria-label="Delete anonymized record"
+                  className="landing-focus landing-press inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#A3A3A3] hover:text-[#E07A5F] hover:border-[#E07A5F]/50 cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash size={15} weight="bold" aria-hidden="true" />
                 </button>
               </div>
             </div>

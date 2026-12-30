@@ -4,7 +4,7 @@ import "./globals.css";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ayuallopia-prakrthi.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#143A2E",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -106,7 +106,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
       </head>
-      <body className="antialiased selection:bg-forest/15 selection:text-forest">
+      <body className="antialiased bg-[#000000] text-[#FFFFFF] selection:bg-[#D4A359]/30 selection:text-[#FFFFFF]">
         {children}
       </body>
     </html>

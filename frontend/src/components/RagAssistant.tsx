@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import {
-  BookOpen,
-  Search,
-  Sparkles,
-  Stethoscope,
-  CheckCircle2,
-  ScrollText,
   ArrowUpRight,
-} from "lucide-react";
+  BookOpenText,
+  CheckCircle,
+  MagnifyingGlass,
+  Scroll,
+  Sparkle,
+  Stethoscope,
+} from "@phosphor-icons/react";
 import { api, type IcdMapping, type RagResponse } from "@/lib/api";
 
 interface RagAssistantProps {
@@ -61,63 +61,69 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-saffron font-semibold">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Layer 4 · Deterministic Zero-Hallucination RAG</span>
+        <div className="flex flex-col gap-2">
+          <div className="inline-flex items-center gap-2 caption-3 landing-mono uppercase tracking-wider text-[#D4A359]">
+            <BookOpenText size={14} weight="bold" aria-hidden="true" />
+            <span>Layer 4 · Deterministic zero hallucination RAG</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">
-            Ayurvedic – WHO ICD-11 Cross-Disciplinary Assistant
+          <h1 className="heading-3 text-[#FFFFFF]">
+            Ayurvedic &amp; WHO ICD 11 cross disciplinary assistant
           </h1>
-          <p className="text-sm text-ink-muted mt-1 max-w-2xl">
-            TF-IDF cosine-similarity retrieval strictly bounded to curated SLAMC guidelines,{" "}
-            <em>Charaka Samhita</em>, <em>Sushruta Samhita</em>, and WHO ICD-11 classifications.
+          <p className="body-5 text-[#A3A3A3] max-w-2xl">
+            TF IDF cosine similarity retrieval strictly bounded to curated SLAMC guidelines, Charaka Samhita, Sushruta
+            Samhita, and WHO ICD 11 classifications.
           </p>
         </div>
 
         {/* Optional Patient Constitution Context */}
-        <div className="flex items-center gap-2 bg-parchment border border-forest/15 rounded-xl px-3 py-2">
-          <span className="text-xs font-medium text-ink-muted">Patient Prakriti Context:</span>
+        <div className="flex items-center gap-2 bg-[#181818]/85 border border-[#313131] rounded-xl px-3 py-2 self-start md:self-auto">
+          <span className="caption-4 text-[#A3A3A3]">Patient Prakriti Context:</span>
           <select
             value={doshaFilter}
             onChange={(e) => setDoshaFilter(e.target.value)}
-            className="text-xs font-semibold text-forest bg-transparent focus:outline-none cursor-pointer"
+            className="landing-focus caption-3 text-[#D4A359] bg-transparent cursor-pointer"
           >
-            <option value="">General (All Doshas)</option>
-            <option value="Vata">Vata</option>
-            <option value="Pitta">Pitta</option>
-            <option value="Kapha">Kapha</option>
-            <option value="Vata+Pitta">Vata–Pitta</option>
-            <option value="Vata+Kapha">Vata–Kapha</option>
-            <option value="Pitta+Kapha">Pitta–Kapha</option>
+            <option value="" className="bg-[#181818] text-[#FFFFFF]">General (All Doshas)</option>
+            <option value="Vata" className="bg-[#181818] text-[#FFFFFF]">Vata</option>
+            <option value="Pitta" className="bg-[#181818] text-[#FFFFFF]">Pitta</option>
+            <option value="Kapha" className="bg-[#181818] text-[#FFFFFF]">Kapha</option>
+            <option value="Vata+Pitta" className="bg-[#181818] text-[#FFFFFF]">Vata Pitta</option>
+            <option value="Vata+Kapha" className="bg-[#181818] text-[#FFFFFF]">Vata Kapha</option>
+            <option value="Pitta+Kapha" className="bg-[#181818] text-[#FFFFFF]">Pitta Kapha</option>
           </select>
         </div>
       </div>
 
       {/* Query Console */}
-      <div className="atelier-card-warm rounded-3xl p-6 space-y-4">
+      <div className="rounded-3xl bg-[#131209]/82 backdrop-blur-sm border border-[#313131] p-6 flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2" />
+            <MagnifyingGlass
+              size={16}
+              weight="bold"
+              className="text-[#A3A3A3] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-              placeholder="Ask about an Ayurvedic condition, symptom, herb, or ICD-11 allopathic mapping..."
-              className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-forest/15 text-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10"
+              placeholder="Ask about an Ayurvedic condition, symptom, herb, or ICD 11 allopathic mapping..."
+              className="landing-focus w-full pl-11 pr-4 py-3 rounded-xl bg-[#1F1F1F] border border-[#313131] body-5 text-[#FFFFFF] placeholder:text-[#737373]"
             />
           </div>
           <button
+            type="button"
             onClick={() => handleSearch()}
             disabled={loading || !query.trim()}
-            className="px-6 py-3.5 rounded-2xl bg-forest text-parchment font-semibold text-sm hover:bg-forest-deep disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="landing-focus landing-press px-4 py-3 rounded-xl bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-sm disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
-            <Sparkles className="w-4 h-4 text-saffron" />
-            <span>{loading ? "Retrieving..." : "Search Corpus"}</span>
+            <Sparkle size={16} weight="fill" aria-hidden="true" />
+            <span>{loading ? "Retrieving..." : "Search corpus"}</span>
           </button>
         </div>
 
@@ -126,8 +132,9 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
           {SAMPLE_QUERIES.map((sq) => (
             <button
               key={sq}
+              type="button"
               onClick={() => handleSearch(sq)}
-              className="text-xs px-3 py-1.5 rounded-full bg-white/80 border border-forest/12 hover:border-saffron/50 hover:bg-white text-ink-muted hover:text-forest transition-all cursor-pointer"
+              className="landing-focus landing-press caption-4 px-3 py-1.5 rounded-lg bg-[#181818] border border-[#313131] hover:border-[#D4A359] hover:text-[#FFFFFF] text-[#A3A3A3] cursor-pointer"
             >
               {sq}
             </button>
@@ -135,7 +142,7 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
         </div>
 
         {error && (
-          <div className="p-3 rounded-xl bg-pitta/10 border border-pitta/25 text-xs text-[#9B3B16]">
+          <div role="alert" className="p-3 rounded-xl bg-[#181818] border border-[#E07A5F]/50 caption-3 text-[#E07A5F]">
             {error}
           </div>
         )}
@@ -143,15 +150,13 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
 
       {/* Retrieval Result */}
       {ragResult && (
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-kapha" />
-              <span className="text-sm font-semibold text-forest">
-                Top Retrieved Clinical Mappings
-              </span>
+              <CheckCircle size={16} weight="fill" className="text-[#52B788]" aria-hidden="true" />
+              <span className="title-3 text-[#FFFFFF]">Top retrieved clinical mappings</span>
             </div>
-            <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-alabaster text-ink-muted border border-forest/10">
+            <span className="caption-5 landing-mono px-3 py-1 rounded-lg bg-[#181818] text-[#A3A3A3] border border-[#313131]">
               {ragResult.retrieval_method}
             </span>
           </div>
@@ -160,58 +165,54 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
             {ragResult.matches.map((m, idx) => (
               <div
                 key={m.id}
-                className={`rounded-2xl p-5 flex flex-col justify-between space-y-4 ${
+                className={`rounded-2xl p-5 flex flex-col justify-between gap-4 backdrop-blur-sm border ${
                   idx === 0
-                    ? "atelier-card-warm ring-1 ring-saffron/40"
-                    : "atelier-card"
+                    ? "bg-[#131209]/85 border-[#D4A359]/60"
+                    : "bg-[#181818]/78 border-[#313131]"
                 }`}
               >
-                <div className="space-y-3">
+                <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-forest text-parchment">
+                    <span className="landing-mono caption-5 px-2 py-0.5 rounded bg-[#272727] border border-[#313131] text-[#D4A359]">
                       ICD-11: {m.icd11_code}
                     </span>
                     {typeof m.similarity_score === "number" && (
-                      <span className="font-mono text-[11px] text-[#8E6114] font-semibold">
+                      <span className="landing-mono caption-5 text-[#52B788]">
                         Cosine {(m.similarity_score * 100).toFixed(0)}%
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-2xl font-semibold text-forest leading-tight">
-                      {m.ayurvedic}
-                    </h3>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-pitta mt-1">
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    <h3 className="heading-6 text-[#FFFFFF]">{m.ayurvedic}</h3>
+                    <div className="flex items-center gap-1.5 caption-3 text-[#52B788] mt-1">
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                       <span>{m.allopathic}</span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-forest/8 text-forest font-medium">
-                      <Stethoscope className="w-3 h-3" />
-                      {m.specialty}
+                  <div className="flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1 caption-5 px-2 py-0.5 rounded bg-[#1F1F1F] border border-[#313131] text-[#D4D4D4]">
+                      <Stethoscope size={12} weight="bold" className="text-[#D4A359]" aria-hidden="true" />
+                      <span>{m.specialty}</span>
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-alabaster text-ink-muted">
+                    <span className="caption-5 px-2 py-0.5 rounded bg-[#1F1F1F] border border-[#313131] text-[#A3A3A3]">
                       {m.ayurvedic_stream}
                     </span>
                   </div>
 
-                  <p className="text-xs text-ink-muted leading-relaxed">{m.clinical_summary}</p>
+                  <p className="caption-2 text-[#A3A3A3]">{m.clinical_summary}</p>
 
-                  <div className="p-3 rounded-xl bg-parchment/90 border border-forest/10 text-xs text-ink leading-relaxed">
-                    <span className="font-semibold text-forest block mb-0.5">
-                      SLAMC Integrative Guidance:
-                    </span>
+                  <div className="p-3 rounded-xl bg-[#1F1F1F]/80 border border-[#313131] caption-4 text-[#D4D4D4]">
+                    <span className="text-[#FFFFFF] font-semibold block mb-1">SLAMC integrative guidance:</span>
                     {m.integrative_guidance}
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-forest/10 flex items-center justify-between text-[11px] text-ink-muted">
-                  <span className="inline-flex items-center gap-1 italic">
-                    <ScrollText className="w-3 h-3 text-saffron" />
-                    {m.source}
+                <div className="pt-3 border-t border-[#313131] flex items-center justify-between caption-5 text-[#A3A3A3]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Scroll size={13} weight="bold" className="text-[#D4A359]" aria-hidden="true" />
+                    <span>{m.source}</span>
                   </span>
                 </div>
               </div>
@@ -221,23 +222,23 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
       )}
 
       {/* Full Curated Corpus Reference Directory */}
-      <div className="space-y-4 pt-2">
+      <div className="flex flex-col gap-4 pt-2">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-forest">
-              Curated Ayurvedic–Allopathic Reference Directory
+            <h2 className="heading-5 text-[#FFFFFF]">
+              Curated Ayurvedic &amp; allopathic reference directory
             </h2>
-            <p className="text-xs text-ink-muted">
-              {corpus.length} verified SLAMC &amp; WHO ICD-11 clinical entries indexed in the vector store
+            <p className="caption-2 text-[#A3A3A3] mt-1">
+              {corpus.length} verified SLAMC &amp; WHO ICD 11 clinical entries indexed in the vector store
             </p>
           </div>
         </div>
 
-        <div className="atelier-card rounded-2xl overflow-hidden">
+        <div className="rounded-2xl bg-[#181818]/78 backdrop-blur-sm border border-[#313131] overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse caption-4">
               <thead>
-                <tr className="bg-alabaster/90 border-b border-forest/10 text-ink-muted uppercase font-mono text-[10px] tracking-wider">
+                <tr className="bg-[#131209]/70 border-b border-[#313131] text-[#A3A3A3] uppercase landing-mono caption-5 tracking-wider">
                   <th className="py-3 px-4">Ayurvedic Concept</th>
                   <th className="py-3 px-4">Allopathic Equivalent</th>
                   <th className="py-3 px-4">ICD-11</th>
@@ -246,33 +247,33 @@ export function RagAssistant({ activeDoshaContext }: RagAssistantProps) {
                   <th className="py-3 px-4">Classical Citation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-forest/8">
+              <tbody className="divide-y divide-[#313131]/70">
                 {corpus.map((row) => (
                   <tr
                     key={row.id}
                     onClick={() => handleSearch(`${row.ayurvedic} ${row.allopathic}`)}
-                    className="hover:bg-saffron-soft/30 transition-colors cursor-pointer"
+                    className="hover:bg-[#1F1F1F]/80 transition-colors duration-200 cursor-pointer"
                   >
-                    <td className="py-3 px-4 font-semibold text-forest">
-                      <div>{row.ayurvedic}</div>
-                      <div className="text-[10px] text-ink-muted font-normal">{row.ayurvedic_stream}</div>
+                    <td className="py-3 px-4">
+                      <div className="title-4 text-[#FFFFFF]">{row.ayurvedic}</div>
+                      <div className="caption-5 text-[#A3A3A3]">{row.ayurvedic_stream}</div>
                     </td>
-                    <td className="py-3 px-4 text-ink font-medium">{row.allopathic}</td>
-                    <td className="py-3 px-4 font-mono text-[#8E6114] font-semibold">{row.icd11_code}</td>
-                    <td className="py-3 px-4 text-ink-muted">{row.specialty}</td>
+                    <td className="py-3 px-4 text-[#D4D4D4]">{row.allopathic}</td>
+                    <td className="py-3 px-4 landing-mono text-[#D4A359] font-semibold">{row.icd11_code}</td>
+                    <td className="py-3 px-4 text-[#A3A3A3]">{row.specialty}</td>
                     <td className="py-3 px-4">
                       <div className="flex flex-wrap gap-1">
                         {row.doshas.slice(0, 3).map((d) => (
                           <span
                             key={d}
-                            className="px-2 py-0.5 rounded-full bg-alabaster text-[10px] font-medium text-forest"
+                            className="px-2 py-0.5 rounded bg-[#1F1F1F] border border-[#313131] caption-5 text-[#D4D4D4]"
                           >
-                            {d.replace("+", "-")}
+                            {d.replace("+", " · ")}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-[11px] text-ink-muted italic">{row.source}</td>
+                    <td className="py-3 px-4 caption-5 text-[#A3A3A3]">{row.source}</td>
                   </tr>
                 ))}
               </tbody>

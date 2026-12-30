@@ -77,7 +77,7 @@ export function LivingMediaFrame({
   return (
     <figure
       ref={frameRef}
-      className="group rounded-3xl bg-[#181818] border border-[#313131] p-3 flex flex-col gap-3"
+      className="group rounded-3xl bg-[#181818]/78 backdrop-blur-sm border border-[#313131] p-3 flex flex-col gap-3"
     >
       {/* Nested radius: outer 24px - 12px padding = 12px (rounded-xl) */}
       <div className={`relative w-full ${aspectClass} rounded-xl overflow-hidden bg-[#131209] border border-[#313131]`}>
@@ -759,7 +759,7 @@ export function BotanicalKineticStrip() {
 export function TridoshaOrbitVisual() {
   return (
     <div
-      className="rounded-3xl bg-[#181818] border border-[#313131] p-6 flex flex-col items-center justify-center gap-4"
+      className="rounded-3xl bg-[#181818]/78 backdrop-blur-sm border border-[#313131] p-6 flex flex-col items-center justify-center gap-4"
       aria-label="Animated Tridosha orbital geometry showing Vata, Pitta, and Kapha balance"
     >
       <svg viewBox="0 0 280 280" className="w-full max-w-[260px] h-auto" role="img" aria-hidden="true">

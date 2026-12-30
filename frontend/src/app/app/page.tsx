@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header, type AppView } from "@/components/Header";
 import { HeroLanding } from "@/components/HeroLanding";
@@ -10,11 +10,14 @@ import { ModelLab } from "@/components/ModelLab";
 import { RagAssistant } from "@/components/RagAssistant";
 import { LongitudinalHistory } from "@/components/LongitudinalHistory";
 import { DisclaimerBar } from "@/components/DisclaimerBar";
+import { AyurvedicMotionBackdrop } from "@/components/landing/AyurvedicMotionBackdrop";
 import { CLINICAL_PRESETS } from "@/data/presets";
 import { WIZARD_STEPS } from "@/data/questions";
 import { api, type AssessmentResult, type HistoryRecord, type ModelMeta } from "@/lib/api";
+import "../landing.css";
 
 export default function ClinicalWorkspacePage() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const [activeView, setActiveView] = useState<AppView>("overview");
   const [apiOnline, setApiOnline] = useState<boolean | null>(null);
   const [models, setModels] = useState<ModelMeta[]>([]);
@@ -145,77 +148,90 @@ export default function ClinicalWorkspacePage() {
   const viewKey = activeView === "assess" ? `assess-${result ? "report" : "wizard"}` : activeView;
 
   return (
-    <div className="min-h-screen w-full flex flex-col overflow-x-clip">
-      <Header
-        activeView={activeView}
-        onNavigate={handleNavigate}
-        apiOnline={apiOnline}
-        hasActiveReport={Boolean(result)}
-      />
+    <div
+      ref={stageRef}
+      className="landing-shell relative min-h-screen w-full flex flex-col bg-[#000000] text-[#FFFFFF] overflow-x-clip"
+    >
+      {/* Unified Ayurvedic Motion Graphics Template backdrop */}
+      <div
+        aria-hidden="true"
+        className="no-print pointer-events-none fixed inset-0 h-[100dvh] z-0 overflow-hidden opacity-75"
+      >
+        <AyurvedicMotionBackdrop stageRef={stageRef} />
+      </div>
 
-      <main className="flex-1 w-full min-w-0">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={viewKey}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="w-full min-w-0"
-          >
-            {activeView === "overview" && (
-              <HeroLanding
-                onNavigate={handleNavigate}
-                onStartDemoPreset={handleStartDemoPreset}
-              />
-            )}
+      <div className="relative z-10 min-h-screen w-full flex flex-col">
+        <Header
+          activeView={activeView}
+          onNavigate={handleNavigate}
+          apiOnline={apiOnline}
+          hasActiveReport={Boolean(result)}
+        />
 
-            {activeView === "assess" &&
-              (result ? (
-                <ResultsDashboard
-                  result={result}
-                  onRetake={handleRetake}
-                  onSwitchModel={(modelKey) => runAssessment(responses, modelKey)}
-                  onOpenRagWithContext={(dosha) => {
-                    setRagDoshaContext(dosha);
-                    handleNavigate("rag");
-                  }}
-                  switchingModel={switchingModel}
+        <main className="flex-1 w-full min-w-0">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={viewKey}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full min-w-0"
+            >
+              {activeView === "overview" && (
+                <HeroLanding
+                  onNavigate={handleNavigate}
+                  onStartDemoPreset={handleStartDemoPreset}
                 />
-              ) : (
-                <AssessmentWizard
-                  currentStep={currentStep}
-                  setCurrentStep={setCurrentStep}
-                  responses={responses}
-                  setResponses={setResponses}
-                  selectedModel={selectedModel}
-                  setSelectedModel={setSelectedModel}
-                  models={models}
-                  patientCode={patientCode}
-                  setPatientCode={setPatientCode}
-                  visitLabel={visitLabel}
-                  setVisitLabel={setVisitLabel}
-                  saveToHistory={saveToHistory}
-                  setSaveToHistory={setSaveToHistory}
-                  loading={loading}
-                  errorMsg={errorMsg}
-                  onSubmit={() => runAssessment()}
-                  onReset={handleRetake}
-                />
-              ))}
+              )}
 
-            {activeView === "lab" && <ModelLab />}
+              {activeView === "assess" &&
+                (result ? (
+                  <ResultsDashboard
+                    result={result}
+                    onRetake={handleRetake}
+                    onSwitchModel={(modelKey) => runAssessment(responses, modelKey)}
+                    onOpenRagWithContext={(dosha) => {
+                      setRagDoshaContext(dosha);
+                      handleNavigate("rag");
+                    }}
+                    switchingModel={switchingModel}
+                  />
+                ) : (
+                  <AssessmentWizard
+                    currentStep={currentStep}
+                    setCurrentStep={setCurrentStep}
+                    responses={responses}
+                    setResponses={setResponses}
+                    selectedModel={selectedModel}
+                    setSelectedModel={setSelectedModel}
+                    models={models}
+                    patientCode={patientCode}
+                    setPatientCode={setPatientCode}
+                    visitLabel={visitLabel}
+                    setVisitLabel={setVisitLabel}
+                    saveToHistory={saveToHistory}
+                    setSaveToHistory={setSaveToHistory}
+                    loading={loading}
+                    errorMsg={errorMsg}
+                    onSubmit={() => runAssessment()}
+                    onReset={handleRetake}
+                  />
+                ))}
 
-            {activeView === "rag" && <RagAssistant activeDoshaContext={ragDoshaContext} />}
+              {activeView === "lab" && <ModelLab />}
 
-            {activeView === "history" && (
-              <LongitudinalHistory onOpenReport={handleOpenHistoryReport} />
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </main>
+              {activeView === "rag" && <RagAssistant activeDoshaContext={ragDoshaContext} />}
 
-      <DisclaimerBar />
+              {activeView === "history" && (
+                <LongitudinalHistory onOpenReport={handleOpenHistoryReport} />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        <DisclaimerBar />
+      </div>
     </div>
   );
 }

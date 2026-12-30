@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,6 +17,7 @@ import {
 } from "@phosphor-icons/react";
 import { ScrollReveal, TaglineReveal } from "./MotionPrimitives";
 import { LivingMediaFrame, TridoshaOrbitVisual } from "./LivingMedia";
+import { AyurvedicMotionBackdrop } from "./AyurvedicMotionBackdrop";
 import { LANDING_FAQS } from "@/data/landingData";
 
 const BENEFITS = [
@@ -92,6 +93,7 @@ const VALIDATION_METRICS = [
 ];
 
 export function LandingSections() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [cookieDismissed, setCookieDismissed] = useState(false);
 
@@ -173,6 +175,23 @@ export function LandingSections() {
 
   return (
     <>
+      {/* Editorial Motion Graphics Stage starting from "Why we built this" through the footer */}
+      <div
+        ref={stageRef}
+        id="editorial-motion-stage"
+        className="relative w-full bg-[#000000] border-t border-[#313131]/70"
+      >
+        {/* Viewport-locked Ayurvedic Motion Graphics Template */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-x-clip"
+        >
+          <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
+            <AyurvedicMotionBackdrop stageRef={stageRef} />
+          </div>
+        </div>
+
+        <div className="relative z-10">
       {/* Section 2: Problem to Solution with Living Tridosha Visual */}
       <section id="problem" className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <ScrollReveal>
@@ -198,7 +217,7 @@ export function LandingSections() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article className="rounded-2xl bg-[#181818] border border-[#313131] p-6 sm:p-8 flex flex-col gap-4">
+            <article className="rounded-2xl bg-[#181818]/75 backdrop-blur-sm border border-[#313131] p-6 sm:p-8 flex flex-col gap-4">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#E07A5F]">
                   <WarningCircle size={18} weight="bold" aria-hidden="true" />
@@ -221,7 +240,7 @@ export function LandingSections() {
               </ul>
             </article>
 
-            <article className="rounded-2xl bg-[#131209] border border-[#313131] p-6 sm:p-8 flex flex-col gap-4">
+            <article className="rounded-2xl bg-[#131209]/75 backdrop-blur-sm border border-[#313131] p-6 sm:p-8 flex flex-col gap-4">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#52B788]">
                   <CheckCircle size={18} weight="bold" aria-hidden="true" />
@@ -252,7 +271,7 @@ export function LandingSections() {
         aria-label="Core clinical promise"
         className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
       >
-        <div className="rounded-3xl bg-[#131209]/82 backdrop-blur-sm border border-[#313131] p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="rounded-3xl bg-[#131209]/72 backdrop-blur-sm border border-[#313131] p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-8">
             <TaglineReveal
               lines={[
@@ -296,7 +315,7 @@ export function LandingSections() {
               const IconComponent = benefit.icon;
               return (
                 <ScrollReveal key={benefit.title} delayMs={idx * 80}>
-                  <article className="h-full rounded-2xl bg-[#181818] border border-[#313131] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1">
+                  <article className="h-full rounded-2xl bg-[#181818]/75 backdrop-blur-sm border border-[#313131] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1">
                     <div className="flex flex-col gap-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#272727] border border-[#313131] text-[#D4A359]">
@@ -346,7 +365,7 @@ export function LandingSections() {
               const IconComponent = step.icon;
               return (
                 <ScrollReveal key={step.num} delayMs={idx * 90}>
-                  <article className="h-full rounded-2xl bg-[#181818] border border-[#313131] p-6 flex flex-col gap-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1">
+                  <article className="h-full rounded-2xl bg-[#181818]/75 backdrop-blur-sm border border-[#313131] p-6 flex flex-col gap-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1">
                     <div className="flex items-center justify-between">
                       <span className="caption-3 text-[#D4A359] landing-mono">Step {step.num}</span>
                       <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#FFFFFF]">
@@ -391,7 +410,7 @@ export function LandingSections() {
             {VALIDATION_METRICS.map((item) => (
               <article
                 key={item.protocol}
-                className="rounded-2xl bg-[#181818] border border-[#313131] p-6 flex flex-col gap-3"
+                className="rounded-2xl bg-[#181818]/75 backdrop-blur-sm border border-[#313131] p-6 flex flex-col gap-3"
               >
                 <p className="caption-4 text-[#A3A3A3] landing-mono">{item.protocol}</p>
                 <p className="heading-2 text-[#FFFFFF] landing-mono">{item.metric}</p>
@@ -403,7 +422,7 @@ export function LandingSections() {
 
           {/* Community & clinical feedback card + real feedback contact form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 rounded-2xl bg-[#131209] border border-[#313131] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 rounded-2xl bg-[#131209]/75 backdrop-blur-sm border border-[#313131] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="flex flex-col gap-4">
                 <p className="caption-3 text-[#D4A359] landing-mono">Open feedback</p>
                 <h3 className="title-1 text-[#FFFFFF]">
@@ -438,7 +457,7 @@ export function LandingSections() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl bg-[#181818] border border-[#313131] p-6 sm:p-8 flex flex-col gap-6">
+            <div className="lg:col-span-7 rounded-2xl bg-[#181818]/75 backdrop-blur-sm border border-[#313131] p-6 sm:p-8 flex flex-col gap-6">
               <div className="flex flex-col gap-2">
                 <h3 className="title-1 text-[#FFFFFF]">Share feedback or ask a question</h3>
                 <p className="body-6 text-[#A3A3A3]">
@@ -581,7 +600,7 @@ export function LandingSections() {
               return (
                 <article
                   key={item.question}
-                  className="rounded-2xl bg-[#181818] border border-[#313131] overflow-hidden"
+                  className="rounded-2xl bg-[#181818]/75 backdrop-blur-sm border border-[#313131] overflow-hidden"
                 >
                   <h3>
                     <button
@@ -615,7 +634,7 @@ export function LandingSections() {
       {/* Section 8: Risk Reversal & Final CTA with Living Sanctuary Visual */}
       <section className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <ScrollReveal>
-          <div className="rounded-3xl bg-[#131209] border border-[#313131] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-3xl bg-[#131209]/75 backdrop-blur-sm border border-[#313131] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 flex flex-col items-start gap-8">
               <div className="max-w-[680px] flex flex-col gap-4">
                 <p className="caption-3 text-[#D4A359] landing-mono">Try it free</p>
@@ -670,7 +689,7 @@ export function LandingSections() {
       </section>
 
       {/* Footer */}
-      <footer className="w-full border-t border-[#313131] bg-[#000000]/80 backdrop-blur-sm">
+      <footer className="w-full border-t border-[#313131] bg-[#000000]/75 backdrop-blur-sm">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-8">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-md">
@@ -709,6 +728,8 @@ export function LandingSections() {
           </div>
         </div>
       </footer>
+        </div>
+      </div>
 
       {/* Privacy & Cookie Notice (B10) */}
       {!cookieDismissed && (

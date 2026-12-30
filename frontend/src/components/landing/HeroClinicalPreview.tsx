@@ -130,7 +130,7 @@ function CalibrationDial({ activeCase }: { activeCase: CaseProfile }) {
 
   return (
     <div
-      className="relative w-[88px] h-[88px] shrink-0 flex items-center justify-center rounded-lg bg-[#131209] border border-[#313131]"
+      className="relative w-24 h-24 shrink-0 flex items-center justify-center rounded-xl bg-[#131209]/30 border border-[#313131]/75"
       aria-label={`Calibrated confidence gauge at ${activeCase.confidenceLabel}`}
     >
       <svg viewBox="0 0 96 96" className="w-full h-full" role="img" aria-hidden="true">
@@ -153,7 +153,7 @@ function CalibrationDial({ activeCase }: { activeCase: CaseProfile }) {
                 x2={x2.toFixed(1)}
                 y2={y2.toFixed(1)}
                 stroke={isMajor ? "#D4A359" : "#313131"}
-                strokeOpacity={isMajor ? 0.7 : 0.9}
+                strokeOpacity={isMajor ? 0.75 : 0.85}
                 strokeWidth={isMajor ? 1.2 : 0.8}
               />
             );
@@ -168,6 +168,7 @@ function CalibrationDial({ activeCase }: { activeCase: CaseProfile }) {
             r="26"
             fill="none"
             stroke="#313131"
+            strokeOpacity="0.85"
             strokeWidth="1"
             strokeDasharray="3 4"
           />
@@ -180,6 +181,7 @@ function CalibrationDial({ activeCase }: { activeCase: CaseProfile }) {
           r={DIAL_RADIUS}
           fill="none"
           stroke="#272727"
+          strokeOpacity="0.7"
           strokeWidth="3.5"
         />
 
@@ -226,7 +228,7 @@ function CalibrationDial({ activeCase }: { activeCase: CaseProfile }) {
 
       {/* Centered numeric confidence readout */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-        <span className="title-5 text-[#FFFFFF] landing-mono">
+        <span className="title-4 text-[#FFFFFF] landing-mono">
           {Math.round(activeCase.confidenceScore * 100)}%
         </span>
         <span className="caption-5 text-[#D4A359] landing-mono">MATCH</span>
@@ -253,19 +255,19 @@ export function HeroClinicalPreview() {
   return (
     <aside
       aria-label="Interactive calibrated diagnostic preview"
-      className="w-full rounded-2xl bg-[#181818]/85 backdrop-blur-md border border-[#313131] p-2 flex flex-col gap-2"
+      className="w-full rounded-3xl bg-[#000000]/20 backdrop-blur-[2px] border border-[#313131]/80 p-3 flex flex-col gap-3"
     >
-      {/* Instrument header bar — nested radius: 16px - 8px = 8px (rounded-lg) */}
-      <div className="flex items-center justify-between gap-2 px-1 pt-1">
+      {/* Unified header bar + compact profile switcher — nested radius: 24px - 12px = 12px (rounded-xl) */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#131209] border border-[#313131] text-[#D4A359] shrink-0">
-            <CrosshairSimple size={14} weight="bold" aria-hidden="true" />
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#131209]/35 border border-[#313131]/80 text-[#D4A359] shrink-0">
+            <CrosshairSimple size={15} weight="bold" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="title-5 text-[#FFFFFF] truncate">Sample result preview</p>
-            <div className="flex items-center gap-1">
+            <p className="title-4 text-[#FFFFFF] truncate">Sample result preview</p>
+            <div className="flex items-center gap-2">
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                   calibrating
                     ? "bg-[#D4A359]"
                     : activeCase
@@ -274,7 +276,7 @@ export function HeroClinicalPreview() {
                 }`}
                 aria-hidden="true"
               />
-              <span className="caption-5 text-[#A3A3A3] landing-mono truncate">
+              <span className="caption-5 text-[#D4D4D4] landing-mono truncate">
                 {calibrating
                   ? "Checking results..."
                   : activeCase
@@ -285,59 +287,65 @@ export function HeroClinicalPreview() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setSelectedId(null)}
-          disabled={selectedId === null}
-          aria-label="Clear diagnostic preview"
-          title="Clear view"
-          className="landing-focus landing-press inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#D4D4D4] hover:text-[#FFFFFF] hover:bg-[#272727] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
-        >
-          <ArrowCounterClockwise size={13} weight="bold" aria-hidden="true" />
-        </button>
+        {/* Profile tabs and reset control aligned inline on desktop */}
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          <div
+            role="tablist"
+            aria-label="Select sample constitutional profile"
+            className="grid grid-cols-4 md:inline-flex items-center gap-1 p-1 rounded-xl bg-[#181818]/25 border border-[#313131]/80 flex-1 md:flex-initial"
+          >
+            {CASE_PROFILES.map((item) => {
+              const isSelected = selectedId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => handleSelect(item.id)}
+                  className={`landing-focus landing-press py-1 px-1 sm:px-2 md:px-3 rounded-lg button-xsm cursor-pointer truncate ${
+                    isSelected
+                      ? "bg-[#FFFFFF] text-[#000000]"
+                      : "bg-transparent text-[#D4D4D4] hover:bg-[#272727]/55 hover:text-[#FFFFFF]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setSelectedId(null)}
+            disabled={selectedId === null}
+            aria-label="Clear diagnostic preview"
+            title="Clear view"
+            className="landing-focus landing-press inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#181818]/25 border border-[#313131]/80 text-[#D4D4D4] hover:text-[#FFFFFF] hover:bg-[#272727]/55 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          >
+            <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      {/* Compact calibration profile switcher */}
-      <div
-        role="tablist"
-        aria-label="Select sample constitutional profile"
-        className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#1F1F1F] border border-[#313131]"
-      >
-        {CASE_PROFILES.map((item) => {
-          const isSelected = selectedId === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => handleSelect(item.id)}
-              className={`landing-focus landing-press py-1 px-1 rounded button-xsm cursor-pointer truncate ${
-                isSelected
-                  ? "bg-[#FFFFFF] text-[#000000]"
-                  : "bg-[#272727] text-[#D4D4D4] hover:bg-[#313131] hover:text-[#FFFFFF]"
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Empty state, Calibrating skeleton, or Active calibrating instrument readout */}
+      {/* Empty state, Calibrating skeleton, or Balanced 2-column diagnostic readout */}
       {activeCase === null ? (
-        <div className="rounded-lg bg-[#1F1F1F] border border-[#313131] p-4 flex flex-col items-center text-center gap-2">
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#272727] border border-[#313131] text-[#D4A359]">
-            <SlidersHorizontal size={15} weight="regular" aria-hidden="true" />
-          </span>
-          <p className="title-5 text-[#FFFFFF]">No sample selected</p>
-          <p className="caption-5 text-[#A3A3A3]">
-            Tap any body type above to see how AyuAllopia scores and explains a result.
-          </p>
+        <div className="rounded-xl bg-[#181818]/20 border border-[#313131]/80 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-left">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#131209]/35 border border-[#313131]/80 text-[#D4A359] shrink-0">
+              <SlidersHorizontal size={16} weight="regular" aria-hidden="true" />
+            </span>
+            <div className="flex flex-col gap-0.5">
+              <p className="title-4 text-[#FFFFFF]">No sample selected</p>
+              <p className="caption-4 text-[#D4D4D4]">
+                Tap any body type above to see how AyuAllopia scores and explains a result.
+              </p>
+            </div>
+          </div>
           <button
             type="button"
             onClick={() => handleSelect("vata-pitta")}
-            className="landing-focus landing-press mt-1 py-1 px-3 rounded-md bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-xsm cursor-pointer"
+            className="landing-focus landing-press py-2 px-3 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-xsm cursor-pointer shrink-0"
           >
             Show Vata Pitta sample
           </button>
@@ -346,120 +354,126 @@ export function HeroClinicalPreview() {
         <div
           aria-busy="true"
           aria-label="Calibrating constitutional probabilities"
-          className="flex flex-col gap-2"
+          className="grid grid-cols-1 md:grid-cols-12 gap-3"
         >
-          <div className="rounded-lg bg-[#1F1F1F] border border-[#313131] p-2 flex items-center gap-3">
-            <div className="w-[88px] h-[88px] rounded-lg bg-[#272727] landing-skeleton shrink-0" />
+          <div className="md:col-span-6 rounded-xl bg-[#181818]/20 border border-[#313131]/80 p-3 flex items-center gap-4">
+            <div className="w-24 h-24 rounded-xl bg-[#272727]/45 landing-skeleton shrink-0" />
             <div className="flex-1 flex flex-col gap-2">
-              <div className="h-4 w-28 rounded bg-[#272727] landing-skeleton" />
-              <div className="h-3 w-full rounded bg-[#272727] landing-skeleton" />
-              <div className="h-3 w-full rounded bg-[#272727] landing-skeleton" />
-              <div className="h-3 w-full rounded bg-[#272727] landing-skeleton" />
+              <div className="h-4 w-32 rounded bg-[#272727]/45 landing-skeleton" />
+              <div className="h-3 w-full rounded bg-[#272727]/45 landing-skeleton" />
+              <div className="h-3 w-full rounded bg-[#272727]/45 landing-skeleton" />
+              <div className="h-3 w-full rounded bg-[#272727]/45 landing-skeleton" />
             </div>
           </div>
-          <div className="rounded-lg bg-[#1F1F1F] border border-[#313131] p-2 flex flex-col gap-1">
-            <div className="h-5 w-full rounded bg-[#272727] landing-skeleton" />
-            <div className="h-5 w-full rounded bg-[#272727] landing-skeleton" />
-            <div className="h-5 w-full rounded bg-[#272727] landing-skeleton" />
+          <div className="md:col-span-6 rounded-xl bg-[#181818]/20 border border-[#313131]/80 p-3 flex flex-col gap-2">
+            <div className="h-4 w-36 rounded bg-[#272727]/45 landing-skeleton" />
+            <div className="h-7 w-full rounded bg-[#272727]/45 landing-skeleton" />
+            <div className="h-7 w-full rounded bg-[#272727]/45 landing-skeleton" />
+            <div className="h-7 w-full rounded bg-[#272727]/45 landing-skeleton" />
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          {/* Calibration dial + live Tridosha vernier meters */}
-          <div className="rounded-lg bg-[#1F1F1F] border border-[#313131] p-2 flex items-center gap-3">
-            <CalibrationDial activeCase={activeCase} />
+        <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+            {/* Left panel: Calibration dial + live Tridosha vernier meters */}
+            <div className="md:col-span-6 rounded-xl bg-[#181818]/20 border border-[#313131]/80 p-3 flex items-center gap-4">
+              <CalibrationDial activeCase={activeCase} />
 
-            <div className="flex-1 min-w-0 flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <p className="title-4 text-[#FFFFFF] truncate">{activeCase.doshaClass}</p>
-                <span className="inline-flex items-center gap-1 py-0.5 px-1.5 rounded bg-[#131209] border border-[#313131] caption-5 text-[#52B788] landing-mono shrink-0">
-                  <CheckCircle size={11} weight="fill" aria-hidden="true" />
-                  <span>{activeCase.agreeCount}/5</span>
-                </span>
-              </div>
+              <div className="flex-1 min-w-0 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="title-3 text-[#FFFFFF] truncate">{activeCase.doshaClass}</p>
+                  <span className="inline-flex items-center gap-1 py-0.5 px-2 rounded bg-[#131209]/45 border border-[#313131]/80 caption-5 text-[#52B788] landing-mono shrink-0">
+                    <CheckCircle size={12} weight="fill" aria-hidden="true" />
+                    <span>{activeCase.agreeCount}/5</span>
+                  </span>
+                </div>
 
-              {/* 5 seed bagged consensus micro LEDs */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="caption-5 text-[#A3A3A3] landing-mono">AI models agree</span>
-                <div className="flex items-center gap-1" aria-label={`${activeCase.agreeCount} of 5 models agree`}>
-                  {[1, 2, 3, 4, 5].map((seed) => {
-                    const agreed = seed <= activeCase.agreeCount;
-                    return (
-                      <span
-                        key={seed}
-                        className={`w-2 h-1 rounded-full ${
-                          agreed ? "bg-[#52B788]" : "bg-[#313131]"
-                        }`}
-                      />
-                    );
-                  })}
+                {/* 5 seed bagged consensus micro LEDs */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="caption-5 text-[#D4D4D4] landing-mono">AI models agree</span>
+                  <div
+                    className="flex items-center gap-1"
+                    aria-label={`${activeCase.agreeCount} of 5 models agree`}
+                  >
+                    {[1, 2, 3, 4, 5].map((seed) => {
+                      const agreed = seed <= activeCase.agreeCount;
+                      return (
+                        <span
+                          key={seed}
+                          className={`w-2 h-1 rounded-full ${
+                            agreed ? "bg-[#52B788]" : "bg-[#313131]/80"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Sleek inline Tridosha vernier meters */}
+                <div className="flex flex-col gap-1">
+                  {activeCase.tridosha.map((d) => (
+                    <div key={d.name} className="flex items-center gap-2">
+                      <span className="w-10 caption-4 text-[#FFFFFF]">{d.name}</span>
+                      <div className="flex-1 h-1 rounded-full bg-[#313131]/65 overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left"
+                          style={{
+                            backgroundColor: d.fill,
+                            transform: `scaleX(${Math.max(0.06, d.pct / 100)})`,
+                          }}
+                        />
+                      </div>
+                      <span className="w-10 text-right caption-5 text-[#D4D4D4] landing-mono">
+                        {d.pct.toFixed(1)}%
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
+            </div>
 
-              {/* Sleek inline Tridosha vernier meters */}
-              <div className="flex flex-col gap-1">
-                {activeCase.tridosha.map((d) => (
-                  <div key={d.name} className="flex items-center gap-2">
-                    <span className="w-10 caption-5 text-[#D4D4D4]">{d.name}</span>
-                    <div className="flex-1 h-1 rounded-full bg-[#272727] overflow-hidden">
+            {/* Right panel: Compact Marginal SHAP calibration attribution bars */}
+            <div className="md:col-span-6 rounded-xl bg-[#181818]/20 border border-[#313131]/80 p-3 flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 px-1">
+                <p className="caption-3 text-[#FFFFFF]">Why this result?</p>
+                <span className="caption-5 text-[#D4D4D4] landing-mono">Top 3 reasons</span>
+              </div>
+
+              <ul className="flex flex-col gap-1">
+                {activeCase.drivers.map((driver) => (
+                  <li
+                    key={driver.trait}
+                    className="py-1 px-2 rounded bg-[#000000]/20 border border-[#313131]/70 flex flex-col gap-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="caption-4 text-[#FFFFFF] truncate">
+                        {driver.trait}{" "}
+                        <span className="text-[#D4D4D4]">· {driver.value}</span>
+                      </span>
+                      <span className="caption-5 text-[#D4A359] landing-mono shrink-0">
+                        {driver.impact}
+                      </span>
+                    </div>
+                    <div className="w-full h-1 rounded-full bg-[#313131]/65 overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left"
-                        style={{
-                          backgroundColor: d.fill,
-                          transform: `scaleX(${Math.max(0.06, d.pct / 100)})`,
-                        }}
+                        className="h-full rounded-full bg-[#D4A359] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left"
+                        style={{ transform: `scaleX(${driver.weight})` }}
                       />
                     </div>
-                    <span className="w-10 text-right caption-5 text-[#A3A3A3] landing-mono">
-                      {d.pct.toFixed(1)}%
-                    </span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          </div>
-
-          {/* Compact Marginal SHAP calibration attribution bars */}
-          <div className="rounded-lg bg-[#1F1F1F] border border-[#313131] p-2 flex flex-col gap-1">
-            <div className="flex items-center justify-between gap-2 px-1 pb-1">
-              <p className="caption-3 text-[#FFFFFF]">Why this result?</p>
-              <span className="caption-5 text-[#A3A3A3] landing-mono">Top 3 reasons</span>
-            </div>
-
-            <ul className="flex flex-col gap-1">
-              {activeCase.drivers.map((driver) => (
-                <li
-                  key={driver.trait}
-                  className="py-1 px-2 rounded-md bg-[#181818] border border-[#313131] flex flex-col gap-1"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="caption-4 text-[#FFFFFF] truncate">
-                      {driver.trait}{" "}
-                      <span className="text-[#A3A3A3]">· {driver.value}</span>
-                    </span>
-                    <span className="caption-5 text-[#D4A359] landing-mono shrink-0">
-                      {driver.impact}
-                    </span>
-                  </div>
-                  <div className="w-full h-1 rounded-full bg-[#272727] overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[#D4A359] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left"
-                      style={{ transform: `scaleX(${driver.weight})` }}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Grounded governance & calibration telemetry strip */}
-          <div className="flex items-center justify-between gap-2 px-1">
-            <span className="caption-5 text-[#A3A3A3] landing-mono">Trusted Ayurvedic guide</span>
-            <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <span className="caption-5 text-[#D4D4D4] landing-mono">Trusted Ayurvedic guide</span>
+            <div className="flex items-center gap-2">
               {activeCase.icdTags.map((tag) => (
                 <span
                   key={tag}
-                  className="py-0.5 px-2 rounded bg-[#1F1F1F] border border-[#313131] caption-5 text-[#D4D4D4]"
+                  className="py-0.5 px-2 rounded bg-[#181818]/25 border border-[#313131]/80 caption-5 text-[#FFFFFF]"
                 >
                   {tag}
                 </span>

@@ -11,8 +11,10 @@ interface TridoshaMandalaProps {
   subLabel?: string;
 }
 
+const COMPASS_TICKS = Array.from({ length: 24 }, (_, idx) => idx * 15);
+
 /**
- * Custom Botanical-Geometric SVG Ternary Compass & Mandala visualizing exact Tridosha balance.
+ * Dark-mode Obsidian & Brass Ternary Compass & Mandala visualizing exact Tridosha balance.
  * Vertices: Top = Vata (Air/Ether), Bottom-Right = Pitta (Fire/Water), Bottom-Left = Kapha (Earth/Water).
  */
 export function TridoshaMandala({
@@ -41,7 +43,7 @@ export function TridoshaMandala({
   const markerX = wv * vPt.x + wp * pPt.x + wk * kPt.x;
   const markerY = wv * vPt.y + wp * pPt.y + wk * kPt.y;
 
-  // Radar polygon points scaled along each vertex axis (min radius 24% for clean geometry)
+  // Radar polygon points scaled along each vertex axis (min radius 22% for clean geometry)
   const scaleAlong = (pt: { x: number; y: number }, weight: number) => {
     const f = 0.22 + 0.78 * Math.min(1, weight * 1.15);
     return {
@@ -66,22 +68,44 @@ export function TridoshaMandala({
         aria-label={`Tridosha balance mandala: Vata ${vata}%, Pitta ${pitta}%, Kapha ${kapha}%`}
       >
         <defs>
-          <radialGradient id="mandalaGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#C58B2A" stopOpacity="0.16" />
-            <stop offset="65%" stopColor="#143A2E" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#143A2E" stopOpacity="0" />
+          <radialGradient id="obsidianMandalaGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#D4A359" stopOpacity="0.16" />
+            <stop offset="60%" stopColor="#52B788" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="polyFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4A689A" stopOpacity="0.34" />
-            <stop offset="50%" stopColor="#D1582A" stopOpacity="0.30" />
-            <stop offset="100%" stopColor="#1E7A5F" stopOpacity="0.34" />
+          <linearGradient id="obsidianPolyFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#7C9CBF" stopOpacity="0.34" />
+            <stop offset="50%" stopColor="#D4A359" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#52B788" stopOpacity="0.34" />
           </linearGradient>
         </defs>
 
-        {/* Ambient Mandala Halo */}
-        <circle cx={cx} cy={cy} r={126} fill="url(#mandalaGlow)" />
+        {/* Ambient Obsidian Glow */}
+        <circle cx={cx} cy={cy} r={126} fill="url(#obsidianMandalaGlow)" />
 
-        {/* Concentric sacred geometry calibration rings */}
+        {/* Subtle Watchmaker Calibration Ticks */}
+        <g>
+          {COMPASS_TICKS.map((deg, idx) => {
+            const isMajor = idx % 3 === 0;
+            const rad = (deg * Math.PI) / 180;
+            const r1 = isMajor ? 108 : 111;
+            const r2 = 116;
+            return (
+              <line
+                key={deg}
+                x1={(cx + r1 * Math.cos(rad)).toFixed(1)}
+                y1={(cy + r1 * Math.sin(rad)).toFixed(1)}
+                x2={(cx + r2 * Math.cos(rad)).toFixed(1)}
+                y2={(cy + r2 * Math.sin(rad)).toFixed(1)}
+                stroke={isMajor ? "#D4A359" : "#313131"}
+                strokeOpacity={isMajor ? 0.65 : 0.85}
+                strokeWidth={isMajor ? 1.2 : 0.8}
+              />
+            );
+          })}
+        </g>
+
+        {/* Concentric Sacred Geometry Calibration Rings */}
         {[104, 72, 40].map((rad, i) => (
           <circle
             key={rad}
@@ -89,8 +113,8 @@ export function TridoshaMandala({
             cy={cy}
             r={rad}
             fill="none"
-            stroke="#143A2E"
-            strokeOpacity={i === 0 ? 0.16 : 0.1}
+            stroke={i === 0 ? "#D4A359" : "#313131"}
+            strokeOpacity={i === 0 ? 0.32 : 0.9}
             strokeDasharray={i === 1 ? "3 4" : undefined}
             strokeWidth={i === 0 ? 1.2 : 0.9}
           />
@@ -100,7 +124,7 @@ export function TridoshaMandala({
         <polygon
           points={`${vPt.x},${vPt.y} ${pPt.x},${pPt.y} ${kPt.x},${kPt.y}`}
           fill="none"
-          stroke="#143A2E"
+          stroke="#FFFFFF"
           strokeOpacity="0.22"
           strokeWidth="1.2"
         />
@@ -113,8 +137,7 @@ export function TridoshaMandala({
             y1={cy}
             x2={pt.x}
             y2={pt.y}
-            stroke="#143A2E"
-            strokeOpacity="0.14"
+            stroke="#313131"
             strokeWidth="1"
           />
         ))}
@@ -124,7 +147,7 @@ export function TridoshaMandala({
           x={(vPt.x + pPt.x) / 2 + 12}
           y={(vPt.y + pPt.y) / 2 - 2}
           textAnchor="start"
-          className="fill-ink-muted/65 text-[8.5px] font-mono uppercase tracking-wider"
+          className="fill-[#737373] text-[9px] landing-mono uppercase tracking-wider"
         >
           V·P
         </text>
@@ -132,7 +155,7 @@ export function TridoshaMandala({
           x={(vPt.x + kPt.x) / 2 - 12}
           y={(vPt.y + kPt.y) / 2 - 2}
           textAnchor="end"
-          className="fill-ink-muted/65 text-[8.5px] font-mono uppercase tracking-wider"
+          className="fill-[#737373] text-[9px] landing-mono uppercase tracking-wider"
         >
           V·K
         </text>
@@ -140,7 +163,7 @@ export function TridoshaMandala({
           x={(pPt.x + kPt.x) / 2}
           y={pPt.y + 16}
           textAnchor="middle"
-          className="fill-ink-muted/65 text-[8.5px] font-mono uppercase tracking-wider"
+          className="fill-[#737373] text-[9px] landing-mono uppercase tracking-wider"
         >
           P·K
         </text>
@@ -149,42 +172,42 @@ export function TridoshaMandala({
         <motion.polygon
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1, points: polyPoints }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          fill="url(#polyFill)"
-          stroke="#143A2E"
+          transition={{ duration: 1.05, ease: [0.25, 0.46, 0.45, 0.94] }}
+          fill="url(#obsidianPolyFill)"
+          stroke="#D4A359"
           strokeWidth="1.8"
           strokeLinejoin="round"
         />
 
         {/* Vertex Nodes */}
-        <circle cx={vPt.x} cy={vPt.y} r="6.5" fill="#4A689A" stroke="#FAF7F2" strokeWidth="2" />
-        <circle cx={pPt.x} cy={pPt.y} r="6.5" fill="#D1582A" stroke="#FAF7F2" strokeWidth="2" />
-        <circle cx={kPt.x} cy={kPt.y} r="6.5" fill="#1E7A5F" stroke="#FAF7F2" strokeWidth="2" />
+        <circle cx={vPt.x} cy={vPt.y} r="6.5" fill="#7C9CBF" stroke="#000000" strokeWidth="2" />
+        <circle cx={pPt.x} cy={pPt.y} r="6.5" fill="#D4A359" stroke="#000000" strokeWidth="2" />
+        <circle cx={kPt.x} cy={kPt.y} r="6.5" fill="#52B788" stroke="#000000" strokeWidth="2" />
 
         {/* Vertex Labels */}
         <g>
-          <text x={vPt.x} y={vPt.y - 21} textAnchor="middle" className="fill-[#344C75] text-[11px] font-semibold">
+          <text x={vPt.x} y={vPt.y - 22} textAnchor="middle" className="fill-[#7C9CBF] text-[11px] font-semibold">
             VATA · Air
           </text>
-          <text x={vPt.x} y={vPt.y - 9} textAnchor="middle" className="fill-ink-muted text-[10px] font-mono font-semibold">
+          <text x={vPt.x} y={vPt.y - 9} textAnchor="middle" className="fill-[#D4D4D4] text-[10px] landing-mono font-semibold">
             {vata.toFixed(1)}%
           </text>
         </g>
 
         <g>
-          <text x={pPt.x + 8} y={pPt.y + 18} textAnchor="middle" className="fill-[#A7411A] text-[11px] font-semibold">
+          <text x={pPt.x + 8} y={pPt.y + 19} textAnchor="middle" className="fill-[#D4A359] text-[11px] font-semibold">
             PITTA · Fire
           </text>
-          <text x={pPt.x + 8} y={pPt.y + 30} textAnchor="middle" className="fill-ink-muted text-[10px] font-mono font-semibold">
+          <text x={pPt.x + 8} y={pPt.y + 32} textAnchor="middle" className="fill-[#D4D4D4] text-[10px] landing-mono font-semibold">
             {pitta.toFixed(1)}%
           </text>
         </g>
 
         <g>
-          <text x={kPt.x - 8} y={kPt.y + 18} textAnchor="middle" className="fill-[#145C46] text-[11px] font-semibold">
+          <text x={kPt.x - 8} y={kPt.y + 19} textAnchor="middle" className="fill-[#52B788] text-[11px] font-semibold">
             KAPHA · Earth
           </text>
-          <text x={kPt.x - 8} y={kPt.y + 30} textAnchor="middle" className="fill-ink-muted text-[10px] font-mono font-semibold">
+          <text x={kPt.x - 8} y={kPt.y + 32} textAnchor="middle" className="fill-[#D4D4D4] text-[10px] landing-mono font-semibold">
             {kapha.toFixed(1)}%
           </text>
         </g>
@@ -192,17 +215,17 @@ export function TridoshaMandala({
         {/* Barycentric Constitutional Focus Point */}
         <motion.g
           animate={{ x: markerX, y: markerY }}
-          transition={{ type: "spring", stiffness: 120, damping: 18 }}
+          transition={{ type: "spring", stiffness: 65, damping: 20 }}
         >
-          <circle r="13" fill="#C58B2A" fillOpacity="0.22" />
-          <circle r="6" fill="#C58B2A" stroke="#FAF7F2" strokeWidth="2" />
+          <circle r="14" fill="#D4A359" fillOpacity="0.2" />
+          <circle r="6" fill="#D4A359" stroke="#FFFFFF" strokeWidth="1.8" />
         </motion.g>
       </svg>
 
       {centerLabel && (
-        <div className="mt-1 text-center">
-          <div className="font-serif text-xl font-semibold text-forest">{centerLabel}</div>
-          {subLabel && <div className="text-xs text-ink-muted mt-0.5">{subLabel}</div>}
+        <div className="mt-2 text-center">
+          <div className="title-2 text-[#FFFFFF]">{centerLabel}</div>
+          {subLabel && <div className="caption-4 text-[#A3A3A3] mt-1">{subLabel}</div>}
         </div>
       )}
     </div>

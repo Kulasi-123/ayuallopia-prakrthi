@@ -21,46 +21,43 @@ const POSTER_SRC = "/videos/ayuallopia-intro-poster.jpg?v=2";
  */
 export function HeroIntroVideo() {
   const inlineVideoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
-  const [muted, setMuted] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
   const [expanded, setExpanded] = useState(false);
-
-  // Respect prefers-reduced-motion on initial mount
-  useEffect(() => {
-    const video = inlineVideoRef.current;
-    if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
-      setPlaying(false);
-    }
-  }, []);
 
   // Pause inline preview when expanded cinema modal opens; handle Escape close
   useEffect(() => {
     const video = inlineVideoRef.current;
-    if (expanded) {
-      video?.pause();
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") setExpanded(false);
-      };
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", onKeyDown);
-      return () => {
-        document.body.style.overflow = "";
-        window.removeEventListener("keydown", onKeyDown);
-      };
-    } else if (playing && video) {
-      video.play().catch(() => {
-        setPlaying(false);
-      });
-    }
-  }, [expanded, playing]);
+    if (!expanded) return;
+
+    video?.pause();
+    setPlaying(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExpanded(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [expanded]);
+
+  const handlePlay = () => {
+    const video = inlineVideoRef.current;
+    if (!video) return;
+    video.muted = muted;
+    video
+      .play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
+  };
 
   const togglePlay = () => {
     const video = inlineVideoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      handlePlay();
     } else {
       video.pause();
       setPlaying(false);
@@ -73,9 +70,6 @@ export function HeroIntroVideo() {
     const nextMuted = !muted;
     video.muted = nextMuted;
     setMuted(nextMuted);
-    if (!nextMuted && video.paused) {
-      video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    }
   };
 
   return (
@@ -115,14 +109,28 @@ export function HeroIntroVideo() {
             ref={inlineVideoRef}
             src={VIDEO_SRC}
             poster={POSTER_SRC}
-            autoPlay
-            muted
-            loop
+            muted={muted}
             playsInline
             preload="metadata"
-            onClick={togglePlay}
-            className="w-full h-full object-cover cursor-pointer"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onEnded={() => setPlaying(false)}
+            className="w-full h-full object-cover"
           />
+
+          {/* Centered YouTube-style Play Button Overlay (shown whenever paused) */}
+          {!playing && (
+            <div className="absolute inset-0 flex items-center justify-center bg-[#000000]/25 pointer-events-none">
+              <button
+                type="button"
+                onClick={handlePlay}
+                aria-label="Play introductory video"
+                className="pointer-events-auto landing-focus landing-press inline-flex items-center justify-center w-16 h-12 sm:w-20 sm:h-12 rounded-2xl bg-[#181818]/90 hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#000000] border border-[#313131] hover:border-[#FFFFFF] backdrop-blur-md transition-[transform,background-color,color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 cursor-pointer"
+              >
+                <Play size={24} weight="fill" className="translate-x-0.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
 
           {/* Compact inline controls */}
           <div className="absolute bottom-3 right-3 inline-flex items-center gap-1 p-1 rounded-lg bg-[#181818]/90 backdrop-blur-md border border-[#313131]">

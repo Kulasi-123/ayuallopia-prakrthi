@@ -3,17 +3,17 @@
 import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  Sparkles,
+  ArrowCounterClockwise,
   Brain,
-  AlertCircle,
-  Wand2,
+  CaretLeft,
+  CaretRight,
+  CheckCircle,
   Cpu,
   Database,
-  RotateCcw,
-} from "lucide-react";
+  MagicWand,
+  Sparkle,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import { WIZARD_STEPS, TOTAL_QUESTIONS } from "@/data/questions";
 import { CLINICAL_PRESETS } from "@/data/presets";
 import type { ModelMeta } from "@/lib/api";
@@ -38,6 +38,14 @@ interface AssessmentWizardProps {
   onSubmit: () => void;
   onReset: () => void;
 }
+
+const DOMAIN_BADGE_COLORS = [
+  "bg-[#181818] text-[#7C9CBF] border-[#7C9CBF]/40",
+  "bg-[#181818] text-[#D4A359] border-[#D4A359]/40",
+  "bg-[#181818] text-[#52B788] border-[#52B788]/40",
+  "bg-[#181818] text-[#E07A5F] border-[#E07A5F]/40",
+  "bg-[#181818] text-[#D4D4D4] border-[#313131]",
+];
 
 export function AssessmentWizard({
   currentStep,
@@ -99,24 +107,26 @@ export function AssessmentWizard({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
       {/* Top Banner + Demo Case Loader */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-saffron font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Layer 1 · 29-Trait Clinical Assessment Wizard</span>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <div className="inline-flex items-center gap-2 caption-3 landing-mono uppercase tracking-wider text-[#D4A359]">
+            <Sparkle size={14} weight="fill" aria-hidden="true" />
+            <span>Layer 1 · 29 trait clinical assessment wizard</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">
-            Prakrthi &amp; Vikrthi Examination
+          <h1 className="heading-3 text-[#FFFFFF]">
+            <span className="whitespace-nowrap">Prakrthi &amp; Vikrthi</span>
+            <br />
+            examination
           </h1>
         </div>
 
         {/* Instant Viva Case Loader */}
-        <div className="atelier-card rounded-2xl p-2.5 flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-forest px-2">
-            <Wand2 className="w-3.5 h-3.5 text-saffron" />
-            <span>Load Clinical Demo:</span>
+        <div className="rounded-2xl bg-[#181818]/80 backdrop-blur-sm border border-[#313131] p-2 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 caption-4 text-[#D4D4D4] px-2">
+            <MagicWand size={14} weight="bold" className="text-[#D4A359]" aria-hidden="true" />
+            <span>Load clinical demo:</span>
           </span>
           {CLINICAL_PRESETS.map((preset) => (
             <button
@@ -124,7 +134,7 @@ export function AssessmentWizard({
               type="button"
               onClick={() => loadPreset(preset.key)}
               title={preset.clinicalSummary}
-              className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-alabaster hover:bg-forest hover:text-parchment text-forest transition-colors cursor-pointer"
+              className="landing-focus landing-press py-1 px-3 rounded-lg caption-4 bg-[#1F1F1F] border border-[#313131] hover:bg-[#FFFFFF] hover:text-[#000000] text-[#D4D4D4] cursor-pointer"
             >
               {preset.label}
             </button>
@@ -134,21 +144,22 @@ export function AssessmentWizard({
               type="button"
               onClick={onReset}
               title="Clear all answers"
-              className="p-1.5 rounded-full text-ink-muted hover:text-pitta hover:bg-pitta/10 transition-colors cursor-pointer"
+              aria-label="Clear all answers"
+              className="landing-focus landing-press inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1F1F1F] border border-[#313131] text-[#A3A3A3] hover:text-[#E07A5F] hover:border-[#E07A5F]/50 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
             </button>
           )}
         </div>
       </div>
 
       {/* Main 2-Column Studio Layout */}
-      <div className="grid lg:grid-cols-12 gap-7 items-start">
+      <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left: Interactive 5-Step Wizard */}
-        <div className="lg:col-span-8 min-w-0 space-y-5">
+        <div className="lg:col-span-8 min-w-0 flex flex-col gap-5">
           {/* Interactive Stepper Bar */}
-          <div className="atelier-card rounded-2xl p-3 sm:p-4">
-            <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+          <div className="rounded-2xl bg-[#181818]/80 backdrop-blur-sm border border-[#313131] p-3 sm:p-4 flex flex-col gap-4">
+            <div className="grid grid-cols-5 gap-2">
               {WIZARD_STEPS.map((s, idx) => {
                 const doneCount = s.questions.filter((q) => Boolean(responses[q.id])).length;
                 const isDone = doneCount === s.questions.length;
@@ -158,62 +169,71 @@ export function AssessmentWizard({
                     key={s.id}
                     type="button"
                     onClick={() => setCurrentStep(idx)}
-                    className={`p-2.5 rounded-xl text-left transition-all cursor-pointer border ${
+                    className={`landing-focus landing-press p-2 sm:p-3 rounded-xl text-left cursor-pointer border ${
                       isActive
-                        ? "bg-forest text-parchment border-forest shadow-sm"
+                        ? "bg-[#FFFFFF] text-[#000000] border-[#FFFFFF]"
                         : isDone
-                        ? "bg-kapha/10 text-forest border-kapha/25 hover:bg-kapha/15"
-                        : "bg-alabaster/70 text-ink-muted border-transparent hover:border-forest/15"
+                          ? "bg-[#131209] text-[#FFFFFF] border-[#52B788]/50 hover:border-[#52B788]"
+                          : "bg-[#1F1F1F]/75 text-[#A3A3A3] border-[#313131] hover:border-[#D4A359]/60 hover:text-[#FFFFFF]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-mono text-[10px] font-bold">0{s.id}</span>
+                      <span className="landing-mono caption-5 font-semibold">0{s.id}</span>
                       {isDone ? (
-                        <CheckCircle2 className={`w-3.5 h-3.5 ${isActive ? "text-saffron" : "text-kapha"}`} />
+                        <CheckCircle
+                          size={14}
+                          weight="fill"
+                          className={isActive ? "text-[#000000]" : "text-[#52B788]"}
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <span className="font-mono text-[10px] opacity-75">
+                        <span className="landing-mono caption-5 opacity-80">
                           {doneCount}/{s.questions.length}
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] font-semibold truncate">{s.title.split(" ")[0]}</div>
+                    <div className="caption-4 truncate">{s.title.split(" ")[0]}</div>
                   </button>
                 );
               })}
             </div>
 
             {/* Global Progress Bar */}
-            <div className="mt-4">
-              <div className="flex justify-between text-[11px] text-ink-muted mb-1.5">
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap justify-between gap-2 caption-4 text-[#A3A3A3]">
                 <span>
                   Step {currentStep + 1} of {WIZARD_STEPS.length} ·{" "}
-                  <strong className="text-forest">{step.title}</strong>{" "}
-                  <span className="font-serif italic">({step.sanskrit})</span>
+                  <strong className="text-[#FFFFFF] font-semibold">{step.title}</strong>{" "}
+                  <span className="text-[#D4A359] landing-mono">({step.sanskrit})</span>
                 </span>
-                <span className="font-mono font-semibold text-forest">
+                <span className="landing-mono text-[#FFFFFF]">
                   {answeredTotal}/{TOTAL_QUESTIONS} traits ({progressPct}%)
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-alabaster overflow-hidden">
+              <div className="h-2 rounded-full bg-[#272727] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-forest via-kapha to-saffron transition-all duration-500"
-                  style={{ width: `${progressPct}%` }}
+                  className="h-full rounded-full bg-[#D4A359] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left"
+                  style={{ transform: `scaleX(${Math.max(0.01, progressPct / 100)})` }}
                 />
               </div>
             </div>
           </div>
 
           {/* Step Header Card */}
-          <div className="atelier-card-warm rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span className={`inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border mb-1.5 ${step.badgeClass}`}>
+          <div className="rounded-2xl bg-[#131209]/82 backdrop-blur-sm border border-[#313131] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <span
+                className={`inline-block self-start caption-5 landing-mono uppercase tracking-wider px-2 py-0.5 rounded border ${
+                  DOMAIN_BADGE_COLORS[currentStep % DOMAIN_BADGE_COLORS.length]
+                }`}
+              >
                 Domain 0{step.id} · {step.sanskrit}
               </span>
-              <h2 className="font-serif text-2xl font-semibold text-forest">{step.title}</h2>
-              <p className="text-xs text-ink-muted mt-1">{step.description}</p>
+              <h2 className="heading-5 text-[#FFFFFF]">{step.title}</h2>
+              <p className="caption-2 text-[#A3A3A3]">{step.description}</p>
             </div>
-            <div className="font-mono text-xs px-3 py-1.5 rounded-xl bg-white/80 border border-saffron/25 text-forest shrink-0 self-start sm:self-center">
-              {answeredInStep} / {step.questions.length} Complete
+            <div className="landing-mono caption-4 px-3 py-2 rounded-lg bg-[#181818] border border-[#313131] text-[#D4A359] shrink-0 self-start sm:self-center">
+              {answeredInStep} / {step.questions.length} complete
             </div>
           </div>
 
@@ -224,52 +244,52 @@ export function AssessmentWizard({
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-4"
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col gap-4"
             >
               {step.questions.map((q, qi) => {
                 const chosen = responses[q.id];
                 return (
                   <div
                     key={q.id}
-                    className={`atelier-card rounded-2xl p-5 transition-all ${
-                      chosen ? "border-forest/25" : ""
+                    className={`rounded-2xl bg-[#181818]/78 backdrop-blur-sm p-5 border transition-colors duration-300 ${
+                      chosen ? "border-[#52B788]/55" : "border-[#313131]"
                     }`}
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                      <div className="flex items-start gap-2.5 flex-1">
-                        <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-alabaster text-forest shrink-0 mt-0.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+                      <div className="flex items-start gap-3 flex-1 min-w-0">
+                        <span className="landing-mono caption-4 px-2 py-0.5 rounded bg-[#272727] border border-[#313131] text-[#D4A359] shrink-0 mt-0.5">
                           {currentStep + 1}.{qi + 1}
                         </span>
-                        <div>
-                          <p className="font-semibold text-sm text-forest leading-snug">{q.q}</p>
-                          <p className="text-[11px] text-ink-muted mt-0.5">
-                            <span className="font-serif italic text-[#8E6114]">{q.sanskrit}</span>
+                        <div className="min-w-0">
+                          <p className="title-3 text-[#FFFFFF]">{q.q}</p>
+                          <p className="caption-4 text-[#A3A3A3] mt-0.5">
+                            <span className="text-[#D4A359] landing-mono">{q.sanskrit}</span>
                             {q.help ? ` · ${q.help}` : ""}
                           </p>
                         </div>
                       </div>
                       <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full border shrink-0 ${
+                        className={`caption-5 landing-mono px-2 py-0.5 rounded border shrink-0 ${
                           q.tier === "Core 20"
-                            ? "bg-forest/8 text-forest border-forest/15"
-                            : "bg-saffron-soft text-[#8E6114] border-saffron/30"
+                            ? "bg-[#131209] text-[#52B788] border-[#52B788]/35"
+                            : "bg-[#131209] text-[#D4A359] border-[#D4A359]/35"
                         }`}
                       >
                         {q.tier === "Core 20" ? "Core ML Trait" : "RAG Lifestyle"}
                       </span>
                     </div>
 
-                    <div className="grid sm:grid-cols-3 gap-2.5 mt-3.5">
+                    <div className="grid sm:grid-cols-3 gap-3 mt-3">
                       {q.options.map((opt) => {
                         const isSelected = chosen === opt.value;
                         return (
                           <label
                             key={opt.value}
-                            className={`relative flex flex-col justify-between p-3.5 rounded-xl cursor-pointer transition-all border ${
+                            className={`landing-press relative flex flex-col justify-between p-3 rounded-xl cursor-pointer border ${
                               isSelected
-                                ? "bg-forest text-parchment border-forest shadow-md ring-2 ring-saffron/40"
-                                : "bg-parchment/75 border-forest/10 hover:border-saffron/60 hover:bg-white"
+                                ? "bg-[#131209] text-[#FFFFFF] border-[#D4A359] ring-1 ring-[#D4A359]/50"
+                                : "bg-[#1F1F1F]/70 border-[#313131] hover:border-[#D4A359]/60 hover:bg-[#272727]/80"
                             }`}
                           >
                             <input
@@ -281,22 +301,22 @@ export function AssessmentWizard({
                               }
                               className="sr-only"
                             />
-                            <div>
-                              <div className="flex items-start justify-between gap-1.5">
+                            <div className="flex flex-col gap-1">
+                              <div className="flex items-start justify-between gap-2">
                                 <span
-                                  className={`text-xs font-bold leading-snug ${
-                                    isSelected ? "text-parchment" : "text-forest"
+                                  className={`title-4 ${
+                                    isSelected ? "text-[#FFFFFF]" : "text-[#D4D4D4]"
                                   }`}
                                 >
                                   {opt.label}
                                 </span>
                                 {isSelected && (
-                                  <CheckCircle2 className="w-4 h-4 text-saffron shrink-0" />
+                                  <CheckCircle size={16} weight="fill" className="text-[#D4A359] shrink-0 mt-0.5" aria-hidden="true" />
                                 )}
                               </div>
                               <p
-                                className={`text-[11px] mt-1.5 leading-relaxed ${
-                                  isSelected ? "text-parchment/80" : "text-ink-muted"
+                                className={`caption-4 ${
+                                  isSelected ? "text-[#D4D4D4]" : "text-[#A3A3A3]"
                                 }`}
                               >
                                 {opt.desc}
@@ -314,8 +334,11 @@ export function AssessmentWizard({
 
           {/* Error Banner */}
           {errorMsg && (
-            <div className="p-4 rounded-2xl bg-pitta/10 border border-pitta/30 text-xs text-[#9B3B16] flex items-center gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div
+              role="alert"
+              className="p-4 rounded-2xl bg-[#131209] border border-[#E07A5F]/50 body-5 text-[#E07A5F] flex items-center gap-3"
+            >
+              <WarningCircle size={18} weight="bold" className="shrink-0" aria-hidden="true" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -329,10 +352,10 @@ export function AssessmentWizard({
                 window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
               }}
               disabled={currentStep === 0}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-parchment border border-forest/15 text-xs font-semibold text-forest hover:bg-alabaster disabled:opacity-40 cursor-pointer"
+              className="landing-focus landing-press inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-[#181818] border border-[#313131] button-sm text-[#D4D4D4] hover:text-[#FFFFFF] hover:bg-[#272727] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4" />
-              <span>Previous Domain</span>
+              <CaretLeft size={16} weight="bold" aria-hidden="true" />
+              <span>Previous domain</span>
             </button>
 
             <div className="flex items-center gap-3">
@@ -343,31 +366,31 @@ export function AssessmentWizard({
                     setCurrentStep(currentStep + 1);
                     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
                   }}
-                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  className={`landing-focus landing-press inline-flex items-center gap-2 py-2 px-3 rounded-lg button-sm cursor-pointer border ${
                     stepComplete
-                      ? "bg-forest text-parchment shadow-md hover:bg-forest-deep"
-                      : "bg-alabaster text-forest border border-forest/15 hover:bg-sand"
+                      ? "bg-[#FFFFFF] text-[#000000] border-[#FFFFFF] hover:bg-[#E5E5E5]"
+                      : "bg-[#1F1F1F] text-[#FFFFFF] border-[#313131] hover:bg-[#272727]"
                   }`}
                 >
                   <span>Next: {WIZARD_STEPS[currentStep + 1].title}</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <CaretRight size={16} weight="bold" aria-hidden="true" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={onSubmit}
                   disabled={!allComplete || loading}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-forest to-forest-soft text-parchment text-sm font-semibold shadow-lg hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer"
+                  className="landing-focus landing-press inline-flex items-center gap-2 py-2 px-4 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5] button-md disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {loading ? (
                     <>
-                      <span className="w-4 h-4 border-2 border-parchment/40 border-t-saffron rounded-full animate-spin" />
-                      <span>Running Calibrated ML &amp; SHAP XAI...</span>
+                      <span className="w-4 h-4 border-2 border-[#000000]/30 border-t-[#000000] rounded-full animate-spin" />
+                      <span>Running calibrated ML &amp; SHAP XAI...</span>
                     </>
                   ) : (
                     <>
-                      <Brain className="w-4 h-4 text-saffron" />
-                      <span>Generate Clinical Prakrthi Report</span>
+                      <Brain size={16} weight="bold" className="text-[#000000]" aria-hidden="true" />
+                      <span>Generate clinical Prakrthi report</span>
                     </>
                   )}
                 </button>
@@ -376,21 +399,20 @@ export function AssessmentWizard({
           </div>
 
           {!allComplete && currentStep === WIZARD_STEPS.length - 1 && (
-            <p className="text-right text-xs text-ink-muted">
-              Complete all {TOTAL_QUESTIONS} traits to unlock calibrated ML inference ({TOTAL_QUESTIONS - answeredTotal} remaining).
+            <p className="text-right caption-4 text-[#A3A3A3]">
+              Complete all {TOTAL_QUESTIONS} traits to unlock calibrated ML inference ({TOTAL_QUESTIONS - answeredTotal}{" "}
+              remaining).
             </p>
           )}
         </div>
 
         {/* Right: Sticky Clinical Compass & Inference Config Rail */}
-        <aside className="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-24">
+        <aside className="lg:col-span-4 min-w-0 flex flex-col gap-5 lg:sticky lg:top-24">
           {/* Live Elemental Preview Compass */}
-          <div className="atelier-card-warm rounded-3xl p-5 flex flex-col items-center">
-            <div className="w-full flex items-center justify-between text-[11px] mb-1">
-              <span className="font-mono uppercase tracking-wider text-[#8E6114] font-semibold">
-                Live Signal Preview
-              </span>
-              <span className="font-mono text-ink-muted">{livePreview.count}/20 Core</span>
+          <div className="rounded-3xl bg-[#131209]/82 backdrop-blur-sm border border-[#313131] p-5 flex flex-col items-center">
+            <div className="w-full flex items-center justify-between caption-5 landing-mono mb-2">
+              <span className="uppercase tracking-wider text-[#D4A359]">Live signal preview</span>
+              <span className="text-[#A3A3A3]">{livePreview.count}/20 Core</span>
             </div>
             <TridoshaMandala
               vata={livePreview.vata}
@@ -398,82 +420,83 @@ export function AssessmentWizard({
               kapha={livePreview.kapha}
               size={228}
             />
-            <p className="text-[11px] text-ink-muted text-center mt-1 leading-relaxed">
-              Preliminary trait-hint indicator. Final 6-class probability calibration &amp; SHAP attributions run on submission.
+            <p className="caption-5 text-[#A3A3A3] text-center mt-2">
+              Preliminary trait hint indicator. Final 6 class probability calibration and SHAP attributions run on
+              submission.
             </p>
           </div>
 
           {/* ML Model Engine Selector */}
-          <div className="atelier-card rounded-2xl p-5 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-forest">
-              <Cpu className="w-4 h-4 text-saffron" />
-              <span>Primary ML Inference Model</span>
+          <div className="rounded-2xl bg-[#181818]/80 backdrop-blur-sm border border-[#313131] p-5 flex flex-col gap-3">
+            <div className="flex items-center gap-2 title-4 text-[#FFFFFF]">
+              <Cpu size={16} weight="bold" className="text-[#D4A359]" aria-hidden="true" />
+              <span>Primary ML inference model</span>
             </div>
             <select
               value={selectedModel}
               onChange={(e) => setSelectedModel(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-parchment border border-forest/15 text-xs font-semibold text-forest focus:outline-none focus:border-forest cursor-pointer"
+              className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] body-5 text-[#FFFFFF] cursor-pointer"
             >
               {models.length > 0 ? (
                 models.map((m) => (
-                  <option key={m.key} value={m.key}>
+                  <option key={m.key} value={m.key} className="bg-[#181818] text-[#FFFFFF]">
                     {m.label}
                   </option>
                 ))
               ) : (
-                <option value="upgraded_dual_dosha_mlp">
+                <option value="upgraded_dual_dosha_mlp" className="bg-[#181818] text-[#FFFFFF]">
                   Upgraded Dual-Dosha MLP (Recommended)
                 </option>
               )}
             </select>
-            <p className="text-[11px] text-ink-muted leading-relaxed">
+            <p className="caption-5 text-[#A3A3A3]">
               {models.find((m) => m.key === selectedModel)?.summary ||
-                "5-seed bagged MLP with 12 Ayurvedic Tridosha affinity features & prior-adjusted decoding."}
+                "5 seed bagged MLP with 12 Ayurvedic Tridosha affinity features and prior adjusted decoding."}
             </p>
           </div>
 
           {/* Zero-PII Longitudinal Registry Options */}
-          <div className="atelier-card rounded-2xl p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-semibold text-forest">
-                <Database className="w-4 h-4 text-saffron" />
-                <span>Zero-PII Vikriti Registry</span>
+          <div className="rounded-2xl bg-[#181818]/80 backdrop-blur-sm border border-[#313131] p-5 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 title-4 text-[#FFFFFF]">
+                <Database size={16} weight="bold" className="text-[#52B788]" aria-hidden="true" />
+                <span>Zero PII Vikriti registry</span>
               </div>
-              <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-forest cursor-pointer">
+              <label className="inline-flex items-center gap-2 caption-4 text-[#D4D4D4] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={saveToHistory}
                   onChange={(e) => setSaveToHistory(e.target.checked)}
-                  className="accent-forest w-3.5 h-3.5 rounded"
+                  className="accent-[#D4A359] w-4 h-4 rounded"
                 />
-                <span>Save Visit</span>
+                <span>Save visit</span>
               </label>
             </div>
 
             {saveToHistory && (
-              <div className="space-y-2.5 pt-1">
-                <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-wider text-ink-muted mb-1">
-                    Anonymous Patient Code (No Names/PII)
+              <div className="flex flex-col gap-3 pt-1">
+                <div className="flex flex-col gap-1">
+                  <label className="caption-5 landing-mono uppercase tracking-wider text-[#A3A3A3]">
+                    Anonymous patient code (No names / PII)
                   </label>
                   <input
                     type="text"
                     value={patientCode}
                     onChange={(e) => setPatientCode(e.target.value)}
                     placeholder="e.g. PT-2026-01"
-                    className="w-full px-3 py-2 rounded-xl bg-parchment border border-forest/15 text-xs font-mono text-forest focus:outline-none focus:border-forest"
+                    className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] body-5 landing-mono text-[#FFFFFF] placeholder:text-[#737373]"
                   />
                 </div>
-                <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-wider text-ink-muted mb-1">
-                    Consultation Label
+                <div className="flex flex-col gap-1">
+                  <label className="caption-5 landing-mono uppercase tracking-wider text-[#A3A3A3]">
+                    Consultation label
                   </label>
                   <input
                     type="text"
                     value={visitLabel}
                     onChange={(e) => setVisitLabel(e.target.value)}
                     placeholder="e.g. Initial Assessment / Week 4 Follow-up"
-                    className="w-full px-3 py-2 rounded-xl bg-parchment border border-forest/15 text-xs text-ink focus:outline-none focus:border-forest"
+                    className="landing-focus w-full py-2 px-3 rounded-lg bg-[#1F1F1F] border border-[#313131] body-5 text-[#FFFFFF] placeholder:text-[#737373]"
                   />
                 </div>
               </div>

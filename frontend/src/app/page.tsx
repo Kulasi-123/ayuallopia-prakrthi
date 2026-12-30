@@ -112,13 +112,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Large landscape introductory video positioned above the fold while keeping the right side backdrop clear */}
-            <div className="w-full max-w-[880px]">
+            {/* Introductory video and transparent diagnostic preview aligned to the same width */}
+            <div className="w-full max-w-[880px] flex flex-col gap-6">
               <HeroIntroVideo />
-            </div>
-
-            {/* Compact calibrating diagnostic preview placed cleanly beneath the introductory video */}
-            <div className="w-full max-w-md pt-2">
               <HeroClinicalPreview />
             </div>
           </div>

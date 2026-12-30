@@ -503,6 +503,25 @@
   will-change: transform, opacity;
 }
 
+/* Editorial motion graphics template slow orbital & breathing geometry (B7: transform & opacity only) */
+.motion-orbit-slow {
+  transform-origin: center;
+  animation: tridoshaOrbitSlow 88s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.motion-orbit-reverse-slow {
+  transform-origin: center;
+  animation: tridoshaOrbitReverse 72s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+.motion-breath-slow {
+  transform-origin: center;
+  animation: breathOpacity 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
 /* Respect reduced motion everywhere (B7 & B11) */
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal {
@@ -533,6 +552,9 @@
   .orbit-cw,
   .orbit-ccw,
   .breath-node,
+  .motion-orbit-slow,
+  .motion-orbit-reverse-slow,
+  .motion-breath-slow,
   .landing-modal-card {
     animation: none !important;
     transform: none !important;
